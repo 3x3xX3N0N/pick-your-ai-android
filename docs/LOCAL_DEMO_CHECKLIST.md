@@ -28,9 +28,25 @@ accept it, and it does not provide a way around it.
 
 ## 1. Locked Python reference environment
 
-```sh
-python3.12 -m venv "$SCRATCH/venv"
-"$SCRATCH/venv/bin/python" -m pip install --require-hashes --only-binary=:all: -r requirements-contracts.lock
+Run the following in a dedicated Bash shell. Keep this shell open through the
+walkthrough so its exit handler can clean up the session.
+
+```bash
+set -e
+pya_demo_scratch=$(mktemp -d)
+pya_demo_pid=
+cleanup_pya_demo() {
+  if [[ -n "$pya_demo_pid" ]]; then
+    kill "$pya_demo_pid" 2>/dev/null || true
+    wait "$pya_demo_pid" 2>/dev/null || true
+  fi
+  rm -r -- "$pya_demo_scratch"
+}
+trap cleanup_pya_demo EXIT
+python3.12 -m venv "$pya_demo_scratch/venv"
+"$pya_demo_scratch/venv/bin/python" -m pip install --require-hashes --only-binary=:all: -r requirements-contracts.lock
+source "$pya_demo_scratch/venv/bin/activate"
+export PYTHONDONTWRITEBYTECODE=1
 ```
 
 ## 2. Frozen contracts and synthetic data (no JDK or SDK)
@@ -75,7 +91,7 @@ Output: `preview/build/outputs/apk/debug/preview-debug-unsigned.apk`, package
 directly. Robolectric results are simulated, not installed. See
 [ROBOLECTRIC_RUNTIME.md](ROBOLECTRIC_RUNTIME.md).
 
-## 5. Optional manual demo on your own fresh AVD
+## 5. Optional manual demo on your own fresh Linux AVD
 
 The [installed harness](../scripts/android_emulator_smoke.py) runs only on a
 GitHub-hosted runner and refuses to run elsewhere. Do not weaken that guard. To try
@@ -85,25 +101,46 @@ the demo locally, repeat its isolation by hand:
 - Sign a **separate copy** of the APK with a disposable key outside the checkout.
 - Install only on that emulator serial.
 
-```sh
-T=$(mktemp -d); export ANDROID_AVD_HOME="$T/avd" ANDROID_USER_HOME="$T/user" ANDROID_EMULATOR_HOME="$T/emu"
+```bash
+export ANDROID_AVD_HOME="$pya_demo_scratch/avd"
+export ANDROID_USER_HOME="$pya_demo_scratch/user"
+export ANDROID_EMULATOR_HOME="$pya_demo_scratch/emu"
 mkdir -p "$ANDROID_AVD_HOME" "$ANDROID_USER_HOME" "$ANDROID_EMULATOR_HOME"
+read -r -p 'Unused even emulator console port [5556]: ' pya_demo_port
+pya_demo_port="${pya_demo_port:-5556}"
+pya_demo_serial="emulator-$pya_demo_port"
+if adb devices | awk -v target="$pya_demo_serial" '$1 == target { taken=1 } END { exit !taken }'; then
+  printf 'Emulator serial is already in use: %s\n' "$pya_demo_serial" >&2
+  exit 1
+fi
+
 echo no | avdmanager create avd --name pyai_demo --package 'system-images;android-35;default;x86_64' --device pixel_2
+read -r -s -p 'Disposable key password (at least 6 characters): ' pya_demo_pass
+printf '\n'
+export pya_demo_pass
 keytool -genkeypair -noprompt -alias demo -keyalg RSA -keysize 2048 -validity 2 -storetype PKCS12 \
-  -dname 'CN=Disposable Synthetic Demo' -keystore "$T/demo.p12" -storepass "$PASS" -keypass "$PASS"
-apksigner sign --ks "$T/demo.p12" --ks-key-alias demo --ks-pass "pass:$PASS" \
-  --out "$T/demo.apk" preview/build/outputs/apk/debug/preview-debug-unsigned.apk
-emulator -avd pyai_demo -port 5556 -no-snapshot -no-metrics -no-audio &
-adb -s emulator-5556 wait-for-device
-adb -s emulator-5556 install "$T/demo.apk"
-adb -s emulator-5556 shell am start -W -n ai.pickyour.android.preview/.PreviewActivity
+  -dname 'CN=Disposable Synthetic Demo' -keystore "$pya_demo_scratch/demo.p12" \
+  -storepass:env pya_demo_pass -keypass:env pya_demo_pass
+"$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$pya_demo_scratch/demo.p12" \
+  --ks-key-alias demo --ks-pass env:pya_demo_pass --out "$pya_demo_scratch/demo.apk" \
+  preview/build/outputs/apk/debug/preview-debug-unsigned.apk
+unset pya_demo_pass
+
+emulator -avd pyai_demo -port "$pya_demo_port" -no-snapshot -no-metrics -no-audio &
+pya_demo_pid=$!
+timeout 120 adb -s "$pya_demo_serial" wait-for-device
 ```
 
-Choose your own throwaway `PASS`. Use a port that no other emulator is using; the
-CI lane owns `5554` on its own runner. Never use a shared or personal device for
-this step, and never commit or upload the key, the signed copy or AVD data.
-Afterwards, stop only your own emulator (`adb -s emulator-5556 emu kill`) and
-delete `$T`.
+Once the emulator home screen is ready, install and launch the preview:
+
+```bash
+adb -s "$pya_demo_serial" install "$pya_demo_scratch/demo.apk"
+adb -s "$pya_demo_serial" shell am start -W -n ai.pickyour.android.preview/.PreviewActivity
+```
+
+Use this emulator alone. Keep the disposable key, signed APK and AVD data local.
+Exit the dedicated shell after rehearsal to stop the emulator process it started
+and clear the scratch directory.
 
 ### Demo walkthrough
 
@@ -115,7 +152,7 @@ They use the exact labels the harness matches.
 2. **Autosave across process death.** Fill *Draft title (up to 120 characters)*,
    *Draft objective (optional)* and *Draft context (optional)*. Wait for
    `Saved locally.` with *Save locally* disabled. Press HOME, then run
-   `adb -s emulator-5556 shell am force-stop ai.pickyour.android.preview`. Relaunch:
+   `adb -s "$pya_demo_serial" shell am force-stop ai.pickyour.android.preview`. Relaunch:
    the same fields and ID return.
 3. **Pending input across rotation.** Enter `invalid` in *Requests per day*. The
    invalid-workload explanation appears and *Save locally* stays disabled. Rotate
