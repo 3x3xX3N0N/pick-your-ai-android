@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/home_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/pya_screen_gutter">
+
+        <TextView
+            android:id="@+id/home_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            tools:targetApi="28"
+            android:text="@string/home_title"
+            android:textAppearance="@style/TextAppearance.PickYourAI.Headline" />
+
+        <TextView
+            android:id="@+id/home_tagline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/pya_space_s"
+            android:text="@string/home_tagline"
+            android:textAppearance="@style/TextAppearance.PickYourAI.Muted" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/pya_space_xxl"
+            android:accessibilityHeading="true"
+            tools:targetApi="28"
+            android:text="@string/home_areas_heading"
+            android:textAppearance="@style/TextAppearance.PickYourAI.Label" />
+
+        <LinearLayout
+            android:id="@+id/home_area_links"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/pya_space_xs"
+            android:orientation="vertical" />
+    </LinearLayout>
+</ScrollView>

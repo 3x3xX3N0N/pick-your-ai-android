@@ -62,8 +62,8 @@ owns = [
 ]
 does_not_own = [
   "Android UI / native screens / Views — belongs to module:preview",
-  "Durable Android storage / network / credential adapters — belongs to future module:data",
-  "Product composition and release application — belongs to future module:app",
+  "Durable Android storage / network / credential adapters — belongs to module:data",
+  "Product composition and release application — belongs to module:app",
   "Shared contract schema definitions (JSON/OpenAPI) — belongs to contracts/v1 (frozen, research #40)",
 ]
 depends_on = []
@@ -189,7 +189,7 @@ owns = [
   "SnapshotBundleCodec.kt",
 ]
 does_not_own = [
-  "Durable Android storage — belongs to future module:data",
+  "Durable Android storage — belongs to module:data",
   "The frozen contract value types — belong to core.contracts",
 ]
 invariants = ["Drafts project from the frozen snapshot; draft edits never mutate frozen v1"]
@@ -299,8 +299,8 @@ owns = [
 ]
 does_not_own = [
   "Canonical semantics / compatibility / revision policy — belongs to core",
-  "Durable storage — belongs to future module:data",
-  "Product composition / release application — belongs to future module:app",
+  "Durable storage — belongs to module:data",
+  "Product composition / release application — belongs to module:app",
 ]
 invariants = [
   "Preview is synthetic and opt-in; it does not ship and does not own canonical semantics",
@@ -308,19 +308,73 @@ invariants = [
 ]
 
 # ---------------------------------------------------------------------------
-# FUTURE MODULES (registered as planned, not yet created)
+# TOP-LEVEL MODULES: PRODUCT APPLICATION AND ANDROID ADAPTERS
 # ---------------------------------------------------------------------------
 
-# Product composition and native screens when the release application is created.
+# Product composition and native screens (#34 :app). Built with -PandroidPreview=true,
+# like :preview. Unsigned debug only; release disabled until signing/publisher decisions.
 [module.app]
 path = "app/src/main/kotlin/ai/pickyour/android/app"
-status = "future"
+status = "active"
+frozen = false
 depends_on = ["core", "data"]
-description = "Product composition and native screens for the release application. NOT created yet; adopting the name creates no module today."
+line_cap_soft = 400
+line_cap_hard = 600
+description = "Product composition and native platform-View screens for ai.pickyour.android: single activity, theme/design tokens, edge-to-edge, predictive back, navigation host and one seam per screen area. Opt-in via -PandroidPreview=true."
+owns = [
+  "MainActivity.kt and PickYourAiApplication.kt: theme selection, edge-to-edge insets, back dispatch, DataGraph ownership",
+  "Navigation (navigation/): ScreenArea, Destination, BackStack, Screen/ScreenHost/ScreenAreaProvider, ScreenRegistry, NavigationHost",
+  "One ScreenAreaProvider per area package: home, catalog, detail, compare, builder, summary, library, settings, help",
+  "Design tokens and themes as Android resources (res/values*/): colors, attrs, dimens, themes, type scale",
+]
+does_not_own = [
+  "Canonical semantics / compatibility / revision policy — belongs to core",
+  "Durable storage, preferences and app-private paths — belongs to module:data",
+  "The synthetic diagnostic — belongs to module:preview",
+  "Publisher identity, signing and Play delivery — unresolved release requirements",
+]
+submodules = []
+invariants = [
+  "Native platform Views only; no Compose. Kotlin; compile/target SDK 36, minSdk 26",
+  "Screens reach storage only through the module:data interfaces handed over by ScreenHost.data",
+  "Destinations carry small string ids only; ScreenArea keys are persisted in saved state and never renamed",
+  "Unknown capacity/prices render as 'Unknown - not measured yet' (R.string.unknown_not_measured), never as a known value",
+]
+gotchas = [
+  "Navigation logic in navigation/ (BackStack, Destination, ScreenArea) is SDK-free UI composition; domain logic still belongs in core",
+]
 
-# Android storage / network / credential adapters behind explicit interfaces.
+# Android storage / network / credential adapters behind explicit interfaces (#34 :data).
 [module.data]
 path = "data/src/main/kotlin/ai/pickyour/android/data"
-status = "future"
+status = "active"
+frozen = false
 depends_on = ["core"]
-description = "Android storage / network / credential adapters behind explicit interfaces. Only created when extraction has a concrete boundary benefit. NOT created yet."
+line_cap_soft = 300
+line_cap_hard = 450
+description = "Android adapters behind interfaces: DataGraph (the seam :app consumes), settings over SharedPreferences, app-private directories, and the :core LocalDraftStore rooted there. Opt-in via -PandroidPreview=true."
+owns = [
+  "DataGraph.kt: DataGraph interface and AndroidDataGraph default wiring",
+  "settings/: ThemePreference, SettingsStore, SharedPreferencesSettingsStore, InMemorySettingsStore",
+  "storage/: AppDirectories and AndroidAppDirectories (no-backup app-private paths)",
+]
+does_not_own = [
+  "The revision store itself (LocalDraftStore) — belongs to core.drafts; data only roots it in app storage",
+  "Screens and UI state — belongs to module:app",
+  "Network, accounts and credentials — no accepted service handoff yet (#35/#57)",
+]
+submodules = []
+invariants = [
+  "No second revision engine or database rewrite: drafts use the core LocalDraftStore (#34)",
+  "Writes that callers acknowledge are durable first (SharedPreferences commit, core store sync)",
+  "No Android UI dependency; module:app depends on data, never the reverse",
+]
+
+# Packages inside :app and :data (not separate Gradle modules or dependency edges).
+[leaf_packages.app]
+description = "Packages below ai.pickyour.android.app. Each screen-area package owns one <Area>Area.kt provider."
+packages = ["navigation", "ui", "home", "catalog", "detail", "compare", "builder", "summary", "library", "settings", "help"]
+
+[leaf_packages.data]
+description = "Packages below ai.pickyour.android.data."
+packages = ["settings", "storage"]

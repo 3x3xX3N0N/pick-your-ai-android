@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design tokens from pick-your-ai-website docs/DESIGN_SYSTEM.md (src/styles/mock.css :root and
+     html.light, with index.css's AA contrast floor for dim and on-accent). Use them through the
+     theme attributes in attrs.xml, never directly in screens. -->
+<resources>
+    <!-- Dark (website default) -->
+    <color name="pya_dark_bg">#080E16</color>
+    <color name="pya_dark_bg2">#0D1420</color>
+    <color name="pya_dark_surface">#101927</color>
+    <color name="pya_dark_surface2">#15202F</color>
+    <color name="pya_dark_surface3">#1A2939</color>
+    <color name="pya_dark_line">#263441</color>
+    <color name="pya_dark_line2">#334351</color>
+    <color name="pya_dark_text">#EAF2F3</color>
+    <color name="pya_dark_muted">#91A5B3</color>
+    <!-- Lifted from #627784 for 4.5:1 (index.css contrast floor). -->
+    <color name="pya_dark_dim">#809BA8</color>
+    <color name="pya_dark_accent">#69E5BD</color>
+    <color name="pya_dark_accent2">#28B899</color>
+    <color name="pya_dark_on_accent">#072B25</color>
+    <color name="pya_dark_orange">#F3B76C</color>
+    <color name="pya_dark_red">#FB817C</color>
+    <color name="pya_dark_blue">#91B8FA</color>
+    <color name="pya_dark_pass_text">#83EAC0</color>
+    <color name="pya_dark_pass_line">#42735D</color>
+    <color name="pya_dark_pass_fill">#14291F</color>
+    <color name="pya_dark_fail_text">#FFADA6</color>
+    <color name="pya_dark_fail_line">#805354</color>
+    <color name="pya_dark_fail_fill">#39282D</color>
+    <color name="pya_dark_unknown_text">#F8D09D</color>
+    <color name="pya_dark_unknown_line">#80624C</color>
+    <color name="pya_dark_unknown_fill">#33291F</color>
+
+    <!-- Light -->
+    <color name="pya_light_bg">#F4F8F7</color>
+    <color name="pya_light_bg2">#F0F5F4</color>
+    <color name="pya_light_surface">#FFFFFF</color>
+    <color name="pya_light_surface2">#EAF0EF</color>
+    <color name="pya_light_surface3">#E5EEED</color>
+    <color name="pya_light_line">#CAD9D7</color>
+    <color name="pya_light_line2">#9EBBB4</color>
+    <color name="pya_light_text">#12302E</color>
+    <color name="pya_light_muted">#52716E</color>
+    <!-- Lifted from #6C8784 for 4.5:1 on white (index.css contrast floor). -->
+    <color name="pya_light_dim">#55706C</color>
+    <color name="pya_light_accent">#13775E</color>
+    <color name="pya_light_accent2">#0E846A</color>
+    <color name="pya_light_on_accent">#FFFFFF</color>
+    <!-- The website keeps one orange/red/blue for both themes; light status text uses the badge colors. -->
+    <color name="pya_light_orange">#F3B76C</color>
+    <color name="pya_light_red">#FB817C</color>
+    <color name="pya_light_blue">#91B8FA</color>
+    <color name="pya_light_pass_text">#0F5F45</color>
+    <color name="pya_light_pass_line">#9ECDC0</color>
+    <color name="pya_light_pass_fill">#E9F6F1</color>
+    <color name="pya_light_fail_text">#922F2A</color>
+    <color name="pya_light_fail_line">#E0A7A3</color>
+    <color name="pya_light_fail_fill">#FDECEB</color>
+    <color name="pya_light_unknown_text">#7A4D13</color>
+    <color name="pya_light_unknown_line">#E3C08C</color>
+    <color name="pya_light_unknown_fill">#FDF3E2</color>
+</resources>

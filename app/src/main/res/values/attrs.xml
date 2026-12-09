@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Theme-resolved design tokens. Screens use ?attr/pya*, so one layout serves both themes. -->
+<resources>
+    <attr name="pyaBg" format="color" />
+    <attr name="pyaBg2" format="color" />
+    <attr name="pyaSurface" format="color" />
+    <attr name="pyaSurface2" format="color" />
+    <attr name="pyaSurface3" format="color" />
+    <attr name="pyaLine" format="color" />
+    <attr name="pyaLine2" format="color" />
+    <attr name="pyaText" format="color" />
+    <attr name="pyaMuted" format="color" />
+    <attr name="pyaDim" format="color" />
+    <attr name="pyaAccent" format="color" />
+    <attr name="pyaAccent2" format="color" />
+    <attr name="pyaOnAccent" format="color" />
+    <attr name="pyaOrange" format="color" />
+    <attr name="pyaRed" format="color" />
+    <attr name="pyaBlue" format="color" />
+    <attr name="pyaPassText" format="color" />
+    <attr name="pyaPassLine" format="color" />
+    <attr name="pyaPassFill" format="color" />
+    <attr name="pyaFailText" format="color" />
+    <attr name="pyaFailLine" format="color" />
+    <attr name="pyaFailFill" format="color" />
+    <attr name="pyaUnknownText" format="color" />
+    <attr name="pyaUnknownLine" format="color" />
+    <attr name="pyaUnknownFill" format="color" />
+</resources>

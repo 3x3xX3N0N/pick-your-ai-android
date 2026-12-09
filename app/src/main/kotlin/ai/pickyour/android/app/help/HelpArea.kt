@@ -1,0 +1,23 @@
+package ai.pickyour.android.app.help
+
+import ai.pickyour.android.app.R
+import ai.pickyour.android.app.navigation.Destination
+import ai.pickyour.android.app.navigation.Screen
+import ai.pickyour.android.app.navigation.ScreenArea
+import ai.pickyour.android.app.navigation.ScreenAreaProvider
+import ai.pickyour.android.app.navigation.ScreenHost
+import ai.pickyour.android.app.ui.PlaceholderScreen
+
+/** Seam for the HELP area. The default is a [PlaceholderScreen]; replace [create] to ship the real screen. */
+object HelpArea : ScreenAreaProvider {
+    override val area = ScreenArea.HELP
+    override val titleRes = R.string.area_help
+
+    const val ARG_TOPIC = "topic"
+
+    fun destination(topic: String? = null): Destination =
+        Destination(area, topic?.let { mapOf(ARG_TOPIC to it) } ?: emptyMap())
+
+    override fun create(host: ScreenHost, destination: Destination): Screen =
+        PlaceholderScreen(host, destination, titleRes)
+}

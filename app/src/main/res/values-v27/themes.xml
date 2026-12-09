@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- API 27+: navigation bar icons follow the theme. -->
+<resources>
+    <style name="Theme.PickYourAI.Dark" parent="Base.Theme.PickYourAI.Dark">
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+    <style name="Theme.PickYourAI.Light" parent="Base.Theme.PickYourAI.Light">
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>
