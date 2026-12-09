@@ -16,10 +16,10 @@
 # - core package depends_on lists actual cross-package Kotlin imports, aggregated
 #   recursively to the first segment below ai.pickyour.core, excluding self-imports.
 #   Names resolve to module.core.<name> or leaf_packages.core.packages.
-# - Containment is separate: core.submodules names its eight registered packages;
+# - Containment is separate: core.submodules names its nine registered packages;
 #   evidence.submodules names nested folders, not additional Gradle modules or edges.
 # - Named source references in owns use .kt file names relative to the entry's path.
-# - The 14-package inventory counts immediate packages below ai.pickyour.core;
+# - The 15-package inventory counts immediate packages below ai.pickyour.core;
 #   nested evidence packages are included recursively in evidence.
 # - status: future means the module is planned but not created yet.
 # - frozen: true applies to the imported contract package at its declared path,
@@ -67,7 +67,7 @@ does_not_own = [
   "Shared contract schema definitions (JSON/OpenAPI) — belongs to contracts/v1 (frozen, research #40)",
 ]
 depends_on = []
-submodules = ["contracts", "evidence", "evaluation", "drafts", "pricing", "comparison", "importing", "preview"]
+submodules = ["contracts", "evidence", "evaluation", "drafts", "pricing", "comparison", "importing", "preview", "prototype"]
 invariants = [
   "SDK-independent: core code must not import the Android SDK or any UI framework",
   "Canonical semantics live here; UI does not own compatibility or revision policy",
@@ -284,6 +284,32 @@ invariants = [
   "Core-side preview logic is SDK-independent; the diagnostic UI lives in the :preview module",
 ]
 
+# core.prototype — the Android #29 information-architecture prototype model (synthetic, scripted).
+[module.core.prototype]
+path = "core/src/main/kotlin/ai/pickyour/core/prototype"
+status = "active"
+frozen = false
+depends_on = ["contracts", "evidence"]
+line_cap_soft = 200
+line_cap_hard = 300
+description = "SDK-free model behind the #29 IA prototype: synthetic catalog fixture, prototype build and codec, summary (state, slot rows, scripted findings, known subtotal and coverage), comparison, screen map, scenarios and primary journeys. Prototype review material, not product semantics."
+owns = [
+  "PrototypeCatalog.kt: synthetic slots, items, prices, evidence notes, scripted pairwise rules and assumptions",
+  "PrototypeBuild.kt: one item per slot; strict string codec for saved instance state",
+  "PrototypeSummary.kt: build state, slot rows, findings ordering, known subtotal/unpriced/coverage, comparison",
+  "PrototypeScreenMap.kt: screens, seeded scenarios and primary journeys",
+]
+does_not_own = [
+  "Compatibility evaluation of real builds — belongs to core.evaluation",
+  "Pricing and cost estimates — belongs to core.pricing",
+  "Prototype screens — belong to module:app (package prototype)",
+]
+invariants = [
+  "Synthetic only: ids start with synthetic-, evidence is unverified, capacity is never measured",
+  "Scripted findings use frozen v1 outcome/severity vocabulary; unknown never counts as passing and a missing price is never zero",
+  "Nothing outside the prototype area may depend on this package",
+]
+
 # ---------------------------------------------------------------------------
 # TOP-LEVEL MODULE: PREVIEW
 # ---------------------------------------------------------------------------
@@ -328,7 +354,8 @@ description = "Product composition and native platform-View screens for ai.picky
 owns = [
   "MainActivity.kt and PickYourAiApplication.kt: theme selection, edge-to-edge insets, back dispatch, DataGraph ownership",
   "Navigation (navigation/): ScreenArea, Destination, BackStack, Screen/ScreenHost/ScreenAreaProvider, ScreenRegistry, NavigationHost",
-  "One ScreenAreaProvider per area package: home, catalog, detail, compare, builder, summary, library, settings, help",
+  "One ScreenAreaProvider per area package: home, catalog, detail, compare, builder, summary, library, settings, help, prototype",
+  "prototype/: the #29 IA prototype shell (inner route stack, persistent summary bar/pane, page renderers) over core.prototype",
   "Design tokens and themes as Android resources (res/values*/): colors, attrs, dimens, themes, type scale",
 ]
 does_not_own = [
@@ -379,7 +406,7 @@ invariants = [
 # Packages inside :app and :data (not separate Gradle modules or dependency edges).
 [leaf_packages.app]
 description = "Packages below ai.pickyour.android.app. Each screen-area package owns one <Area>Area.kt provider."
-packages = ["navigation", "ui", "home", "catalog", "detail", "compare", "builder", "summary", "library", "settings", "help"]
+packages = ["navigation", "ui", "home", "catalog", "detail", "compare", "builder", "summary", "library", "settings", "help", "prototype"]
 
 [leaf_packages.data]
 description = "Packages below ai.pickyour.android.data."

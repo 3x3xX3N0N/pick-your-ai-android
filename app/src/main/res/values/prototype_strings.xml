@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android #29 information-architecture prototype. Original copy; synthetic data only. -->
+<resources>
+    <string name="area_prototype">Prototype walkthrough</string>
+
+    <!-- Persistent summary (bar on phones, pane on expanded widths). -->
+    <string name="prototype_summary_heading">This build</string>
+    <string name="prototype_bar_status">%1$s · %2$s</string>
+    <string name="prototype_bar_empty">nothing chosen yet</string>
+    <string name="prototype_bar_passed">no open checks</string>
+    <plurals name="prototype_bar_failing">
+        <item quantity="one">%d failing check</item>
+        <item quantity="other">%d failing checks</item>
+    </plurals>
+    <plurals name="prototype_bar_missing">
+        <item quantity="one">%d required part missing</item>
+        <item quantity="other">%d required parts missing</item>
+    </plurals>
+    <plurals name="prototype_bar_unknown">
+        <item quantity="one">%d check unconfirmed</item>
+        <item quantity="other">%d checks unconfirmed</item>
+    </plurals>
+    <string name="prototype_bar_cost">Known subtotal %1$s / month · %2$s · unpriced: %3$d</string>
+    <string name="prototype_bar_cost_empty">No costs yet</string>
+    <string name="prototype_action_why">Why this status</string>
+    <string name="prototype_action_prices">Price details</string>
+    <string name="prototype_action_summary">Full summary</string>
+
+    <string name="prototype_trail">Prototype › %1$s</string>
+    <string name="prototype_synthetic_banner">Synthetic prototype. Every item, price and finding here is invented to review layout and flow. None of it is catalog data.</string>
+
+    <!-- Screen names (also used in the breadcrumb and pane titles). -->
+    <string name="prototype_screen_map">Screen map</string>
+    <string name="prototype_screen_parts">Part list</string>
+    <string name="prototype_screen_catalog">Catalog</string>
+    <string name="prototype_screen_detail">Item detail</string>
+    <string name="prototype_screen_compare">Compare</string>
+    <string name="prototype_screen_summary">Build summary</string>
+    <string name="prototype_screen_reason">Reason</string>
+    <string name="prototype_screen_saved">Saved builds</string>
+
+    <!-- Screen map. -->
+    <string name="prototype_map_title">Prototype walkthrough</string>
+    <string name="prototype_map_journeys">Primary journeys</string>
+    <string name="prototype_map_steps">Steps: %1$s</string>
+    <string name="prototype_map_starts_from">Starts from: %1$s</string>
+    <string name="prototype_map_start">Start: %1$s</string>
+    <string name="prototype_map_states">Build states</string>
+    <string name="prototype_map_load">Load: %1$s</string>
+    <string name="prototype_map_screens">Screens</string>
+    <string name="prototype_journey_start">Start a build part by part</string>
+    <string name="prototype_journey_compare">Compare options and choose one</string>
+    <string name="prototype_journey_conflict">Resolve a failing check</string>
+    <string name="prototype_journey_unknown">Understand an unconfirmed check</string>
+    <string name="prototype_journey_cost">Review a partly priced total</string>
+    <string name="prototype_journey_saved">Save a build and reopen it</string>
+    <string name="prototype_scenario_empty">Empty build</string>
+    <string name="prototype_scenario_incomplete">Incomplete build</string>
+    <string name="prototype_scenario_incompatible">Build with a failing check</string>
+    <string name="prototype_scenario_unknown">Build with an unconfirmed check</string>
+    <string name="prototype_scenario_partial_price">Build with missing prices</string>
+    <string name="prototype_open_parts">Open the part list</string>
+    <string name="prototype_open_saved">Open saved builds</string>
+
+    <!-- Kinds (frozen v1 kind ids, Android wording). -->
+    <string name="prototype_kind_workload">Workload</string>
+    <string name="prototype_kind_deployment_mode">Deployment mode</string>
+    <string name="prototype_kind_model">Model</string>
+    <string name="prototype_kind_accelerator">Accelerator</string>
+    <string name="prototype_kind_inference_engine">Inference engine</string>
+    <string name="prototype_kind_storage">Storage</string>
+
+    <!-- Statuses: a symbol and a word, never color alone. -->
+    <string name="prototype_outcome_pass">✓ Pass</string>
+    <string name="prototype_outcome_fail">✕ Fail</string>
+    <string name="prototype_outcome_unknown">\? Unknown</string>
+    <string name="prototype_outcome_skipped">– Skipped</string>
+    <string name="prototype_outcome_not_checked">– Not checked yet</string>
+    <string name="prototype_severity_error">Error</string>
+    <string name="prototype_severity_warning">Warning</string>
+    <string name="prototype_severity_info">Information</string>
+    <string name="prototype_state_empty">○ Empty</string>
+    <string name="prototype_state_incompatible">✕ Incompatible</string>
+    <string name="prototype_state_incomplete">! Incomplete</string>
+    <string name="prototype_state_unknown">\? Unconfirmed</string>
+    <string name="prototype_state_passed">✓ No open checks</string>
+    <string name="prototype_state_empty_why">Nothing is chosen yet. Start with a workload, then fill each required part.</string>
+    <string name="prototype_state_incompatible_why">At least one check fails. A failing check must be resolved before the build can be relied on.</string>
+    <string name="prototype_state_incomplete_why">Some required parts are not chosen, so related checks are skipped and the total is partial.</string>
+    <string name="prototype_state_unknown_why">No check fails, but at least one could not be confirmed. Unknown is never treated as compatible.</string>
+    <string name="prototype_state_passed_why">Every check that ran passed for this synthetic build.</string>
+    <string name="prototype_coverage_complete">all chosen parts priced</string>
+    <string name="prototype_coverage_partial">partly priced</string>
+    <string name="prototype_coverage_unknown">no known prices</string>
+    <string name="prototype_verification_verified">Verified</string>
+    <string name="prototype_verification_user_supplied">Supplied by a user</string>
+    <string name="prototype_verification_estimated">Estimated</string>
+    <string name="prototype_verification_unverified">Unverified</string>
+
+    <!-- Part list. -->
+    <string name="prototype_parts_empty">Nothing is chosen yet. Choose a part to start.</string>
+    <string name="prototype_parts_missing">Still needed: %1$s.</string>
+    <string name="prototype_slot_required">%1$s · required</string>
+    <string name="prototype_slot_optional">%1$s · optional</string>
+    <string name="prototype_slot_not_chosen">Not chosen</string>
+    <string name="prototype_choose_kind">Choose: %1$s</string>
+    <string name="prototype_change_kind">Change: %1$s</string>
+    <string name="prototype_remove_kind">Remove: %1$s</string>
+    <string name="prototype_why_slot">Why this status: %1$s</string>
+    <string name="prototype_details_of">Details: %1$s</string>
+    <string name="prototype_price_line">Price: %1$s</string>
+    <string name="prototype_capacity_line">Capacity: %1$s</string>
+    <string name="prototype_parts_actions">Build actions</string>
+    <string name="prototype_save_build">Save this build</string>
+
+    <!-- Catalog, detail and compare. -->
+    <string name="prototype_catalog_title">Choose: %1$s</string>
+    <string name="prototype_catalog_hint">Each row shows what choosing it would do to this build.</string>
+    <string name="prototype_choose_item">Choose %1$s</string>
+    <string name="prototype_chosen_marker">Chosen for this build</string>
+    <string name="prototype_if_chosen">If chosen: %1$s · build %2$s</string>
+    <string name="prototype_compare_heading">Compare</string>
+    <string name="prototype_compare_mark">Compare %1$s</string>
+    <string name="prototype_compare_marked">Compare marked (%1$d)</string>
+    <string name="prototype_compare_need_two">Mark two or three items to compare them.</string>
+    <string name="prototype_compare_title">Compare: %1$s</string>
+    <string name="prototype_compare_value">%1$s: %2$s</string>
+    <string name="prototype_detail_price">Price</string>
+    <string name="prototype_detail_capacity">Capacity</string>
+    <string name="prototype_detail_evidence">Evidence</string>
+    <string name="prototype_detail_if_chosen">Effect on this build</string>
+    <string name="prototype_capacity_reason">No measured memory or speed exists for this item yet.</string>
+    <string name="prototype_evidence_source">Source: %1$s</string>
+    <string name="prototype_evidence_verification">Verification: %1$s</string>
+    <string name="prototype_evidence_checked">Checked: %1$s</string>
+    <string name="prototype_item_missing">Not in the prototype catalog</string>
+    <string name="prototype_item_missing_body">This page refers to something the prototype does not have. Go back to continue.</string>
+
+    <!-- Prices. -->
+    <string name="prototype_price_free">Free</string>
+    <string name="prototype_price_included">Included</string>
+    <string name="prototype_price_monthly">%1$s / month (synthetic)</string>
+    <string name="prototype_price_reason_free">The synthetic record marks this item as free.</string>
+    <string name="prototype_price_reason_included">The synthetic record says the cost is included in another part.</string>
+    <string name="prototype_price_reason_metered">A synthetic monthly rate is recorded for this item.</string>
+    <string name="prototype_price_reason_metered_unmeasured">This item is billed by use, but no rate was recorded, so its cost is unknown.</string>
+    <string name="prototype_price_reason_unknown">No price was recorded for this item, so its cost is unknown.</string>
+    <string name="prototype_price_effect_counted">Counted in the known subtotal.</string>
+    <string name="prototype_price_effect_not_counted">Not counted. It is not treated as zero, so the total is partial.</string>
+    <string name="prototype_price_effect_not_chosen">This item is not in the build, so it does not affect the total.</string>
+
+    <!-- Summary and reasons. -->
+    <string name="prototype_summary_missing">Required parts still missing</string>
+    <string name="prototype_summary_checks">Checks</string>
+    <string name="prototype_summary_counts">Fail: %1$d · Unknown: %2$d · Pass: %3$d · Skipped: %4$d</string>
+    <string name="prototype_summary_cost">Cost</string>
+    <string name="prototype_assumptions">Assumptions</string>
+    <string name="prototype_cost_empty">Nothing is chosen, so there is no total yet.</string>
+    <string name="prototype_cost_subtotal">Known subtotal: %1$s / month</string>
+    <string name="prototype_cost_coverage">Coverage: %1$s</string>
+    <string name="prototype_cost_unpriced_note">Unpriced parts are listed first. They are not counted as zero.</string>
+    <string name="prototype_cost_missing_note">Required parts that are not chosen yet are not in the total.</string>
+    <string name="prototype_why_finding">Why: %1$s</string>
+    <string name="prototype_why_price">Why this price: %1$s</string>
+    <string name="prototype_reason_state_title">Why this status</string>
+    <string name="prototype_reason_contributing">Checks behind this status</string>
+    <string name="prototype_reason_severity">Severity: %1$s</string>
+    <string name="prototype_reason_why">Why</string>
+    <string name="prototype_reason_fix">What you can do</string>
+    <string name="prototype_reason_involved">Parts involved</string>
+    <string name="prototype_reason_scripted">This result is scripted for the prototype; it is not an evaluation of real data.</string>
+    <string name="prototype_reason_cost_title">Price details</string>
+    <string name="prototype_reason_price_title">Price: %1$s</string>
+    <string name="prototype_reason_effect">Effect on the total</string>
+
+    <!-- Saved builds. -->
+    <string name="prototype_saved_scope">Prototype only: saved builds last while this walkthrough is open, including when the system restarts the app. They are not durable storage.</string>
+    <string name="prototype_saved_empty">No saved builds yet. Save the current build to compare it later.</string>
+    <string name="prototype_saved_name">Saved build %1$d</string>
+    <string name="prototype_saved_detail">Parts chosen: %1$d of %2$d · known subtotal %3$s / month · %4$s</string>
+    <string name="prototype_saved_is_current">Same as the current build</string>
+    <string name="prototype_saved_open">Open %1$s</string>
+    <string name="prototype_saved_delete">Delete %1$s</string>
+
+    <!-- Notices. -->
+    <string name="prototype_notice_chosen">Chosen: %1$s</string>
+    <string name="prototype_notice_removed">Removed: %1$s</string>
+    <string name="prototype_notice_loaded">Loaded: %1$s</string>
+    <string name="prototype_notice_saved">Saved as %1$s</string>
+    <string name="prototype_notice_opened">Opened %1$s</string>
+    <string name="prototype_notice_deleted">Deleted %1$s</string>
+</resources>
