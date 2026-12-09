@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Non-sensitive build and environment facts (#57); rows are added by EnvironmentDiagnosticsView. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/environment_diagnostics"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/pya_space_xl"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/environment_diagnostics_heading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        tools:targetApi="28"
+        android:text="@string/environment_diagnostics_heading"
+        android:textAppearance="@style/TextAppearance.PickYourAI.Label" />
+
+    <LinearLayout
+        android:id="@+id/environment_diagnostics_rows"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/pya_space_xs"
+        android:orientation="vertical" />
+</LinearLayout>

@@ -64,6 +64,10 @@ class ProductEnvironmentAdmissionTest {
     }
 
     @Test fun `unknown or missing selection is never defaulted`() {
+        assertNull(ProductEnvironmentAdmission.selectionFailure("preview"))
+        assertEquals(ConfigurationFailure.REAL_ENVIRONMENT_UNCONFIGURED, ProductEnvironmentAdmission.selectionFailure("staging"))
+        for (mode in listOf(null, "", "Preview", " preview", "production\n", "prod", "PREVIEW"))
+            assertEquals(ConfigurationFailure.UNKNOWN_ENVIRONMENT, ProductEnvironmentAdmission.selectionFailure(mode))
         for (mode in listOf(null, "", "Preview", " preview", "production\n", "prod", "PREVIEW"))
             denied(ProductEnvironmentAdmission.read(mode, "ai.pickyour.android", "0.0.1-skeleton", 1, untouched),
                 ConfigurationFailure.UNKNOWN_ENVIRONMENT)

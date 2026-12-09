@@ -49,6 +49,12 @@ object ProductEnvironmentAdmission {
     fun parse(selectedEnvironment: String?): ClientEnvironment? =
         ClientEnvironment.entries.firstOrNull { it.name.lowercase() == selectedEnvironment }
 
+    /** Why [selectedEnvironment] cannot be admitted whatever is packaged, or null if it has a profile. */
+    fun selectionFailure(selectedEnvironment: String?): ConfigurationFailure? {
+        val environment = parse(selectedEnvironment) ?: return ConfigurationFailure.UNKNOWN_ENVIRONMENT
+        return if (profile(environment) == null) ConfigurationFailure.REAL_ENVIRONMENT_UNCONFIGURED else null
+    }
+
     /** Does not read [input] unless the selected environment has a profile. The caller closes it. */
     fun read(
         selectedEnvironment: String?,
@@ -57,10 +63,8 @@ object ProductEnvironmentAdmission {
         applicationVersionCode: Int,
         input: InputStream?,
     ): ProductAdmission {
-        val environment = parse(selectedEnvironment)
-            ?: return ProductAdmission.Rejected(ConfigurationFailure.UNKNOWN_ENVIRONMENT)
-        val profile = profile(environment)
-            ?: return ProductAdmission.Rejected(ConfigurationFailure.REAL_ENVIRONMENT_UNCONFIGURED)
+        selectionFailure(selectedEnvironment)?.let { return ProductAdmission.Rejected(it) }
+        val profile = profile(parse(selectedEnvironment)!!)!!
         val failure = EnvironmentConfigurationCheck.check(profile, applicationId, applicationVersion,
             applicationVersionCode, input)
         return if (failure != null) ProductAdmission.Rejected(failure)
