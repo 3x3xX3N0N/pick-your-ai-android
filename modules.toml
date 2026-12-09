@@ -89,6 +89,8 @@ line_cap_soft = 200
 line_cap_hard = 300
 description = "Local v1 contract value adapters and the strict validator. Preserve frozen v1 bytes and semantics while maintaining Android conformance."
 owns = [
+  "ContractBoundary.kt (single typed admission for network/storage/import, #21)",
+  "ContractDocumentStore.kt (re-validating JVM file store for admitted documents, #21)",
   "ContractValues.kt",
   "DependencyGraph.kt",
   "FrozenBuildSnapshot.kt",
@@ -113,6 +115,8 @@ invariants = [
   "Never alter imported contracts/v1 to make a test pass. Shared field, meaning or version changes route through research #40 with agreed versioning and affected-owner review.",
   "Local Kotlin implementation fixes use normal Android review; frozen-contract conformance and existing acceptance requirements still apply.",
   "Decimal money round-trips without binary-float change; invalid kind/enum/version is rejected",
+  "Network, storage and import callers admit documents through ContractBoundary; stored bytes are re-admitted on every read",
+  "Every closed wire enum is listed in ContractModelParityTest against its frozen schema pointer",
 ]
 gotchas = [
   "Known import cycle: contracts -> evidence -> contracts. Local adapters import evidence status values; this record does not authorize changing frozen v1.",
@@ -357,9 +361,11 @@ owns = [
   "DataGraph.kt: DataGraph interface and AndroidDataGraph default wiring",
   "settings/: ThemePreference, SettingsStore, SharedPreferencesSettingsStore, InMemorySettingsStore",
   "storage/: AppDirectories and AndroidAppDirectories (no-backup app-private paths)",
+  "DataGraph.contractStore(): roots the core ContractDocumentStore in no-backup app storage",
 ]
 does_not_own = [
   "The revision store itself (LocalDraftStore) — belongs to core.drafts; data only roots it in app storage",
+  "Contract admission and the contract document store — belong to core.contracts; data only roots the store",
   "Screens and UI state — belongs to module:app",
   "Network, accounts and credentials — no accepted service handoff yet (#35/#57)",
 ]
