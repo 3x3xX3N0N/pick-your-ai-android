@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- API 29+: content is padded by system-bar insets, so no system scrim is drawn. -->
+<resources>
+    <style name="Theme.PickYourAI.Dark" parent="Base.Theme.PickYourAI.Dark">
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+    </style>
+    <style name="Theme.PickYourAI.Light" parent="Base.Theme.PickYourAI.Light">
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+    </style>
+</resources>

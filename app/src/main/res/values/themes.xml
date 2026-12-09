@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The full type scale is provided for later screens. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources">
+    <!-- Tokens resolve through ?attr/pya*; Base themes hold everything API 26 understands. -->
+    <style name="Base.Theme.PickYourAI.Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="pyaBg">@color/pya_dark_bg</item>
+        <item name="pyaBg2">@color/pya_dark_bg2</item>
+        <item name="pyaSurface">@color/pya_dark_surface</item>
+        <item name="pyaSurface2">@color/pya_dark_surface2</item>
+        <item name="pyaSurface3">@color/pya_dark_surface3</item>
+        <item name="pyaLine">@color/pya_dark_line</item>
+        <item name="pyaLine2">@color/pya_dark_line2</item>
+        <item name="pyaText">@color/pya_dark_text</item>
+        <item name="pyaMuted">@color/pya_dark_muted</item>
+        <item name="pyaDim">@color/pya_dark_dim</item>
+        <item name="pyaAccent">@color/pya_dark_accent</item>
+        <item name="pyaAccent2">@color/pya_dark_accent2</item>
+        <item name="pyaOnAccent">@color/pya_dark_on_accent</item>
+        <item name="pyaOrange">@color/pya_dark_orange</item>
+        <item name="pyaRed">@color/pya_dark_red</item>
+        <item name="pyaBlue">@color/pya_dark_blue</item>
+        <item name="pyaPassText">@color/pya_dark_pass_text</item>
+        <item name="pyaPassLine">@color/pya_dark_pass_line</item>
+        <item name="pyaPassFill">@color/pya_dark_pass_fill</item>
+        <item name="pyaFailText">@color/pya_dark_fail_text</item>
+        <item name="pyaFailLine">@color/pya_dark_fail_line</item>
+        <item name="pyaFailFill">@color/pya_dark_fail_fill</item>
+        <item name="pyaUnknownText">@color/pya_dark_unknown_text</item>
+        <item name="pyaUnknownLine">@color/pya_dark_unknown_line</item>
+        <item name="pyaUnknownFill">@color/pya_dark_unknown_fill</item>
+        <item name="android:colorBackground">@color/pya_dark_bg</item>
+        <item name="android:windowBackground">@color/pya_dark_bg</item>
+        <item name="android:colorPrimary">@color/pya_dark_accent</item>
+        <item name="android:colorAccent">@color/pya_dark_accent</item>
+        <item name="android:colorControlActivated">@color/pya_dark_accent</item>
+        <item name="android:textColorPrimary">@color/pya_dark_text</item>
+        <item name="android:textColorSecondary">@color/pya_dark_muted</item>
+        <item name="android:textColorHint">@color/pya_dark_dim</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Base.Theme.PickYourAI.Light" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="pyaBg">@color/pya_light_bg</item>
+        <item name="pyaBg2">@color/pya_light_bg2</item>
+        <item name="pyaSurface">@color/pya_light_surface</item>
+        <item name="pyaSurface2">@color/pya_light_surface2</item>
+        <item name="pyaSurface3">@color/pya_light_surface3</item>
+        <item name="pyaLine">@color/pya_light_line</item>
+        <item name="pyaLine2">@color/pya_light_line2</item>
+        <item name="pyaText">@color/pya_light_text</item>
+        <item name="pyaMuted">@color/pya_light_muted</item>
+        <item name="pyaDim">@color/pya_light_dim</item>
+        <item name="pyaAccent">@color/pya_light_accent</item>
+        <item name="pyaAccent2">@color/pya_light_accent2</item>
+        <item name="pyaOnAccent">@color/pya_light_on_accent</item>
+        <item name="pyaOrange">@color/pya_light_orange</item>
+        <item name="pyaRed">@color/pya_light_red</item>
+        <item name="pyaBlue">@color/pya_light_blue</item>
+        <item name="pyaPassText">@color/pya_light_pass_text</item>
+        <item name="pyaPassLine">@color/pya_light_pass_line</item>
+        <item name="pyaPassFill">@color/pya_light_pass_fill</item>
+        <item name="pyaFailText">@color/pya_light_fail_text</item>
+        <item name="pyaFailLine">@color/pya_light_fail_line</item>
+        <item name="pyaFailFill">@color/pya_light_fail_fill</item>
+        <item name="pyaUnknownText">@color/pya_light_unknown_text</item>
+        <item name="pyaUnknownLine">@color/pya_light_unknown_line</item>
+        <item name="pyaUnknownFill">@color/pya_light_unknown_fill</item>
+        <item name="android:colorBackground">@color/pya_light_bg</item>
+        <item name="android:windowBackground">@color/pya_light_bg</item>
+        <item name="android:colorPrimary">@color/pya_light_accent</item>
+        <item name="android:colorAccent">@color/pya_light_accent</item>
+        <item name="android:colorControlActivated">@color/pya_light_accent</item>
+        <item name="android:textColorPrimary">@color/pya_light_text</item>
+        <item name="android:textColorSecondary">@color/pya_light_muted</item>
+        <item name="android:textColorHint">@color/pya_light_dim</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <!-- Type scale. The website's faces (Space Grotesk display, DM Sans body, IBM Plex Mono labels)
+         are not bundled: asset reuse waits for the website #18 handoff, so platform families stand in. -->
+    <style name="TextAppearance.PickYourAI" parent="android:TextAppearance.Material">
+        <item name="android:textColor">?attr/pyaText</item>
+        <item name="android:textSize">@dimen/pya_text_body</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="TextAppearance.PickYourAI.Display">
+        <item name="android:textSize">@dimen/pya_text_display</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="TextAppearance.PickYourAI.Headline">
+        <item name="android:textSize">@dimen/pya_text_headline</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="TextAppearance.PickYourAI.Title">
+        <item name="android:textSize">@dimen/pya_text_title</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="TextAppearance.PickYourAI.TitleSmall">
+        <item name="android:textSize">@dimen/pya_text_title_small</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="TextAppearance.PickYourAI.BodyLarge">
+        <item name="android:textSize">@dimen/pya_text_body_large</item>
+    </style>
+    <style name="TextAppearance.PickYourAI.Body" />
+    <style name="TextAppearance.PickYourAI.Muted">
+        <item name="android:textColor">?attr/pyaMuted</item>
+    </style>
+    <style name="TextAppearance.PickYourAI.Label">
+        <item name="android:textSize">@dimen/pya_text_label</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="TextAppearance.PickYourAI.Caption">
+        <item name="android:textSize">@dimen/pya_text_caption</item>
+        <item name="android:textColor">?attr/pyaDim</item>
+    </style>
+    <style name="TextAppearance.PickYourAI.Mono">
+        <item name="android:textSize">@dimen/pya_text_mono</item>
+        <item name="android:textColor">?attr/pyaMuted</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+
+    <!-- A full-width navigation row: labelled platform Button at the touch minimum. -->
+    <style name="Widget.PickYourAI.NavRow" parent="android:Widget.Material.Button.Borderless">
+        <item name="android:minHeight">@dimen/pya_touch_min</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textAppearance">@style/TextAppearance.PickYourAI.BodyLarge</item>
+        <item name="android:textColor">?attr/pyaAccent</item>
+        <item name="android:paddingStart">@dimen/pya_space_s</item>
+        <item name="android:paddingEnd">@dimen/pya_space_s</item>
+    </style>
+
+    <!-- Concrete themes; values-v27/values-v29 add system-bar items for newer platforms. -->
+    <style name="Theme.PickYourAI.Dark" parent="Base.Theme.PickYourAI.Dark" />
+    <style name="Theme.PickYourAI.Light" parent="Base.Theme.PickYourAI.Light" />
+
+    <!-- Manifest/launch theme: light by default, dark in night mode (values-night). The activity
+         then applies the stored preference via ThemeSelection before inflating. -->
+    <style name="Theme.PickYourAI" parent="Theme.PickYourAI.Light" />
+</resources>

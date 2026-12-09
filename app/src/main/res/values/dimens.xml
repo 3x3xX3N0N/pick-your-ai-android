@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spacing, shape and type scale. Website px map to dp/sp 1:1; mobile breakpoints chosen
+     where the website clamps (hero 40-46px at 390px wide, section heads 27-32px, body 14px). -->
+<!-- The full scale is provided for later screens. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources">
+    <dimen name="pya_space_xxs">4dp</dimen>
+    <dimen name="pya_space_xs">6dp</dimen>
+    <dimen name="pya_space_s">8dp</dimen>
+    <dimen name="pya_space_m">12dp</dimen>
+    <dimen name="pya_space_l">16dp</dimen>
+    <dimen name="pya_space_xl">20dp</dimen>
+    <dimen name="pya_space_xxl">24dp</dimen>
+    <dimen name="pya_space_xxxl">32dp</dimen>
+    <dimen name="pya_screen_gutter">20dp</dimen>
+
+    <dimen name="pya_radius">12dp</dimen>
+    <dimen name="pya_line_width">1dp</dimen>
+    <!-- Android's 48dp target (website: 42px buttons, 24px WCAG floor). -->
+    <dimen name="pya_touch_min">48dp</dimen>
+    <dimen name="pya_row_height">44dp</dimen>
+
+    <dimen name="pya_text_display">40sp</dimen>
+    <dimen name="pya_text_headline">32sp</dimen>
+    <dimen name="pya_text_title">24sp</dimen>
+    <dimen name="pya_text_title_small">20sp</dimen>
+    <dimen name="pya_text_body_large">15sp</dimen>
+    <dimen name="pya_text_body">14sp</dimen>
+    <dimen name="pya_text_label">13sp</dimen>
+    <dimen name="pya_text_caption">12sp</dimen>
+    <dimen name="pya_text_mono">11sp</dimen>
+</resources>
