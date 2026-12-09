@@ -16,10 +16,10 @@
 # - core package depends_on lists actual cross-package Kotlin imports, aggregated
 #   recursively to the first segment below ai.pickyour.core, excluding self-imports.
 #   Names resolve to module.core.<name> or leaf_packages.core.packages.
-# - Containment is separate: core.submodules names its eight registered packages;
+# - Containment is separate: core.submodules names its nine registered packages;
 #   evidence.submodules names nested folders, not additional Gradle modules or edges.
 # - Named source references in owns use .kt file names relative to the entry's path.
-# - The 14-package inventory counts immediate packages below ai.pickyour.core;
+# - The 15-package inventory counts immediate packages below ai.pickyour.core;
 #   nested evidence packages are included recursively in evidence.
 # - status: future means the module is planned but not created yet.
 # - frozen: true applies to the imported contract package at its declared path,
@@ -67,7 +67,7 @@ does_not_own = [
   "Shared contract schema definitions (JSON/OpenAPI) — belongs to contracts/v1 (frozen, research #40)",
 ]
 depends_on = []
-submodules = ["contracts", "evidence", "evaluation", "drafts", "pricing", "comparison", "importing", "preview"]
+submodules = ["contracts", "evidence", "evaluation", "drafts", "pricing", "comparison", "importing", "preview", "planning"]
 invariants = [
   "SDK-independent: core code must not import the Android SDK or any UI framework",
   "Canonical semantics live here; UI does not own compatibility or revision policy",
@@ -243,6 +243,33 @@ does_not_own = [
 ]
 invariants = [
   "The bounded reader rejects malformed input and preserves unknown values; it never fabricates fields",
+]
+
+# Deployment and monitoring planning summary and its redacted export (Android #52).
+[module.core.planning]
+path = "core/src/main/kotlin/ai/pickyour/core/planning"
+status = "active"
+frozen = false
+depends_on = ["contracts", "drafts", "evaluation", "invalidation"]
+line_cap_soft = 250
+line_cap_hard = 350
+description = "Core T6 planning summary per deployment mode (API, managed, self-hosted, hybrid): prerequisites, monitoring considerations and limitations, unresolved decisions, credentials to obtain separately, operations needing later authorization, and the redacted text/JSON export."
+owns = [
+  "DeploymentPlanGuidance.kt: source-bound per-mode reference text and the planning edition/sources",
+  "DeploymentPlan.kt: DeploymentPlanInput, DeploymentPlan and DeploymentPlanner",
+  "DeploymentPlanExport.kt: PlanRedaction (export redaction boundary) and DeploymentPlanExport",
+]
+does_not_own = [
+  "Deployment mode resolution from the catalog — the caller supplies the mode (see core.evaluation)",
+  "Readiness evaluation and cost estimation — core.evaluation and core.pricing; the plan only retains their results",
+  "Provisioning, deployment, monitoring activation or credential resolution — out of scope; never performed",
+  "Plan rendering and sharing UI — belongs to module:app",
+]
+invariants = [
+  "Planning only: no file, network, process or credential side effect; operations are labels, never commands",
+  "Exports omit draft objective/context, selection notes/extensions, credential and approval references, fields outside frozen contract 1.0.0 and credential-like values",
+  "Readiness findings, cost coverage and limitations are retained in every export; unknown stays 'Unknown - not measured yet'",
+  "No deployment mode is inferred; an unselected mode is an unresolved decision",
 ]
 
 # ---------------------------------------------------------------------------
