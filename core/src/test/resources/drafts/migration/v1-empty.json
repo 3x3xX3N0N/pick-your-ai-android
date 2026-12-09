@@ -1,0 +1,27 @@
+{
+  "local_format_version": 1,
+  "revision": 0,
+  "content": {
+    "objective": null,
+    "context": null,
+    "primaryModel": null,
+    "optional": {
+      "T3": {
+        "activation": "DISABLED",
+        "selections": [],
+        "settings": {}
+      },
+      "T4": {
+        "activation": "DISABLED",
+        "selections": [],
+        "settings": {}
+      },
+      "T5": {
+        "activation": "DISABLED",
+        "selections": [],
+        "settings": {}
+      }
+    }
+  },
+  "metadata": {}
+}

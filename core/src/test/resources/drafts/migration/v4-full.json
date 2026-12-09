@@ -1,0 +1,370 @@
+{
+  "local_format_version" : 4,
+  "revision" : 4,
+  "legacy_source_hash" : null,
+  "history" : [ {
+    "number" : 0,
+    "change" : "INITIAL",
+    "restored_from" : null,
+    "selection_change" : null,
+    "content" : {
+      "objective" : "synthetic objective",
+      "context" : "synthetic context",
+      "primaryModel" : "synthetic-model-1",
+      "components" : {
+        "selections" : [ ],
+        "links" : [ ]
+      },
+      "workload" : {
+        "region" : "synthetic-region",
+        "currency" : "EUR",
+        "monthly_budget_amount" : "10.00",
+        "requests_per_day" : 0,
+        "avg_input_tokens" : null,
+        "avg_output_tokens" : null,
+        "max_concurrency" : 2,
+        "max_latency_ms" : null,
+        "data_classification" : "public"
+      },
+      "optional" : {
+        "T3" : {
+          "activation" : "ENABLED",
+          "selections" : [ "synthetic-item-1" ],
+          "settings" : {
+            "synthetic.setting" : "0.50"
+          }
+        },
+        "T4" : {
+          "activation" : "UNKNOWN",
+          "selections" : [ ],
+          "settings" : { }
+        },
+        "T5" : {
+          "activation" : "DISABLED",
+          "selections" : [ ],
+          "settings" : { }
+        }
+      }
+    },
+    "metadata" : {
+      "preview.title" : "synthetic full",
+      "preview.format" : "1"
+    }
+  }, {
+    "number" : 1,
+    "change" : "EDIT",
+    "restored_from" : null,
+    "selection_change" : null,
+    "content" : {
+      "objective" : "synthetic objective",
+      "context" : "synthetic context",
+      "primaryModel" : "synthetic-model-1",
+      "components" : {
+        "selections" : [ {
+          "id" : "sel_model",
+          "kind" : "model",
+          "catalog_item_id" : "cat.model.fixture",
+          "catalog_item_version" : "2026.10-demo",
+          "role" : "primary",
+          "enabled" : true,
+          "settings" : {
+            "serving_mode" : "weights",
+            "precision" : "fp16",
+            "max_output_tokens" : 512,
+            "temperature" : 0.4
+          }
+        }, {
+          "id" : "sel_host",
+          "kind" : "hosting_platform",
+          "catalog_item_id" : "cat.hosting_platform.fixture",
+          "catalog_item_version" : "2026.10-demo",
+          "role" : "primary",
+          "enabled" : true,
+          "settings" : {
+            "region" : "us-east-fixture",
+            "network_isolation" : "private"
+          }
+        } ],
+        "links" : [ {
+          "id" : "link.synthetic",
+          "from_selection_id" : "sel_model",
+          "to_selection_id" : "sel_host",
+          "relation" : "uses",
+          "required" : true
+        } ]
+      },
+      "workload" : {
+        "region" : "synthetic-region",
+        "currency" : "EUR",
+        "monthly_budget_amount" : "10.00",
+        "requests_per_day" : 0,
+        "avg_input_tokens" : null,
+        "avg_output_tokens" : null,
+        "max_concurrency" : 2,
+        "max_latency_ms" : null,
+        "data_classification" : "public"
+      },
+      "optional" : {
+        "T3" : {
+          "activation" : "ENABLED",
+          "selections" : [ "synthetic-item-1" ],
+          "settings" : {
+            "synthetic.setting" : "0.50"
+          }
+        },
+        "T4" : {
+          "activation" : "UNKNOWN",
+          "selections" : [ ],
+          "settings" : { }
+        },
+        "T5" : {
+          "activation" : "DISABLED",
+          "selections" : [ ],
+          "settings" : { }
+        }
+      }
+    },
+    "metadata" : {
+      "preview.title" : "synthetic full",
+      "preview.format" : "1"
+    }
+  }, {
+    "number" : 2,
+    "change" : "EDIT",
+    "restored_from" : null,
+    "selection_change" : {
+      "action" : "CONFIGURE",
+      "selection_id" : "sel_model",
+      "removed_link_ids" : [ ],
+      "affected_link_ids" : [ "link.synthetic" ]
+    },
+    "content" : {
+      "objective" : "synthetic objective",
+      "context" : "synthetic context",
+      "primaryModel" : "synthetic-model-1",
+      "components" : {
+        "selections" : [ {
+          "id" : "sel_model",
+          "kind" : "model",
+          "catalog_item_id" : "cat.model.fixture",
+          "catalog_item_version" : "2026.10-demo",
+          "role" : "primary",
+          "enabled" : true,
+          "settings" : {
+            "temperature" : 0.25
+          }
+        }, {
+          "id" : "sel_host",
+          "kind" : "hosting_platform",
+          "catalog_item_id" : "cat.hosting_platform.fixture",
+          "catalog_item_version" : "2026.10-demo",
+          "role" : "primary",
+          "enabled" : true,
+          "settings" : {
+            "region" : "us-east-fixture",
+            "network_isolation" : "private"
+          }
+        } ],
+        "links" : [ {
+          "id" : "link.synthetic",
+          "from_selection_id" : "sel_model",
+          "to_selection_id" : "sel_host",
+          "relation" : "uses",
+          "required" : true
+        } ]
+      },
+      "workload" : {
+        "region" : "synthetic-region",
+        "currency" : "EUR",
+        "monthly_budget_amount" : "10.00",
+        "requests_per_day" : 0,
+        "avg_input_tokens" : null,
+        "avg_output_tokens" : null,
+        "max_concurrency" : 2,
+        "max_latency_ms" : null,
+        "data_classification" : "public"
+      },
+      "optional" : {
+        "T3" : {
+          "activation" : "ENABLED",
+          "selections" : [ "synthetic-item-1" ],
+          "settings" : {
+            "synthetic.setting" : "0.50"
+          }
+        },
+        "T4" : {
+          "activation" : "UNKNOWN",
+          "selections" : [ ],
+          "settings" : { }
+        },
+        "T5" : {
+          "activation" : "DISABLED",
+          "selections" : [ ],
+          "settings" : { }
+        }
+      }
+    },
+    "metadata" : {
+      "preview.title" : "synthetic full",
+      "preview.format" : "1"
+    }
+  }, {
+    "number" : 3,
+    "change" : "RESTORE",
+    "restored_from" : 1,
+    "selection_change" : null,
+    "content" : {
+      "objective" : "synthetic objective",
+      "context" : "synthetic context",
+      "primaryModel" : "synthetic-model-1",
+      "components" : {
+        "selections" : [ {
+          "id" : "sel_model",
+          "kind" : "model",
+          "catalog_item_id" : "cat.model.fixture",
+          "catalog_item_version" : "2026.10-demo",
+          "role" : "primary",
+          "enabled" : true,
+          "settings" : {
+            "serving_mode" : "weights",
+            "precision" : "fp16",
+            "max_output_tokens" : 512,
+            "temperature" : 0.4
+          }
+        }, {
+          "id" : "sel_host",
+          "kind" : "hosting_platform",
+          "catalog_item_id" : "cat.hosting_platform.fixture",
+          "catalog_item_version" : "2026.10-demo",
+          "role" : "primary",
+          "enabled" : true,
+          "settings" : {
+            "region" : "us-east-fixture",
+            "network_isolation" : "private"
+          }
+        } ],
+        "links" : [ {
+          "id" : "link.synthetic",
+          "from_selection_id" : "sel_model",
+          "to_selection_id" : "sel_host",
+          "relation" : "uses",
+          "required" : true
+        } ]
+      },
+      "workload" : {
+        "region" : "synthetic-region",
+        "currency" : "EUR",
+        "monthly_budget_amount" : "10.00",
+        "requests_per_day" : 0,
+        "avg_input_tokens" : null,
+        "avg_output_tokens" : null,
+        "max_concurrency" : 2,
+        "max_latency_ms" : null,
+        "data_classification" : "public"
+      },
+      "optional" : {
+        "T3" : {
+          "activation" : "ENABLED",
+          "selections" : [ "synthetic-item-1" ],
+          "settings" : {
+            "synthetic.setting" : "0.50"
+          }
+        },
+        "T4" : {
+          "activation" : "UNKNOWN",
+          "selections" : [ ],
+          "settings" : { }
+        },
+        "T5" : {
+          "activation" : "DISABLED",
+          "selections" : [ ],
+          "settings" : { }
+        }
+      }
+    },
+    "metadata" : {
+      "preview.title" : "synthetic full",
+      "preview.format" : "1"
+    }
+  }, {
+    "number" : 4,
+    "change" : "EDIT",
+    "restored_from" : null,
+    "selection_change" : {
+      "action" : "CONFIGURE",
+      "selection_id" : "sel_model",
+      "removed_link_ids" : [ ],
+      "affected_link_ids" : [ "link.synthetic" ]
+    },
+    "content" : {
+      "objective" : "synthetic objective",
+      "context" : "synthetic context",
+      "primaryModel" : "synthetic-model-1",
+      "components" : {
+        "selections" : [ {
+          "id" : "sel_model",
+          "kind" : "model",
+          "catalog_item_id" : "cat.model.fixture",
+          "catalog_item_version" : "2026.10-demo",
+          "role" : "primary",
+          "enabled" : true,
+          "settings" : {
+            "temperature" : 0.25
+          }
+        }, {
+          "id" : "sel_host",
+          "kind" : "hosting_platform",
+          "catalog_item_id" : "cat.hosting_platform.fixture",
+          "catalog_item_version" : "2026.10-demo",
+          "role" : "primary",
+          "enabled" : true,
+          "settings" : {
+            "region" : "us-east-fixture",
+            "network_isolation" : "private"
+          }
+        } ],
+        "links" : [ {
+          "id" : "link.synthetic",
+          "from_selection_id" : "sel_model",
+          "to_selection_id" : "sel_host",
+          "relation" : "uses",
+          "required" : true
+        } ]
+      },
+      "workload" : {
+        "region" : "synthetic-region",
+        "currency" : "EUR",
+        "monthly_budget_amount" : "10.00",
+        "requests_per_day" : 0,
+        "avg_input_tokens" : null,
+        "avg_output_tokens" : null,
+        "max_concurrency" : 2,
+        "max_latency_ms" : null,
+        "data_classification" : "public"
+      },
+      "optional" : {
+        "T3" : {
+          "activation" : "ENABLED",
+          "selections" : [ "synthetic-item-1" ],
+          "settings" : {
+            "synthetic.setting" : "0.50"
+          }
+        },
+        "T4" : {
+          "activation" : "UNKNOWN",
+          "selections" : [ ],
+          "settings" : { }
+        },
+        "T5" : {
+          "activation" : "DISABLED",
+          "selections" : [ ],
+          "settings" : { }
+        }
+      }
+    },
+    "metadata" : {
+      "preview.title" : "synthetic full",
+      "preview.format" : "1"
+    }
+  } ]
+}

@@ -1,0 +1,35 @@
+{
+  "local_format_version": 1,
+  "revision": 12,
+  "content": {
+    "objective": "synthetic objective",
+    "context": "",
+    "primaryModel": "synthetic-model-1",
+    "optional": {
+      "T3": {
+        "activation": "ENABLED",
+        "selections": [
+          "synthetic-item-1"
+        ],
+        "settings": {
+          "synthetic.setting": "0.50"
+        }
+      },
+      "T4": {
+        "activation": "UNKNOWN",
+        "selections": [],
+        "settings": {}
+      },
+      "T5": {
+        "activation": "DISABLED",
+        "selections": [],
+        "settings": {}
+      }
+    }
+  },
+  "metadata": {
+    "preview.title": "synthetic full",
+    "catalog": "synthetic-pin-1",
+    "blank": ""
+  }
+}

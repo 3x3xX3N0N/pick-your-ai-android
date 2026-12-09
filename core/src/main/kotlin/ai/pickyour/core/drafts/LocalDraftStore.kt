@@ -82,7 +82,8 @@ private class CommandRejected(val reason: SelectionRejection) : RuntimeException
 /**
  * One local draft per existing, durably provisioned app-private directory.
  * The caller must make the root and its ancestor entries durable. All writers use this adapter.
- * Preserves immutable content-addressed revisions using VerifiedArtifactCache; no eviction policy.
+ * Preserves immutable content-addressed revisions using VerifiedArtifactCache. Saves never evict;
+ * explicit compaction and rollback recovery live in DraftRetention.kt (Android #67).
  * Directory and atomic-rename durability are inherited from that cache, not Android-qualified.
  * Unsupported/corrupt current data blocks saves without changing any original bytes.
  */
@@ -96,8 +97,8 @@ class LocalDraftStore internal constructor(
     constructor(directory: Path) : this(directory, { VerifiedArtifactCache(it, MAX_BYTES) }, {})
     constructor(directory: Path, retention: CacheRetentionLimits) :
         this(directory, { VerifiedArtifactCache(it, MAX_BYTES, retention) }, {})
-    private val root: Path
-    private val cache: VerifiedArtifactCache
+    internal val root: Path
+    internal val cache: VerifiedArtifactCache
     init {
         require(Files.isDirectory(directory, NOFOLLOW_LINKS)) { "An existing durable store directory is required" }
         root = directory.toRealPath()
@@ -256,7 +257,7 @@ class LocalDraftStore internal constructor(
         }
     }
 
-    private fun decode(read: CacheRead): DraftLoad = when (read) {
+    internal fun decode(read: CacheRead): DraftLoad = when (read) {
         CacheRead.Missing -> DraftLoad.Missing
         is CacheRead.Failed -> DraftLoad.Failed(mapFailure(read.reason))
         is CacheRead.Available -> try {
@@ -265,12 +266,12 @@ class LocalDraftStore internal constructor(
         } catch (failure: EnvelopeFailure) { DraftLoad.Failed(failure.reason) }
     }
 
-    private fun stored(envelope: DecodedEnvelope, hash: ArtifactHash) = StoredDraft(
+    internal fun stored(envelope: DecodedEnvelope, hash: ArtifactHash) = StoredDraft(
         DraftVersion(root, envelope.history.last().number, hash), envelope.history, envelope.format,
         if (envelope.format == 1) hash else envelope.legacySourceHash,
     )
 
-    private fun <T> guarded(failed: (DraftStorageFailure) -> T, action: () -> T): T {
+    internal fun <T> guarded(failed: (DraftStorageFailure) -> T, action: () -> T): T {
         if (Thread.currentThread().isInterrupted) return failed(DraftStorageFailure.CANCELLED)
         if (!synchronized(activeRoots) { activeRoots.add(root) }) return failed(DraftStorageFailure.BUSY)
         try {
@@ -291,7 +292,7 @@ class LocalDraftStore internal constructor(
         const val MAX_BYTES = 1_048_576
         const val MAX_HISTORY = 128
         private val activeRoots = HashSet<Path>()
-        private fun mapFailure(reason: CacheFailure): DraftStorageFailure = when (reason) {
+        internal fun mapFailure(reason: CacheFailure): DraftStorageFailure = when (reason) {
             CacheFailure.BUSY -> DraftStorageFailure.BUSY
             CacheFailure.CANCELLED -> DraftStorageFailure.CANCELLED
             CacheFailure.TOO_LARGE, CacheFailure.RETENTION_LIMIT -> DraftStorageFailure.LIMIT_EXCEEDED
