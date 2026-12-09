@@ -153,6 +153,9 @@ participants, decisions and times only when a tabletop really happens.
 - No advisory feed is connected; an empty intake proves nothing. Connecting one (for
   example OSV or GitHub advisories) needs an accepted owner and execution authority.
 - License review is per declared metadata and bundled files; it is not a source audit.
+- `release-inventory` records the checkout it runs in; it does not prove the artifact was
+  built from that checkout. Run it in the same clean checkout straight after the build, and
+  keep the build-time [runtime inventory](RUNTIME_INVENTORY.md) receipt alongside.
 - `release-inventory` was exercised on the unsigned debug APK only. Signing, store upload,
   distribution and installed verification are separate evidence.
 - The notices asset is packaged but not yet shown in the app; a Help or Settings screen
