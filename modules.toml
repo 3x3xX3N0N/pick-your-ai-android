@@ -16,10 +16,10 @@
 # - core package depends_on lists actual cross-package Kotlin imports, aggregated
 #   recursively to the first segment below ai.pickyour.core, excluding self-imports.
 #   Names resolve to module.core.<name> or leaf_packages.core.packages.
-# - Containment is separate: core.submodules names its nine registered packages;
+# - Containment is separate: core.submodules names its twelve registered packages;
 #   evidence.submodules names nested folders, not additional Gradle modules or edges.
 # - Named source references in owns use .kt file names relative to the entry's path.
-# - The 14-package inventory counts immediate packages below ai.pickyour.core;
+# - The 15-package inventory counts immediate packages below ai.pickyour.core;
 #   nested evidence packages are included recursively in evidence.
 # - status: future means the module is planned but not created yet.
 # - frozen: true applies to the imported contract package at its declared path,
@@ -67,7 +67,7 @@ does_not_own = [
   "Shared contract schema definitions (JSON/OpenAPI) — belongs to contracts/v1 (frozen, research #40)",
 ]
 depends_on = []
-submodules = ["contracts", "evidence", "evaluation", "drafts", "pricing", "comparison", "importing", "configuration", "preview"]
+submodules = ["contracts", "evidence", "evaluation", "drafts", "pricing", "comparison", "importing", "configuration", "preview", "planning", "privacy", "prototype"]
 invariants = [
   "SDK-independent: core code must not import the Android SDK or any UI framework",
   "Canonical semantics live here; UI does not own compatibility or revision policy",
@@ -89,6 +89,8 @@ line_cap_soft = 200
 line_cap_hard = 300
 description = "Local v1 contract value adapters and the strict validator. Preserve frozen v1 bytes and semantics while maintaining Android conformance."
 owns = [
+  "ContractBoundary.kt (single typed admission for network/storage/import, #21)",
+  "ContractDocumentStore.kt (re-validating JVM file store for admitted documents, #21)",
   "ContractValues.kt",
   "DependencyGraph.kt",
   "FrozenBuildSnapshot.kt",
@@ -113,6 +115,8 @@ invariants = [
   "Never alter imported contracts/v1 to make a test pass. Shared field, meaning or version changes route through research #40 with agreed versioning and affected-owner review.",
   "Local Kotlin implementation fixes use normal Android review; frozen-contract conformance and existing acceptance requirements still apply.",
   "Decimal money round-trips without binary-float change; invalid kind/enum/version is rejected",
+  "Network, storage and import callers admit documents through ContractBoundary; stored bytes are re-admitted on every read",
+  "Every closed wire enum is listed in ContractModelParityTest against its frozen schema pointer",
 ]
 gotchas = [
   "Known import cycle: contracts -> evidence -> contracts. Local adapters import evidence status values; this record does not authorize changing frozen v1.",
@@ -272,6 +276,55 @@ invariants = [
   "Not a shared contract: contracts/v1 is unchanged",
 ]
 
+# Deployment and monitoring planning summary and its redacted export (Android #52).
+[module.core.planning]
+path = "core/src/main/kotlin/ai/pickyour/core/planning"
+status = "active"
+frozen = false
+depends_on = ["contracts", "drafts", "evaluation", "invalidation"]
+line_cap_soft = 250
+line_cap_hard = 350
+description = "Core T6 planning summary per deployment mode (API, managed, self-hosted, hybrid): prerequisites, monitoring considerations and limitations, unresolved decisions, credentials to obtain separately, operations needing later authorization, and the redacted text/JSON export."
+owns = [
+  "DeploymentPlanGuidance.kt: source-bound per-mode reference text and the planning edition/sources",
+  "DeploymentPlan.kt: DeploymentPlanInput, DeploymentPlan and DeploymentPlanner",
+  "DeploymentPlanExport.kt: PlanRedaction (export redaction boundary) and DeploymentPlanExport",
+]
+does_not_own = [
+  "Deployment mode resolution from the catalog — the caller supplies the mode (see core.evaluation)",
+  "Readiness evaluation and cost estimation — core.evaluation and core.pricing; the plan only retains their results",
+  "Provisioning, deployment, monitoring activation or credential resolution — out of scope; never performed",
+  "Plan rendering and sharing UI — belongs to module:app",
+]
+invariants = [
+  "Planning only: no file, network, process or credential side effect; operations are labels, never commands",
+  "Exports omit draft objective/context, selection notes/extensions, credential and approval references, fields outside frozen contract 1.0.0 and credential-like values",
+  "Readiness findings, cost coverage and limitations are retained in every export; unknown stays 'Unknown - not measured yet'",
+  "No deployment mode is inferred; an unselected mode is an unresolved decision",
+]
+
+# Privacy inventory and collection controls (Android #43). SDK-free policy logic; the concrete
+# app inventory lives in module:app, stored choices in module:data.
+[module.core.privacy]
+path = "core/src/main/kotlin/ai/pickyour/core/privacy"
+status = "active"
+frozen = false
+depends_on = []
+line_cap_soft = 200
+line_cap_hard = 300
+description = "Data-flow and SDK inventory types, Play Data safety derivation, release disclosure review, and the optional-collection consent gate and outbox."
+owns = ["DataInventory.kt", "DataSafetyStatement.kt", "DisclosureReview.kt", "CollectionControls.kt"]
+does_not_own = [
+  "The concrete inventory of an app build — belongs to module:app (privacy/AppDataInventory.kt)",
+  "Durable storage of collection choices — belongs to module:data (privacy/)",
+  "Published privacy-policy, support or deletion addresses — owner decisions, never guessed",
+]
+invariants = [
+  "Data safety answers are derived from the inventory; an enabled automatic transmission can never yield 'no data collected'",
+  "Not asked, declined and unknown consent never permit collection; a purpose not included in the build is never permitted",
+  "Declining discards queued events and a drained event must still be permitted, so withdrawal stops retries",
+]
+
 # ---------------------------------------------------------------------------
 # :core LEAF PACKAGES (not separately registered modules)
 # ---------------------------------------------------------------------------
@@ -305,6 +358,32 @@ does_not_own = [
 ]
 invariants = [
   "Core-side preview logic is SDK-independent; the diagnostic UI lives in the :preview module",
+]
+
+# core.prototype — the Android #29 information-architecture prototype model (synthetic, scripted).
+[module.core.prototype]
+path = "core/src/main/kotlin/ai/pickyour/core/prototype"
+status = "active"
+frozen = false
+depends_on = ["contracts", "evidence"]
+line_cap_soft = 200
+line_cap_hard = 300
+description = "SDK-free model behind the #29 IA prototype: synthetic catalog fixture, prototype build and codec, summary (state, slot rows, scripted findings, known subtotal and coverage), comparison, screen map, scenarios and primary journeys. Prototype review material, not product semantics."
+owns = [
+  "PrototypeCatalog.kt: synthetic slots, items, prices, evidence notes, scripted pairwise rules and assumptions",
+  "PrototypeBuild.kt: one item per slot; strict string codec for saved instance state",
+  "PrototypeSummary.kt: build state, slot rows, findings ordering, known subtotal/unpriced/coverage, comparison",
+  "PrototypeScreenMap.kt: screens, seeded scenarios and primary journeys",
+]
+does_not_own = [
+  "Compatibility evaluation of real builds — belongs to core.evaluation",
+  "Pricing and cost estimates — belongs to core.pricing",
+  "Prototype screens — belong to module:app (package prototype)",
+]
+invariants = [
+  "Synthetic only: ids start with synthetic-, evidence is unverified, capacity is never measured",
+  "Scripted findings use frozen v1 outcome/severity vocabulary; unknown never counts as passing and a missing price is never zero",
+  "Nothing outside the prototype area may depend on this package",
 ]
 
 # ---------------------------------------------------------------------------
@@ -351,7 +430,9 @@ description = "Product composition and native platform-View screens for ai.picky
 owns = [
   "MainActivity.kt and PickYourAiApplication.kt: theme selection, edge-to-edge insets, back dispatch, DataGraph ownership",
   "Navigation (navigation/): ScreenArea, Destination, BackStack, Screen/ScreenHost/ScreenAreaProvider, ScreenRegistry, NavigationHost",
-  "One ScreenAreaProvider per area package: home, catalog, detail, compare, builder, summary, library, settings, help",
+  "One ScreenAreaProvider per area package: home, catalog, detail, compare, builder, summary, library, settings, help, privacy, prototype",
+  "privacy/AppDataInventory.kt: this build's collection map, SDK inventory, prepared Data safety answers and addresses (#43)",
+  "prototype/: the #29 IA prototype shell (inner route stack, persistent summary bar/pane, page renderers) over core.prototype",
   "Design tokens and themes as Android resources (res/values*/): colors, attrs, dimens, themes, type scale",
   "Environment selection (#57): -PandroidEnvironment, app/environments/<environment>/client-environment.json, BuildConfig.PYAI_ENVIRONMENT; environment/EnvironmentGate.kt launch rejection screen and build diagnostics view",
 ]
@@ -387,9 +468,12 @@ owns = [
   "settings/: ThemePreference, SettingsStore, SharedPreferencesSettingsStore, InMemorySettingsStore",
   "storage/: AppDirectories and AndroidAppDirectories (no-backup app-private paths)",
   "environment/: PackagedEnvironment and BuildIdentity — reads the packaged non-secret profile for :core admission (#57)",
+  "privacy/: CollectionPreferenceStore (SharedPreferences pya_privacy, in-memory) and CollectionControls, the single optional-collection seam (#43)",
+  "DataGraph.contractStore(): roots the core ContractDocumentStore in no-backup app storage",
 ]
 does_not_own = [
   "The revision store itself (LocalDraftStore) — belongs to core.drafts; data only roots it in app storage",
+  "Contract admission and the contract document store — belong to core.contracts; data only roots the store",
   "Screens and UI state — belongs to module:app",
   "Network, accounts and credentials — no accepted service handoff yet (#35/#89)",
   "Environment profiles and admission rules — belong to core configuration (ProductEnvironmentAdmission)",
@@ -404,8 +488,8 @@ invariants = [
 # Packages inside :app and :data (not separate Gradle modules or dependency edges).
 [leaf_packages.app]
 description = "Packages below ai.pickyour.android.app. Each screen-area package owns one <Area>Area.kt provider."
-packages = ["navigation", "ui", "environment", "home", "catalog", "detail", "compare", "builder", "summary", "library", "settings", "help"]
+packages = ["navigation", "ui", "environment", "home", "catalog", "detail", "compare", "builder", "summary", "library", "settings", "help", "privacy", "prototype"]
 
 [leaf_packages.data]
 description = "Packages below ai.pickyour.android.data."
-packages = ["settings", "storage", "environment"]
+packages = ["settings", "storage", "environment", "privacy"]

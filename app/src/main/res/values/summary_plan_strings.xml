@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deployment and monitoring plan (Android #52). Kept apart from summary_strings.xml (#113). -->
+<resources>
+    <string name="summary_plan_heading">Deployment and monitoring plan</string>
+    <string name="summary_plan_mode">Deployment mode: %1$s - %2$s</string>
+    <string name="summary_plan_findings">Readiness findings</string>
+    <string name="summary_plan_finding">%1$s · %2$s · %3$s: %4$s</string>
+    <string name="summary_plan_no_findings">None recorded - readiness is Unknown - not measured yet</string>
+    <string name="summary_plan_cost">Cost coverage</string>
+    <string name="summary_plan_prerequisites">Remaining deployment prerequisites</string>
+    <string name="summary_plan_monitoring">Monitoring to establish</string>
+    <string name="summary_plan_monitoring_limits">Monitoring limitations</string>
+    <string name="summary_plan_unresolved">Unresolved operational decisions</string>
+    <string name="summary_plan_credentials">Credentials to obtain separately (never stored or exported)</string>
+    <string name="summary_plan_operations">Actions requiring later authorization</string>
+    <string name="summary_plan_operation">%1$s: not performed by this app. Requires separate authorization; no command is provided.</string>
+    <string name="summary_plan_configuration">Recorded configuration</string>
+    <string name="summary_plan_selection">%1$s %2$s@%3$s (%4$s, %5$s)</string>
+    <string name="summary_plan_enabled">enabled</string>
+    <string name="summary_plan_disabled">disabled</string>
+    <string name="summary_plan_setting">%1$s = %2$s</string>
+    <string name="summary_plan_withheld">%1$s: %2$s</string>
+    <string name="summary_plan_no_configuration">No planning selections recorded</string>
+    <string name="summary_plan_limitations">Limitations</string>
+    <string name="summary_plan_edition">%1$s · frozen configuration contract %2$s</string>
+    <string name="summary_plan_none">None recorded</string>
+    <string name="summary_plan_bullet">• %1$s</string>
+    <string name="summary_plan_share">Share redacted plan</string>
+</resources>

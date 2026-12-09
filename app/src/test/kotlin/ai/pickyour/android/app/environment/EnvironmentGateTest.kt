@@ -8,6 +8,7 @@ import ai.pickyour.android.app.TestDataGraph
 import ai.pickyour.android.data.DataGraph
 import ai.pickyour.android.data.environment.BuildIdentity
 import ai.pickyour.android.data.environment.PackagedEnvironment
+import ai.pickyour.android.data.privacy.CollectionControls
 import ai.pickyour.android.data.settings.SettingsStore
 import ai.pickyour.android.data.storage.AppDirectories
 import ai.pickyour.core.configuration.ConfigurationFailure
@@ -48,6 +49,7 @@ class EnvironmentGateTest {
     private class UntouchableDataGraph : DataGraph {
         override val directories: AppDirectories get() = error("directories opened before admission")
         override val settings: SettingsStore get() = error("settings opened before admission")
+        override val collection: CollectionControls get() = error("collection opened before admission")
     }
 
     private fun launch(state: Bundle? = null): Pair<ActivityController<MainActivity>, MainActivity> {

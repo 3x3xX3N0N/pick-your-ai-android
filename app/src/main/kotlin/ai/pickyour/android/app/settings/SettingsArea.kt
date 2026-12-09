@@ -7,11 +7,14 @@ import ai.pickyour.android.app.navigation.Screen
 import ai.pickyour.android.app.navigation.ScreenArea
 import ai.pickyour.android.app.navigation.ScreenAreaProvider
 import ai.pickyour.android.app.navigation.ScreenHost
+import ai.pickyour.android.app.privacy.PrivacyArea
+import ai.pickyour.android.app.ui.addNavRow
 import ai.pickyour.android.data.settings.ThemePreference
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import android.widget.RadioGroup
 import android.widget.TextView
 
@@ -50,6 +53,8 @@ private class ThemeSettingsScreen(private val host: ScreenHost) : Screen {
                 group.check(buttons.getValue(host.data.settings.theme))
             }
         }
+        view.findViewById<LinearLayout>(R.id.settings_links)
+            .addNavRow(parent.context.getString(R.string.settings_open_privacy)) { host.navigate(PrivacyArea.destination()) }
         return view
     }
 }

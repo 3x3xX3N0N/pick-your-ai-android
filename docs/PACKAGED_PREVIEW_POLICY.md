@@ -9,7 +9,7 @@ A source review alone does not show whether manifest merging
 or resource packaging preserved those declarations in the produced APK.
 
 `scripts/check_preview_policy.py` reads the **binary manifest and referenced backup
-resource in the exact built APK** using the pinned SDK Build Tools 35.0.0 AAPT2.
+resource in the exact built APK** using the pinned SDK Build Tools 36.0.0 AAPT2.
 It fails if the declarations differ from the reviewed synthetic-preview boundary.
 It does not modify the app, artifact, SDK, permissions, emulator or device.
 
@@ -17,7 +17,7 @@ It does not modify the app, artifact, SDK, permissions, emulator or device.
 
 | Packaged boundary | Required observation |
 | --- | --- |
-| Identity | Experimental package `ai.pickyour.android.preview`, version `0.0.1-synthetic` / code 1 and the adopted minimum/target SDK 26/35 |
+| Identity | Experimental package `ai.pickyour.android.preview`, version `0.0.1-synthetic` / code 1 and the adopted minimum/target SDK 26/36 (target raised from 35 by Android #54) |
 | Manifest entries | One SDK declaration and one application; no requested/declared permissions, instrumentation, queries or additional root entries |
 | Components | Only `PreviewActivity`, explicitly exported with the accepted `singleTop` launch mode, exactly the MAIN action and LAUNCHER category; no service, receiver, provider, alias, second Activity or inbound data filter |
 | Application policy | Debuggable preview, `allowBackup=false`, `fullBackupContent=false`, `usesCleartextTraffic=false`; unreviewed application attributes, including network-security or backup-agent overrides, fail |
@@ -25,7 +25,7 @@ It does not modify the app, artifact, SDK, permissions, emulator or device.
 | Backup declarations | Both cloud-backup and device-transfer exclude the root of all nine currently configured credential/device storage domains, without duplicate domains or narrowed paths |
 | Artifact identity | APK bytes and SHA-256 match the existing runtime inventory; its recorded commit/tree match the clean checkout both before and after tool work; APK and inventory are unchanged through inspection |
 
-Every accepted Android-qualified attribute must also carry its exact API 35
+Every accepted Android-qualified attribute must also carry its exact API 36
 framework resource ID. Missing, zero or mismatched IDs cannot be replaced by a
 safe-looking attribute name in AAPT2 output. Unqualified attributes cannot carry
 framework IDs, and unexpected namespaces fail. Android's compiled attribute
@@ -62,10 +62,10 @@ committed checkout using the documented JDK 21 and Android SDK:
   :preview:testDebugUnitTest runtimeInventory
 python -m unittest discover -s scripts/tests -p 'test_preview_policy.py'
 python scripts/check_preview_policy.py \
-  --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2"
+  --aapt2 "$ANDROID_HOME/build-tools/36.0.0/aapt2"
 python scripts/check_preview_policy_guards.py \
-  --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2" \
-  --android-jar "$ANDROID_HOME/platforms/android-35/android.jar"
+  --aapt2 "$ANDROID_HOME/build-tools/36.0.0/aapt2" \
+  --android-jar "$ANDROID_HOME/platforms/android-36/android.jar"
 ```
 
 Use `--offline` for Gradle when the locked, checksum-verified dependencies already
