@@ -1,5 +1,7 @@
 package ai.pickyour.android.app.privacy
 
+import ai.pickyour.android.data.AndroidDataGraph
+import ai.pickyour.android.data.privacy.CollectionControls
 import ai.pickyour.core.privacy.BuildObservation
 import ai.pickyour.core.privacy.DisclosureReview
 import ai.pickyour.core.privacy.FindingCode
@@ -67,6 +69,12 @@ class PrivacyReleaseReviewTest {
             observation(), AppDataInventory.URLS)
         assertEquals(listOf(ReviewFinding(FindingCode.URL_MISSING, "privacyPolicy"),
             ReviewFinding(FindingCode.URL_MISSING, "support")), findings)
+    }
+
+    @Test fun optionalPurposesWiredInDataMatchTheInventory() {
+        assertEquals(AppDataInventory.INVENTORY.includedPurposes, CollectionControls.INCLUDED_IN_BUILD)
+        assertEquals(CollectionControls.INCLUDED_IN_BUILD,
+            AndroidDataGraph(RuntimeEnvironment.getApplication()).collection.gate.included)
     }
 
     @Test fun everyEnabledFlowIsShownOnTheScreen() {
