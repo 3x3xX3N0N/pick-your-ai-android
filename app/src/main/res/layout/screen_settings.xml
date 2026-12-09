@@ -71,5 +71,12 @@
             android:accessibilityLiveRegion="polite"
             android:textAppearance="@style/TextAppearance.PickYourAI.Body"
             android:textColor="?attr/pyaFailText" />
+
+        <LinearLayout
+            android:id="@+id/settings_links"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/pya_space_l"
+            android:orientation="vertical" />
     </LinearLayout>
 </ScrollView>

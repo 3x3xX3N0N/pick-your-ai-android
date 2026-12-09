@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/privacy_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/pya_screen_gutter">
+
+        <TextView
+            android:id="@+id/privacy_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            tools:targetApi="28"
+            android:text="@string/area_privacy"
+            android:textAppearance="@style/TextAppearance.PickYourAI.Title" />
+
+        <TextView
+            android:id="@+id/privacy_summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/pya_space_s"
+            android:textAppearance="@style/TextAppearance.PickYourAI.BodyLarge" />
+
+        <TextView
+            style="@style/Widget.PickYourAI.PrivacyHeading"
+            android:accessibilityHeading="true"
+            tools:targetApi="28"
+            android:id="@+id/privacy_on_device_heading"
+            android:text="@string/privacy_on_device_heading" />
+
+        <LinearLayout
+            android:id="@+id/privacy_on_device"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView
+            style="@style/Widget.PickYourAI.PrivacyHeading"
+            android:accessibilityHeading="true"
+            tools:targetApi="28"
+            android:id="@+id/privacy_optional_heading"
+            android:text="@string/privacy_optional_heading" />
+
+        <LinearLayout
+            android:id="@+id/privacy_optional"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/privacy_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/pya_space_s"
+            android:accessibilityLiveRegion="polite"
+            android:textAppearance="@style/TextAppearance.PickYourAI.Body" />
+
+        <TextView
+            style="@style/Widget.PickYourAI.PrivacyHeading"
+            android:accessibilityHeading="true"
+            tools:targetApi="28"
+            android:id="@+id/privacy_libraries_heading"
+            android:text="@string/privacy_libraries_heading" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/privacy_libraries_intro"
+            android:textAppearance="@style/TextAppearance.PickYourAI.Muted" />
+
+        <LinearLayout
+            android:id="@+id/privacy_libraries"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView
+            style="@style/Widget.PickYourAI.PrivacyHeading"
+            android:accessibilityHeading="true"
+            tools:targetApi="28"
+            android:id="@+id/privacy_addresses_heading"
+            android:text="@string/privacy_addresses_heading" />
+
+        <LinearLayout
+            android:id="@+id/privacy_addresses"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView
+            style="@style/Widget.PickYourAI.PrivacyHeading"
+            android:accessibilityHeading="true"
+            tools:targetApi="28"
+            android:id="@+id/privacy_removal_heading"
+            android:text="@string/privacy_removal_heading" />
+
+        <TextView
+            android:id="@+id/privacy_removal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.PickYourAI.Body" />
+    </LinearLayout>
+</ScrollView>

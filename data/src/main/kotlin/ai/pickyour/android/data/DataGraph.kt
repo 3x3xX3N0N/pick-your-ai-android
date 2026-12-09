@@ -1,5 +1,7 @@
 package ai.pickyour.android.data
 
+import ai.pickyour.android.data.privacy.CollectionControls
+import ai.pickyour.android.data.privacy.SharedPreferencesCollectionPreferenceStore
 import ai.pickyour.android.data.settings.SettingsStore
 import ai.pickyour.android.data.settings.SharedPreferencesSettingsStore
 import ai.pickyour.android.data.storage.AndroidAppDirectories
@@ -16,6 +18,9 @@ import java.nio.file.Files
 interface DataGraph {
     val directories: AppDirectories
     val settings: SettingsStore
+
+    /** Optional-collection choices and the gate every analytics/crash sink must use (#43). */
+    val collection: CollectionControls
 
     /**
      * The canonical :core revision store, rooted in app-private storage (#34: no second engine).
@@ -37,4 +42,7 @@ class AndroidDataGraph(context: Context) : DataGraph {
     private val appContext = context.applicationContext
     override val directories: AppDirectories by lazy { AndroidAppDirectories(appContext) }
     override val settings: SettingsStore by lazy { SharedPreferencesSettingsStore(appContext) }
+    override val collection: CollectionControls by lazy {
+        CollectionControls(SharedPreferencesCollectionPreferenceStore(appContext), CollectionControls.INCLUDED_IN_BUILD)
+    }
 }

@@ -14,6 +14,7 @@ enum class ScreenArea(val key: String) {
     LIBRARY("library"),
     SETTINGS("settings"),
     HELP("help"),
+    PRIVACY("privacy"),
     PROTOTYPE("prototype");
 
     companion object {

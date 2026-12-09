@@ -67,7 +67,7 @@ does_not_own = [
   "Shared contract schema definitions (JSON/OpenAPI) — belongs to contracts/v1 (frozen, research #40)",
 ]
 depends_on = []
-submodules = ["contracts", "evidence", "evaluation", "drafts", "pricing", "comparison", "importing", "preview", "prototype"]
+submodules = ["contracts", "evidence", "evaluation", "drafts", "pricing", "comparison", "importing", "preview", "privacy", "prototype"]
 invariants = [
   "SDK-independent: core code must not import the Android SDK or any UI framework",
   "Canonical semantics live here; UI does not own compatibility or revision policy",
@@ -249,6 +249,28 @@ invariants = [
   "The bounded reader rejects malformed input and preserves unknown values; it never fabricates fields",
 ]
 
+# Privacy inventory and collection controls (Android #43). SDK-free policy logic; the concrete
+# app inventory lives in module:app, stored choices in module:data.
+[module.core.privacy]
+path = "core/src/main/kotlin/ai/pickyour/core/privacy"
+status = "active"
+frozen = false
+depends_on = []
+line_cap_soft = 200
+line_cap_hard = 300
+description = "Data-flow and SDK inventory types, Play Data safety derivation, release disclosure review, and the optional-collection consent gate and outbox."
+owns = ["DataInventory.kt", "DataSafetyStatement.kt", "DisclosureReview.kt", "CollectionControls.kt"]
+does_not_own = [
+  "The concrete inventory of an app build — belongs to module:app (privacy/AppDataInventory.kt)",
+  "Durable storage of collection choices — belongs to module:data (privacy/)",
+  "Published privacy-policy, support or deletion addresses — owner decisions, never guessed",
+]
+invariants = [
+  "Data safety answers are derived from the inventory; an enabled automatic transmission can never yield 'no data collected'",
+  "Not asked, declined and unknown consent never permit collection; a purpose not included in the build is never permitted",
+  "Declining discards queued events and a drained event must still be permitted, so withdrawal stops retries",
+]
+
 # ---------------------------------------------------------------------------
 # :core LEAF PACKAGES (not separately registered modules)
 # ---------------------------------------------------------------------------
@@ -354,7 +376,8 @@ description = "Product composition and native platform-View screens for ai.picky
 owns = [
   "MainActivity.kt and PickYourAiApplication.kt: theme selection, edge-to-edge insets, back dispatch, DataGraph ownership",
   "Navigation (navigation/): ScreenArea, Destination, BackStack, Screen/ScreenHost/ScreenAreaProvider, ScreenRegistry, NavigationHost",
-  "One ScreenAreaProvider per area package: home, catalog, detail, compare, builder, summary, library, settings, help, prototype",
+  "One ScreenAreaProvider per area package: home, catalog, detail, compare, builder, summary, library, settings, help, privacy, prototype",
+  "privacy/AppDataInventory.kt: this build's collection map, SDK inventory, prepared Data safety answers and addresses (#43)",
   "prototype/: the #29 IA prototype shell (inner route stack, persistent summary bar/pane, page renderers) over core.prototype",
   "Design tokens and themes as Android resources (res/values*/): colors, attrs, dimens, themes, type scale",
 ]
@@ -388,6 +411,7 @@ owns = [
   "DataGraph.kt: DataGraph interface and AndroidDataGraph default wiring",
   "settings/: ThemePreference, SettingsStore, SharedPreferencesSettingsStore, InMemorySettingsStore",
   "storage/: AppDirectories and AndroidAppDirectories (no-backup app-private paths)",
+  "privacy/: CollectionPreferenceStore (SharedPreferences pya_privacy, in-memory) and CollectionControls, the single optional-collection seam (#43)",
   "DataGraph.contractStore(): roots the core ContractDocumentStore in no-backup app storage",
 ]
 does_not_own = [
@@ -406,8 +430,8 @@ invariants = [
 # Packages inside :app and :data (not separate Gradle modules or dependency edges).
 [leaf_packages.app]
 description = "Packages below ai.pickyour.android.app. Each screen-area package owns one <Area>Area.kt provider."
-packages = ["navigation", "ui", "home", "catalog", "detail", "compare", "builder", "summary", "library", "settings", "help", "prototype"]
+packages = ["navigation", "ui", "home", "catalog", "detail", "compare", "builder", "summary", "library", "settings", "help", "privacy", "prototype"]
 
 [leaf_packages.data]
 description = "Packages below ai.pickyour.android.data."
-packages = ["settings", "storage"]
+packages = ["settings", "storage", "privacy"]
