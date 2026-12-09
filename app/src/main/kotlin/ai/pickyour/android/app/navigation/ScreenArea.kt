@@ -13,7 +13,8 @@ enum class ScreenArea(val key: String) {
     SUMMARY("summary"),
     LIBRARY("library"),
     SETTINGS("settings"),
-    HELP("help");
+    HELP("help"),
+    PROTOTYPE("prototype");
 
     companion object {
         fun fromKey(key: String?): ScreenArea? = entries.firstOrNull { it.key == key }

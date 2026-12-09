@@ -53,7 +53,7 @@ enum class PrototypeJourney(val key: String, val scenario: PrototypeScenario, va
     COMPARE_AND_CHOOSE("compare", PrototypeScenario.INCOMPLETE,
         listOf(PrototypeScreen.PART_LIST, PrototypeScreen.CATALOG, PrototypeScreen.COMPARE, PrototypeScreen.PART_LIST)),
     RESOLVE_CONFLICT("conflict", PrototypeScenario.INCOMPATIBLE,
-        listOf(PrototypeScreen.PART_LIST, PrototypeScreen.REASON, PrototypeScreen.CATALOG, PrototypeScreen.PART_LIST)),
+        listOf(PrototypeScreen.PART_LIST, PrototypeScreen.REASON, PrototypeScreen.CATALOG, PrototypeScreen.REASON)),
     UNDERSTAND_UNKNOWN("unknown", PrototypeScenario.UNKNOWN,
         listOf(PrototypeScreen.SUMMARY, PrototypeScreen.REASON, PrototypeScreen.DETAIL)),
     REVIEW_COST("cost", PrototypeScenario.PARTIAL_PRICE,
