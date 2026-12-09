@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Summary actions: reach status and price reasons from anywhere without leaving the build. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <Button
+        android:id="@+id/prototype_why"
+        style="@style/Widget.PickYourAI.NavRow"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="@string/prototype_action_why" />
+
+    <Button
+        android:id="@+id/prototype_prices"
+        style="@style/Widget.PickYourAI.NavRow"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="@string/prototype_action_prices" />
+
+    <Button
+        android:id="@+id/prototype_open_summary"
+        style="@style/Widget.PickYourAI.NavRow"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="@string/prototype_action_summary" />
+</merge>
