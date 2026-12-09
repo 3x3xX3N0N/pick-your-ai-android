@@ -104,6 +104,11 @@
     <style name="TextAppearance.PickYourAI.BodyLarge">
         <item name="android:textSize">@dimen/pya_text_body_large</item>
     </style>
+    <!-- An item's name inside a section (below a Label section heading); not a page title. -->
+    <style name="TextAppearance.PickYourAI.ItemTitle">
+        <item name="android:textSize">@dimen/pya_text_body_large</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
     <style name="TextAppearance.PickYourAI.Body" />
     <style name="TextAppearance.PickYourAI.Muted">
         <item name="android:textColor">?attr/pyaMuted</item>

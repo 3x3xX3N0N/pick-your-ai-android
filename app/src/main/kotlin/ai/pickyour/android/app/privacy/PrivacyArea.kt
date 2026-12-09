@@ -15,6 +15,8 @@ import ai.pickyour.core.privacy.DisclosureUrls
 import ai.pickyour.core.privacy.FlowKind
 import ai.pickyour.core.privacy.NetworkUse
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.text.util.Linkify
 import android.view.LayoutInflater
 import android.view.View
@@ -63,8 +65,15 @@ internal class PrivacyScreen(
     override fun createView(parent: ViewGroup, savedState: Bundle?): View {
         val context = parent.context
         val view = LayoutInflater.from(context).inflate(R.layout.screen_privacy, parent, false)
-        status = view.findViewById(R.id.privacy_status)
-        status?.text = savedState?.getCharSequence(KEY_STATUS)
+        status = view.findViewById<TextView>(R.id.privacy_status).apply {
+            // Takes no space until there is something to say (it is a polite live region).
+            addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+                override fun afterTextChanged(s: Editable?) { visibility = if (s.isNullOrEmpty()) View.GONE else View.VISIBLE }
+            })
+            text = savedState?.getCharSequence(KEY_STATUS)
+        }
 
         val statement = DataSafetyStatement.from(inventory)
         view.findViewById<TextView>(R.id.privacy_summary).setText(
@@ -73,7 +82,7 @@ internal class PrivacyScreen(
         val onDevice = view.findViewById<LinearLayout>(R.id.privacy_on_device)
         inventory.enabledFlows.filter { it.kind == FlowKind.ON_DEVICE }.forEach { flow ->
             val (title, body) = PrivacyArea.FLOW_TEXT.getValue(flow.id)
-            onDevice.addTextRow(context.getString(title), R.style.TextAppearance_PickYourAI_TitleSmall, topMargin = R.dimen.pya_space_m)
+            onDevice.addTextRow(context.getString(title), R.style.TextAppearance_PickYourAI_ItemTitle, topMargin = R.dimen.pya_space_m)
             onDevice.addTextRow(context.getString(body), R.style.TextAppearance_PickYourAI_Body)
         }
 
@@ -146,7 +155,7 @@ internal class PrivacyScreen(
             addView(switch, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = resources.getDimensionPixelSize(R.dimen.pya_space_s) })
         } else {
-            addTextRow(context.getString(label), R.style.TextAppearance_PickYourAI_TitleSmall, topMargin = R.dimen.pya_space_m)
+            addTextRow(context.getString(label), R.style.TextAppearance_PickYourAI_ItemTitle, topMargin = R.dimen.pya_space_m)
         }
         addTextRow(context.getString(body), R.style.TextAppearance_PickYourAI_Muted)
         if (!controls.gate.isIncluded(purpose)) {

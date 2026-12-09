@@ -51,6 +51,7 @@ private class ThemeSettingsScreen(private val host: ScreenHost) : Screen {
                 host.activity.recreate() // the navigation stack is restored from saved state
             } else {
                 status.setText(R.string.settings_theme_not_saved)
+                status.visibility = View.VISIBLE
                 group.check(buttons.getValue(host.data.settings.theme))
             }
         }

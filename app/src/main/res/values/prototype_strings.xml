@@ -22,6 +22,10 @@
     </plurals>
     <string name="prototype_bar_cost">Known subtotal %1$s / month · %2$s · unpriced: %3$d</string>
     <string name="prototype_bar_cost_empty">No costs yet</string>
+    <plurals name="prototype_bar_cost_until_chosen">
+        <item quantity="one">Known subtotal %1$s / month · %2$s · %3$d part not chosen</item>
+        <item quantity="other">Known subtotal %1$s / month · %2$s · %3$d parts not chosen</item>
+    </plurals>
     <string name="prototype_action_why">Why this status</string>
     <string name="prototype_action_prices">Price details</string>
     <string name="prototype_action_summary">Full summary</string>

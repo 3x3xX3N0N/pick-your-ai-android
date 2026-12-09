@@ -76,6 +76,7 @@ jobs:
           --require-class ai.pickyour.android.app.prototype.PrototypeShellScreenTest
           --require-class ai.pickyour.android.app.summary.DeploymentPlanViewTest
           --require-class ai.pickyour.android.app.notices.NoticesScreenTest
+          --require-class ai.pickyour.android.app.settings.SettingsScreenTest
           --summary build/ci/android-product-tests.json
       - name: Check the unsigned product APK against the release-policy register
         # Android #54: static manifest, theme, native-library and dependency inspection.

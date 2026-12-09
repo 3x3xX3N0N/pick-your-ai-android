@@ -66,8 +66,9 @@ internal class Page(val context: Context, private val parent: LinearLayout) {
         Page(context, box).build()
     }
 
+    /** A row that opens its container (a group's first heading) takes no extra top margin. */
     private fun add(text: CharSequence, style: Int, heading: Boolean = false, top: Int = 0): TextView =
-        parent.addTextRow(text, style, topMargin = top, heading = heading)
+        parent.addTextRow(text, style, topMargin = if (parent.childCount == 0) 0 else top, heading = heading)
 }
 
 /** Copy for the frozen vocabulary and prototype enums. Labels are original Android copy. */

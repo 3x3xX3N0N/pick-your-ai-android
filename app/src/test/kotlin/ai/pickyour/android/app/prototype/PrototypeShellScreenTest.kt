@@ -148,6 +148,13 @@ class PrototypeShellScreenTest {
         assertTrue(activity.cost(), activity.cost().startsWith("Known subtotal $120.00 / month"))
     }
 
+    @Test fun partialPriceFromMissingPartsSaysSoInsteadOfZeroUnpriced() {
+        val activity = launch().start(PrototypeJourney.START_BUILD)
+        activity.tap("Choose: Model")
+        activity.tap("Choose Synthetic compact model")
+        assertEquals("Known subtotal $0.00 / month · partly priced · 4 parts not chosen", activity.cost())
+    }
+
     @Test fun partialPriceKeepsUnpricedItemsVisibleAndExplained() {
         val activity = launch().start(PrototypeJourney.REVIEW_COST)
         assertEquals("Known subtotal $8.50 / month · partly priced · unpriced: 1", activity.cost())
