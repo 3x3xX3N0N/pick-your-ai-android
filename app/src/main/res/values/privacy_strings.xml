@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="area_privacy">Privacy &amp; data</string>
+    <string name="settings_open_privacy">Privacy &amp; data</string>
+
+    <string name="privacy_summary_local_only">This version keeps your plans and settings on this device. The app itself sends nothing to us or anyone else: it has no account, advertising, usage analytics or crash reporting, and it does not ask for network access.</string>
+    <string name="privacy_summary_transmits">This version sends some data off this device. The sections below list what is sent, why, and the choices you have.</string>
+
+    <string name="privacy_on_device_heading">Kept on this device</string>
+    <string name="privacy_flow_local_drafts_title">Your build plans</string>
+    <string name="privacy_flow_local_drafts_body">Plans and their earlier versions are stored in app-private storage that is left out of Android backup and device transfer. They stay until you delete them or clear the app\'s storage.</string>
+    <string name="privacy_flow_local_preferences_title">Your settings</string>
+    <string name="privacy_flow_local_preferences_body">Your theme and the choices on this page are stored on this device, also left out of backup. They stay until you change them or clear the app\'s storage.</string>
+    <string name="privacy_flow_local_cache_title">Temporary files</string>
+    <string name="privacy_flow_local_cache_body">Working files in the app\'s cache. Android may remove them at any time.</string>
+
+    <string name="privacy_optional_heading">Optional data collection</string>
+    <string name="privacy_purpose_usage_analytics">Usage statistics</string>
+    <string name="privacy_purpose_usage_analytics_body">Counts of which screens are used, to improve the app.</string>
+    <string name="privacy_purpose_crash_reports">Automatic crash reports</string>
+    <string name="privacy_purpose_crash_reports_body">Technical details sent when the app stops unexpectedly.</string>
+    <string name="privacy_purpose_not_included">Off - not included in this version. Nothing is recorded or sent.</string>
+    <string name="privacy_purpose_allowed">%1$s turned on. Only events recorded from now on can be sent.</string>
+    <string name="privacy_purpose_declined">%1$s turned off. Nothing more is recorded, and anything waiting to be sent was deleted.</string>
+    <string name="privacy_purpose_not_saved">Your choice could not be saved. Nothing changed.</string>
+
+    <string name="privacy_libraries_heading">Libraries in this app</string>
+    <string name="privacy_libraries_intro">Every third-party library packaged in this version and whether it can use the network.</string>
+    <string name="privacy_sdk_row">%1$s: %2$s</string>
+    <string name="privacy_network_none">no network use</string>
+    <string name="privacy_network_disabled">network loading turned off by the app</string>
+    <string name="privacy_network_transmits">sends data off the device</string>
+
+    <string name="privacy_addresses_heading">Web addresses</string>
+    <string name="privacy_address_privacy_policy">Privacy policy</string>
+    <string name="privacy_address_support">Support</string>
+    <string name="privacy_address_account_deletion">Account deletion</string>
+    <string name="privacy_address_row">%1$s: %2$s</string>
+    <string name="privacy_address_not_published">not published yet</string>
+
+    <string name="privacy_removal_heading">Removing your data</string>
+    <string name="privacy_removal_no_accounts">There is no account, so nothing is held for you anywhere else. Clearing this app\'s storage in Android settings, or uninstalling it, removes all plans and settings from this device.</string>
+    <string name="privacy_removal_accounts">To delete your account and its data, use the account deletion address below.</string>
+</resources>

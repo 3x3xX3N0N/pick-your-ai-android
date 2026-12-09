@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Section heading on the privacy screen; the layout adds accessibilityHeading per view. -->
+    <style name="Widget.PickYourAI.PrivacyHeading" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/pya_space_xl</item>
+        <item name="android:textAppearance">@style/TextAppearance.PickYourAI.Label</item>
+    </style>
+</resources>
