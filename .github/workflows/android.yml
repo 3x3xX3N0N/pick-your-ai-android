@@ -75,7 +75,18 @@ jobs:
           --require-class ai.pickyour.android.app.prototype.PrototypeRoutesTest
           --require-class ai.pickyour.android.app.prototype.PrototypeShellScreenTest
           --require-class ai.pickyour.android.app.summary.DeploymentPlanViewTest
+          --require-class ai.pickyour.android.app.notices.NoticesScreenTest
           --summary build/ci/android-product-tests.json
+      - name: Check the unsigned product APK against the release-policy register
+        # Android #54: static manifest, theme, native-library and dependency inspection.
+        # The register date is not checked here; freshness is a release-time review.
+        shell: bash
+        run: |
+          mkdir -p build/ci
+          python scripts/check_android_release_policy.py \
+            --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2" \
+            --apk app/build/outputs/apk/debug/app-debug-unsigned.apk \
+            | tee build/ci/android-release-policy.json
       - name: Record unsigned artifact provenance
         run: >-
           python scripts/android_ci_provenance.py

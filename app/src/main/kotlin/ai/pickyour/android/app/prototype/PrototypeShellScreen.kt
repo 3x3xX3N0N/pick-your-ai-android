@@ -3,6 +3,7 @@ package ai.pickyour.android.app.prototype
 import ai.pickyour.android.app.R
 import ai.pickyour.android.app.navigation.Screen
 import ai.pickyour.android.app.navigation.ScreenHost
+import ai.pickyour.android.app.ui.themeColor
 import ai.pickyour.core.contracts.FrozenCatalogKind
 import ai.pickyour.core.contracts.FrozenFindingOutcome
 import ai.pickyour.core.prototype.PrototypeBuild

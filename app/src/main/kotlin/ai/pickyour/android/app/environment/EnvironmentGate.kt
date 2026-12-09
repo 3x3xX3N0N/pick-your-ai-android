@@ -2,6 +2,7 @@ package ai.pickyour.android.app.environment
 
 import ai.pickyour.android.app.PickYourAiApplication
 import ai.pickyour.android.app.R
+import ai.pickyour.android.app.ui.addTextRow
 import ai.pickyour.core.configuration.ConfigurationFailure
 import ai.pickyour.core.configuration.DiagnosticField
 import ai.pickyour.core.configuration.EnvironmentDiagnostics
@@ -68,12 +69,11 @@ object EnvironmentDiagnosticsView {
         rows.removeAllViews()
         val context = root.context
         for ((field, value) in fields) {
-            rows.addView(TextView(context).apply {
-                setTextAppearance(R.style.TextAppearance_PickYourAI_Body)
-                text = context.getString(R.string.environment_diagnostic_row, context.getString(label(field)), value)
+            rows.addTextRow(context.getString(R.string.environment_diagnostic_row, context.getString(label(field)), value),
+                R.style.TextAppearance_PickYourAI_Body).apply {
                 setTextIsSelectable(true)
                 tag = field.key
-            })
+            }
         }
     }
 }

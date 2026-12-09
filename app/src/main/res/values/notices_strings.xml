@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="area_notices">Open-source notices</string>
+    <string name="notices_open">Open-source notices</string>
+    <string name="notices_intro">Licenses and notices for the libraries packaged in this version of the app.</string>
+    <string name="notices_unavailable">The notices file is missing from this build. Report this as a build problem.</string>
+</resources>

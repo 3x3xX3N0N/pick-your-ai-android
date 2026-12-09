@@ -47,6 +47,9 @@ shared: change them only when the seam itself must change, and say so in your re
   `@style/TextAppearance.PickYourAI.{Display,Headline,Title,TitleSmall,BodyLarge,Body,Muted,Label,Caption,Mono}`.
 - Names: `screen_<area>[_<part>].xml` for layouts, `<area>_<thing>` for ids and strings,
   one `values/<area>_strings.xml` per area to avoid merge conflicts.
+- Code-built views use the shared helpers in `app/.../ui/`: `addNavRow` (labelled full-width
+  button), `addTextRow` (type-scale text row, optional heading/top margin) and `themeColor`.
+  Do not add a private copy in an area package.
 - Status is icon/word plus color, never color alone. Unknown capacity or price shows
   `@string/unknown_not_measured` ("Unknown - not measured yet").
 - Headings set `android:accessibilityHeading="true"` (`tools:targetApi="28"`); controls carry
