@@ -9,6 +9,7 @@ import ai.pickyour.core.planning.PlanRedaction
 import ai.pickyour.core.planning.PlanValue
 import android.content.Context
 import android.os.Build
+import android.util.AttributeSet
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
@@ -19,7 +20,10 @@ import android.widget.TextView
  * It shows planning only: it performs no deployment, monitoring or credential action. Sharing hands
  * the redacted text export to [onShare]; the host decides how (for example a user-chosen share sheet).
  */
-class DeploymentPlanView(context: Context, private val onShare: (String) -> Unit) : LinearLayout(context) {
+class DeploymentPlanView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) :
+    LinearLayout(context, attrs) {
+    /** Receives the redacted text export when the user taps share. Without it, share does nothing. */
+    var onShare: ((String) -> Unit)? = null
     var plan: DeploymentPlan? = null
         private set
     private val share: Button
@@ -31,7 +35,7 @@ class DeploymentPlanView(context: Context, private val onShare: (String) -> Unit
             id = R.id.summary_plan_share
             setText(R.string.summary_plan_share)
             isEnabled = false
-            setOnClickListener { plan?.let { onShare(DeploymentPlanExport.text(it)) } }
+            setOnClickListener { plan?.let { value -> onShare?.invoke(DeploymentPlanExport.text(value)) } }
         }
     }
 

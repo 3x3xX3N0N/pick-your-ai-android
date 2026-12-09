@@ -51,7 +51,7 @@ class DeploymentPlanViewTest {
             coverage, listOf("Synthetic catalog only.")))
     }
 
-    private fun view() = DeploymentPlanView(context) { shared += it }
+    private fun view() = DeploymentPlanView(context).apply { onShare = { shared += it } }
     private fun View.descendants(): List<View> =
         if (this is ViewGroup) listOf(this) + (0 until childCount).flatMap { getChildAt(it).descendants() } else listOf(this)
     private fun DeploymentPlanView.texts() = descendants().filterIsInstance<TextView>().filter { it !is Button }
@@ -109,6 +109,9 @@ class DeploymentPlanViewTest {
         privateText.forEach { assertFalse(shared.single().contains(it)) }
         assertTrue(shared.single().contains("Cost coverage: Partial"))
         assertTrue(shared.single().contains("rule.synthetic.unknown [unknown, warning]"))
+        view.onShare = null
+        view.findViewById<Button>(R.id.summary_plan_share).performClick()
+        assertEquals(1, shared.size)
     }
 
     @Test fun showingANewPlanReplacesThePreviousOneWithoutDuplicates() {
