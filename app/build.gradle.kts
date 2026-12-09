@@ -6,8 +6,27 @@ plugins {
 // Debug stays unsigned like :preview (no key in source or build); release is disabled
 // until publisher identity and signing are decided. Install by signing with a disposable
 // key outside source (see docs/EMULATOR_SMOKE.md).
+
+// Environment selection (#57). Each environment has one non-secret configuration source,
+// app/environments/<environment>/client-environment.json, packaged as the asset that :core
+// admits at launch. Only preview has an accepted profile; staging and production stop here
+// rather than build an APK that could fall back to preview fixtures. No value is echoed.
+val selectedEnvironment = providers.gradleProperty("androidEnvironment").orElse("preview").get()
+when (selectedEnvironment) {
+    "preview" -> Unit
+    "staging", "production" -> throw GradleException(
+        "Android $selectedEnvironment configuration is unavailable: an accepted endpoint, application ID and " +
+            "capability handoff (#35/#48) is required before app/environments/$selectedEnvironment/ and a " +
+            ":core profile can be added. Build with -PandroidEnvironment=preview for synthetic local use.")
+    else -> throw GradleException("Unsupported Android environment. Select preview, staging or production.")
+}
+val environmentSource = layout.projectDirectory.dir("environments/$selectedEnvironment")
+if (!environmentSource.file("client-environment.json").asFile.isFile) throw GradleException(
+    "Missing app/environments/$selectedEnvironment/client-environment.json: restore the tracked profile.")
+
 android {
     namespace = "ai.pickyour.android.app"
+    buildFeatures.buildConfig = true
     compileSdk = 36
     defaultConfig {
         applicationId = "ai.pickyour.android"
@@ -15,7 +34,9 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.0.1-skeleton"
+        buildConfigField("String", "PYAI_ENVIRONMENT", "\"$selectedEnvironment\"")
     }
+    sourceSets.getByName("main").assets.srcDir(environmentSource)
     buildTypes.getByName("debug") { signingConfig = null }
     testOptions.unitTests.isIncludeAndroidResources = true
     compileOptions {

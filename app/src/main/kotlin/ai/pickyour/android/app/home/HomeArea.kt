@@ -11,6 +11,7 @@ import ai.pickyour.android.app.navigation.Screen
 import ai.pickyour.android.app.navigation.ScreenArea
 import ai.pickyour.android.app.navigation.ScreenAreaProvider
 import ai.pickyour.android.app.navigation.ScreenHost
+import ai.pickyour.android.app.prototype.PrototypeArea
 import ai.pickyour.android.app.settings.SettingsArea
 import ai.pickyour.android.app.ui.addNavRow
 import android.os.Bundle
@@ -38,6 +39,7 @@ private class HomeScreen(private val host: ScreenHost) : Screen {
             LibraryArea.titleRes to LibraryArea.destination(),
             SettingsArea.titleRes to SettingsArea.destination(),
             HelpArea.titleRes to HelpArea.destination(),
+            PrototypeArea.titleRes to PrototypeArea.destination(),
         ).forEach { (label, target) -> links.addNavRow(parent.context.getString(label)) { host.navigate(target) } }
         return view
     }

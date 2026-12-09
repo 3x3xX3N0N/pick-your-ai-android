@@ -19,7 +19,7 @@ from inspection_receipts import publish_receipt, retire_receipt
 
 ROOT = Path(__file__).resolve().parents[1]
 ANDROID = "http://schemas.android.com/apk/res/android:"
-# Framework IDs from the pinned API 35 platform. Android resolves compiled
+# Framework IDs (stable public IDs; checked against the API 36 platform). Android resolves compiled
 # manifest attributes by resource ID; a displayed name alone is not authority.
 FRAMEWORK_ATTRIBUTE_IDS = {
     "theme": "0x01010000", "label": "0x01010001", "icon": "0x01010002",
@@ -177,7 +177,7 @@ def manifest_policy(root: Element) -> str:
     # providers, receivers, services, aliases, URI grants and alternate entry points.
     require(sorted(n.name for n in root.children) == ["application", "uses-sdk"], "MANIFEST_ENTRY_POINTS")
     sdk = next(n for n in root.children if n.name == "uses-sdk")
-    require(sdk.attributes == {"android:minSdkVersion": "26", "android:targetSdkVersion": "35"}
+    require(sdk.attributes == {"android:minSdkVersion": "26", "android:targetSdkVersion": "36"}
             and not sdk.children, "SDK_BOUNDARY")
     app = next(n for n in root.children if n.name == "application")
     require(set(app.attributes) <= {"android:theme", "android:label", "android:icon",

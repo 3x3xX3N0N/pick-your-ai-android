@@ -189,7 +189,7 @@ def check_guards(aapt2: Path, android_jar: Path) -> list[dict[str, object]]:
             command([str(aapt2), "compile", "--dir", str(folder / "res"), "-o", str(folder / "resources.zip")])
             apk = folder / "fixture.apk"
             command([str(aapt2), "link", "-I", str(android_jar), "--manifest", str(folder / "AndroidManifest.xml"),
-                     "--min-sdk-version", "26", "--target-sdk-version", "35", "--version-code", "1",
+                     "--min-sdk-version", "26", "--target-sdk-version", "36", "--version-code", "1",
                      "--version-name", "0.0.1-synthetic", "-o", str(apk), str(folder / "resources.zip")])
             if name in {"unmapped-framework-attribute", "mismatched-framework-attribute"}:
                 change_framework_attributes(apk, replacement=0 if name == "unmapped-framework-attribute" else 0x01010281)

@@ -1652,6 +1652,10 @@ jobs:
           if [ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ] || [ ! -f "$ANDROID_HOME/build-tools/35.0.0/aapt2" ]; then
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0'
           fi
+          # Android #54: product and preview modules compile and target API 36.
+          if [ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" ] || [ ! -f "$ANDROID_HOME/build-tools/36.0.0/aapt2" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;36.0.0'
+          fi
       - name: Verify delivery evidence ledger
         run: |
           python scripts/check_delivery_ledger.py
@@ -1743,8 +1747,8 @@ jobs:
       - name: Inspect the packaged synthetic preview policy
         run: |
           python -m unittest discover -s scripts/tests -p 'test_preview_policy.py'
-          python scripts/check_preview_policy.py --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2"
-          python scripts/check_preview_policy_guards.py --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2" --android-jar "$ANDROID_HOME/platforms/android-35/android.jar"
+          python scripts/check_preview_policy.py --aapt2 "$ANDROID_HOME/build-tools/36.0.0/aapt2"
+          python scripts/check_preview_policy_guards.py --aapt2 "$ANDROID_HOME/build-tools/36.0.0/aapt2" --android-jar "$ANDROID_HOME/platforms/android-36/android.jar"
       - name: Require synthetic scenario admission regressions to execute
         run: |
           python - <<'PYSCENARIOS'

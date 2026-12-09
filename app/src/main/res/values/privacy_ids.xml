@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="privacy_switch_usage_analytics" type="id" />
+    <item name="privacy_switch_crash_reports" type="id" />
+    <item name="privacy_not_included_usage_analytics" type="id" />
+    <item name="privacy_not_included_crash_reports" type="id" />
+</resources>

@@ -1,8 +1,5 @@
 package ai.pickyour.core.configuration
 
-import ai.pickyour.core.importing.BoundedJsonReader
-import ai.pickyour.core.importing.JsonInputLimits
-import ai.pickyour.core.importing.JsonInputResult
 import java.io.InputStream
 
 /** Local application configuration, not a shared API or an authorization credential. */
@@ -42,12 +39,7 @@ sealed interface EnvironmentAdmission {
  * The caller owns and closes the input; no storage, fixture or network is opened here.
  */
 object ClientEnvironmentAdmission {
-    const val MAX_CONFIGURATION_BYTES = 4096
-    private val fields = setOf(
-        "configuration_version", "environment", "application_id", "application_version",
-        "application_version_code", "api_base_url", "api_version", "contract_version",
-        "catalog_schema_version", "catalog_id", "catalog_revision", "capabilities",
-    )
+    const val MAX_CONFIGURATION_BYTES = EnvironmentConfigurationCheck.MAX_CONFIGURATION_BYTES
 
     fun read(
         selectedEnvironment: String?,
@@ -56,41 +48,19 @@ object ClientEnvironmentAdmission {
         applicationVersionCode: Int,
         input: InputStream?,
     ): EnvironmentAdmission {
-        fun reject(reason: ConfigurationFailure) = EnvironmentAdmission.Rejected(reason)
         when (selectedEnvironment) {
             "preview" -> Unit
-            "staging", "production" -> return reject(ConfigurationFailure.REAL_ENVIRONMENT_UNCONFIGURED)
-            else -> return reject(ConfigurationFailure.UNKNOWN_ENVIRONMENT)
+            "staging", "production" -> return EnvironmentAdmission.Rejected(ConfigurationFailure.REAL_ENVIRONMENT_UNCONFIGURED)
+            else -> return EnvironmentAdmission.Rejected(ConfigurationFailure.UNKNOWN_ENVIRONMENT)
         }
-        if (input == null) return reject(ConfigurationFailure.MISSING_CONFIGURATION)
-        val parsed = BoundedJsonReader(JsonInputLimits(
-            maxBytes = MAX_CONFIGURATION_BYTES, maxDepth = 2, maxTokens = 64,
-            maxStringLength = 128, maxNameLength = 40, maxNumberLength = 10,
-        )).read(input) as? JsonInputResult.Parsed
-            ?: return reject(ConfigurationFailure.INVALID_CONFIGURATION)
-        val root = parsed.value
-        if (root.fieldNames().asSequence().toSet() != fields)
-            return reject(ConfigurationFailure.INVALID_CONFIGURATION)
-        fun text(name: String, expected: String) = root[name].isTextual && root[name].textValue() == expected
-        fun integer(name: String, expected: Int) = root[name].isIntegralNumber && root[name].bigIntegerValue() == expected.toBigInteger()
-        val accepted = EnvironmentAdmission.SyntheticPreview
-        if (!text("configuration_version", accepted.configurationVersion)) return reject(ConfigurationFailure.UNSUPPORTED_FORMAT)
-        if (!text("environment", "preview")) return reject(ConfigurationFailure.ENVIRONMENT_MISMATCH)
-        if (applicationId != accepted.applicationId || applicationVersion != accepted.applicationVersion ||
-            applicationVersionCode != accepted.applicationVersionCode ||
-            !text("application_id", accepted.applicationId) || !text("application_version", accepted.applicationVersion) ||
-            !integer("application_version_code", accepted.applicationVersionCode))
-            return reject(ConfigurationFailure.APPLICATION_MISMATCH)
-        if (!text("contract_version", accepted.contractVersion)) return reject(ConfigurationFailure.CONTRACT_MISMATCH)
-        if (!text("catalog_schema_version", accepted.catalogSchemaVersion) ||
-            !text("catalog_id", accepted.configuredCatalogId) || !integer("catalog_revision", accepted.configuredCatalogRevision))
-            return reject(ConfigurationFailure.CATALOG_MISMATCH)
-        if (!root["api_base_url"].isNull || !root["api_version"].isNull)
-            return reject(ConfigurationFailure.PREVIEW_REMOTE_CONFIGURATION)
-        val capabilities = root["capabilities"]
-        if (!capabilities.isArray || capabilities.size() != 2 || capabilities.any { !it.isTextual } ||
-            capabilities.map { it.textValue() }.toSet() != setOf("local_drafts", "synthetic_catalog"))
-            return reject(ConfigurationFailure.CAPABILITY_MISMATCH)
-        return accepted
+        val failure = EnvironmentConfigurationCheck.check(PREVIEW_PROFILE, applicationId, applicationVersion,
+            applicationVersionCode, input)
+        return if (failure == null) EnvironmentAdmission.SyntheticPreview else EnvironmentAdmission.Rejected(failure)
+    }
+
+    private val PREVIEW_PROFILE = EnvironmentAdmission.SyntheticPreview.let {
+        EnvironmentProfile(it.environment, it.applicationId, it.applicationVersion, it.applicationVersionCode,
+            it.contractVersion, it.catalogSchemaVersion, it.configuredCatalogId, it.configuredCatalogRevision,
+            EnvironmentProfile.LOCAL_SYNTHETIC_CAPABILITIES)
     }
 }

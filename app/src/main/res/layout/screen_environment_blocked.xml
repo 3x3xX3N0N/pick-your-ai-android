@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown instead of every screen when the environment admission rejects the build (#57). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/pya_screen_gutter">
+
+        <TextView
+            android:id="@+id/environment_blocked_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            tools:targetApi="28"
+            android:text="@string/environment_blocked_title"
+            android:textAppearance="@style/TextAppearance.PickYourAI.Title" />
+
+        <TextView
+            android:id="@+id/environment_blocked_reason"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/pya_space_m"
+            android:accessibilityLiveRegion="polite"
+            android:textAppearance="@style/TextAppearance.PickYourAI.BodyLarge"
+            android:textColor="?attr/pyaFailText" />
+
+        <TextView
+            android:id="@+id/environment_blocked_recovery"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/pya_space_s"
+            android:text="@string/environment_recovery"
+            android:textAppearance="@style/TextAppearance.PickYourAI.Body" />
+
+        <include layout="@layout/view_environment_diagnostics" />
+
+        <Button
+            android:id="@+id/environment_blocked_close"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/pya_space_xl"
+            android:minHeight="@dimen/pya_touch_min"
+            android:text="@string/environment_close" />
+    </LinearLayout>
+</ScrollView>

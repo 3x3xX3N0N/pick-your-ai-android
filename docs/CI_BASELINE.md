@@ -21,6 +21,7 @@ evidence.
 | `Frozen contracts and JVM core` | [core.yml](../.github/workflows/core.yml), `core` | Frozen-byte/reference and tamper checks, delivery-ledger checks, wrapper integrity, JVM core check and assembly | Core JUnit results, test reports and library output |
 | `Unsigned synthetic Android preview` | [core.yml](../.github/workflows/core.yml), `android-preview` | Wrapper integrity, strict dependency verification, unsigned APK assembly, Android lint and all named Activity simulations without failures or skips | Original unsigned APK, lint report and simulated Activity results |
 | `Installed synthetic Android preview (hosted KVM)` | [core.yml](../.github/workflows/core.yml), `android-installed` | The exact preview APK is privately signed and exercised in the job's fresh API 35 AVD; required lifecycle, scrolling, rotation, modal-image and owned cleanup evidence is checked | Original installed receipt, driver logs, screenshots, UI hierarchy and system observations |
+| `Unsigned Android product modules` | [android.yml](../.github/workflows/android.yml), `android-product` | Workflow credential/pinning/required-check policy and its guards, wrapper integrity, strict dependency verification, `:data` and `:app` Android lint, unsigned `:app` debug assembly, and executed `:data`/`:app` unit and Robolectric tests with no failure, error or skip | Unsigned `:app` APK, lint and test reports, JUnit results, test summary and source-bound provenance receipt |
 | `Pinned secret scanning` | [secrets.yml](../.github/workflows/secrets.yml), `secrets` | Scanner guards, the actual pinned CLI's required negative fixtures and a scan of the exact checked-out source's reachable history with zero unresolved findings | Sanitized `secret-scan.json` with source/tree, tool hashes, fixture results and finding metadata |
 
 `passed` means zero raw findings. `passed_with_reviewed_findings` retains the raw
@@ -101,6 +102,64 @@ test key outside source and installs only into its own fresh AVD. Its current-so
 originals require their own qualification; the earlier four-case and failed
 diagnostic receipts remain historical. Neither the new workflow nor this inventory
 configures required-status settings or establishes physical-device or release acceptance.
+
+### Product-module lane (#59 mirror prototype)
+
+`:app` and `:data` (#34) are outside the `android-preview` job, which builds only
+`:preview`, and `core.yml` is hash-pinned by the delivery ledger. The product lane is
+therefore a separate workflow, [android.yml](../.github/workflows/android.yml), with
+the same triggers, concurrency rule, action pins and seven-day artifact retention.
+It runs, in order:
+
+1. [`scripts/check_ci_policy.py`](../scripts/check_ci_policy.py) over every workflow
+   and this file's check table, then the `test_android_ci_*` guard tests;
+2. wrapper integrity, then
+   `./gradlew --no-daemon --dependency-verification=strict -PandroidPreview=true :data:lintDebug :data:testDebugUnitTest :app:assembleDebug :app:lintDebug :app:testDebugUnitTest`;
+3. [`scripts/check_android_test_results.py`](../scripts/check_android_test_results.py):
+   every results directory must hold executed suites with no failure, error or skip,
+   and the named `:data`/`:app` test classes must have run. A missing directory or an
+   empty run fails the lane;
+4. [`scripts/android_ci_provenance.py`](../scripts/android_ci_provenance.py): requires
+   the checkout to equal `GITHUB_SHA` with unchanged tracked source, rejects an APK
+   carrying a v1 signature entry or an APK Signing Block, and records the artifact
+   SHA-256, commit, tree, wrapper digests and run identity in
+   `build/ci/android-product-provenance.json`.
+
+No hosted run of this lane has been observed: it is a mirror prototype with local
+evidence only, so its name must not be added to required statuses until an actual
+GitHub Actions check exists and is read back.
+
+The artifact `android-product-<sha>` keeps the unsigned APK, lint and test reports,
+JUnit results and both receipts, also on failure. Record its artifact ID and
+downloaded ZIP digest before relying on it, as for the other lanes.
+
+**Caches.** This lane alone uses `actions/setup-java` `cache: gradle`, keyed on the
+Gradle build files, lockfiles and wrapper properties. GitHub scopes caches written by
+a pull-request run to that pull request's ref, and the repository cache quota evicts
+old entries. Strict dependency verification still checks every resolved artifact
+against `gradle/verification-metadata.xml`, so a cache entry cannot substitute an
+unverified dependency. The policy rejects `actions/cache` and any other
+`setup-java` cache value. A cache miss only costs time.
+
+**Emulator strategy.** The installed lane stays the existing
+`Installed synthetic Android preview (hosted KVM)` job: fresh API 35 AVD,
+disposable test key outside source, exact handed-over unsigned APK. `:app` has
+placeholder screens only, so its CI coverage is Robolectric simulation
+(`MainActivityTest`, `@Config(sdk = [28])`). An installed `:app` lane should reuse
+the same handoff and KVM harness once real screens land; until then no installed,
+physical-device or TalkBack result exists for `:app`.
+
+**Workflow policy.** `check_ci_policy.py` applies to every workflow that can run
+without a manual dispatch. It rejects `pull_request_target` and `workflow_run`,
+non-read permissions, any `secrets` expression other than `GITHUB_TOKEN`, job
+deployment environments, actions not pinned to a full commit SHA, checkouts that
+persist credentials, unbounded job timeouts (over 60 minutes) or artifact retention
+(over 7 days), Gradle invocations without `--dependency-verification=strict` or with
+lock/verification-metadata rewriting or injected signing, and any job missing from,
+or misnamed in, the check table above. Manual-dispatch-only workflows are listed as
+privileged manual workflows: today that is `pullfrog.yml`, which uses repository
+secrets and unpinned tags under its own "do not edit" header. It cannot be started
+by a pull request, but its pins and secrets remain a maintainer review item.
 
 ## Intended main policy and observed configuration
 
@@ -227,6 +286,8 @@ main's settings or treat an unsigned source commit as already signed.
 | JVM domain failure | Read the actual JUnit failure and reproduce the affected behavior with the pinned wrapper/toolchain. Preserve unrelated passing cases and review the focused repair |
 | Native compile, lint or simulation failure | Read the failed phase and retained report. A successful APK compile does not compensate for a lint error, missing named test, failure or skipped case |
 | Secret finding or scanner error | Follow [SECRET_SCANNING.md](SECRET_SCANNING.md). Keep raw content and diagnostic streams private, inspect sanitized metadata, repair or review the underlying issue and rerun the real fixtures. Do not add an ignore or convert scanner/source-read failure into a clean result |
+| Product-module lane failure | Read the failed step. A policy violation names the workflow, job and rule: fix the workflow or document the check, never loosen the rule to pass. A test-result failure names the suite or missing class: an empty, skipped or missing run is a failure, not a pass. A provenance failure means a source mismatch, changed tracked source or a signed APK in an untrusted lane |
+| Cache problem | Treat a cache as disposable. Re-run without relying on it; a strict verification failure is a dependency problem, not a cache to clear and retry blindly |
 | Runner, SDK, network or emulator setup failure | Retain the exact setup output and mark unexecuted tests as unexecuted. Diagnose a concrete cause before a bounded retry. Do not change host permissions or claim an app crash from a setup/launch timeout |
 | Missing, cancelled or unexpected-source required status | Compare exact context spelling, job source application, workflow event, source SHA and current base. Re-run or repair the actual intended workflow; do not manually manufacture a successful status or remove the requirement |
 | Main or PR head changed | Recompute the combined tree, review any new delta and obtain current checks. Re-read refs immediately before the ordinary expected-head merge |

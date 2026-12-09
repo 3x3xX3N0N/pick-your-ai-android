@@ -2877,7 +2877,7 @@ def main() -> int:
         badging = command([str(build_tools / "aapt"), "dump", "badging", str(apk)]).stdout
         require(re.search(r"^package: name='" + re.escape(PACKAGE) + r"'", badging, re.M) is not None,
                 "APK package is not the synthetic preview")
-        require("application-debuggable" in badging and "targetSdkVersion:'35'" in badging and
+        require("application-debuggable" in badging and "targetSdkVersion:'36'" in badging and
                 "sdkVersion:'26'" in badging and ("launchable-activity: name='" + ACTIVITY + "'") in badging,
                 "Unexpected APK variant, SDK bounds or launcher")
         require(not re.search(r"^uses-permission", badging, re.M), "Preview unexpectedly requests permissions")
