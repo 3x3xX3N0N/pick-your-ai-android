@@ -87,6 +87,9 @@ wrapper and AGP8.9.2. Kotlin2.1.20 is inherited from the root plugin pin. Both t
 core and preview emit Java17-compatible bytecode while running builds on JDK21.
 The SDK numbers bound this experiment; they are not asserted to meet future Play
 submission policy.
+Android #54 later raised the preview's compile/target SDK to 36 (see
+[PLAY_POLICY_REGISTER.md](PLAY_POLICY_REGISTER.md)); install platform36 and
+build-tools36.0.0 as well. The packaged-policy check now uses build-tools36.0.0.
 
 ```sh
 ./gradlew --no-daemon :core:check :core:assemble

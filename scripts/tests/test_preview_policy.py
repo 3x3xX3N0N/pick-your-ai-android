@@ -31,7 +31,7 @@ E = policy.Element
 def manifest():
     return E("manifest", {"package": policy.PACKAGE, "android:versionCode": "1",
                           "android:versionName": "0.0.1-synthetic"}, [
-        E("uses-sdk", {"android:minSdkVersion": "26", "android:targetSdkVersion": "35"}),
+        E("uses-sdk", {"android:minSdkVersion": "26", "android:targetSdkVersion": "36"}),
         E("application", {"android:debuggable": "true", "android:allowBackup": "false",
                           "android:fullBackupContent": "false", "android:usesCleartextTraffic": "false",
                           "android:dataExtractionRules": "@0x7f040000"}, [
@@ -211,8 +211,8 @@ class PreviewPolicyTest(unittest.TestCase):
             ("dataExtractionRules", "@0x7f040000"), ("theme", "@0x01030241"), ("icon", "@0x7f010000"),
             ("fullBackupContent", "false"), ("allowBackup", "false"), ("usesCleartextTraffic", "false"),
             ("debuggable", "true"), ("exported", "true"), ("supportsRtl", "true"),
-            ("extractNativeLibs", "false"), ("minSdkVersion", "26"), ("targetSdkVersion", "35"),
-            ("compileSdkVersion", "35"), ("versionCode", "1"), ("launchMode", "1"),
+            ("extractNativeLibs", "false"), ("minSdkVersion", "26"), ("targetSdkVersion", "36"),
+            ("compileSdkVersion", "36"), ("versionCode", "1"), ("launchMode", "1"),
         ]:
             prefix = "E: application (line=1)\n  A: " + policy.ANDROID + name + \
                      "(" + policy.FRAMEWORK_ATTRIBUTE_IDS[name] + ")="
