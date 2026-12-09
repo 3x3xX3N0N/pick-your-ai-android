@@ -7,6 +7,7 @@ import ai.pickyour.android.app.navigation.Screen
 import ai.pickyour.android.app.navigation.ScreenArea
 import ai.pickyour.android.app.navigation.ScreenAreaProvider
 import ai.pickyour.android.app.navigation.ScreenHost
+import ai.pickyour.android.app.notices.NoticesArea
 import ai.pickyour.android.app.privacy.PrivacyArea
 import ai.pickyour.android.app.ui.addNavRow
 import ai.pickyour.android.data.settings.ThemePreference
@@ -50,11 +51,13 @@ private class ThemeSettingsScreen(private val host: ScreenHost) : Screen {
                 host.activity.recreate() // the navigation stack is restored from saved state
             } else {
                 status.setText(R.string.settings_theme_not_saved)
+                status.visibility = View.VISIBLE
                 group.check(buttons.getValue(host.data.settings.theme))
             }
         }
-        view.findViewById<LinearLayout>(R.id.settings_links)
-            .addNavRow(parent.context.getString(R.string.settings_open_privacy)) { host.navigate(PrivacyArea.destination()) }
+        val links = view.findViewById<LinearLayout>(R.id.settings_links)
+        links.addNavRow(parent.context.getString(R.string.settings_open_privacy)) { host.navigate(PrivacyArea.destination()) }
+        links.addNavRow(parent.context.getString(R.string.notices_open)) { host.navigate(NoticesArea.destination()) }
         return view
     }
 }

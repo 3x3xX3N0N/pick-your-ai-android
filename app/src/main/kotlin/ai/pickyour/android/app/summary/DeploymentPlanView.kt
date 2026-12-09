@@ -1,6 +1,7 @@
 package ai.pickyour.android.app.summary
 
 import ai.pickyour.android.app.R
+import ai.pickyour.android.app.ui.addTextRow
 import ai.pickyour.core.planning.DeploymentPlan
 import ai.pickyour.core.planning.DeploymentPlanExport
 import ai.pickyour.core.planning.DeploymentPlanGuidance
@@ -8,12 +9,9 @@ import ai.pickyour.core.planning.PlanEdition
 import ai.pickyour.core.planning.PlanRedaction
 import ai.pickyour.core.planning.PlanValue
 import android.content.Context
-import android.os.Build
 import android.util.AttributeSet
-import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
-import android.widget.TextView
 
 /**
  * Native rendering of a core [DeploymentPlan] (Android #52) for the build summary (#113) to embed.
@@ -79,15 +77,8 @@ class DeploymentPlanView @JvmOverloads constructor(context: Context, attrs: Attr
         (lines.ifEmpty { listOf(empty) }).forEach { body(context.getString(R.string.summary_plan_bullet, PlanRedaction.text(it))) }
     }
 
-    private fun heading(text: Int, style: Int) = addView(TextView(context).apply {
-        setText(text)
-        setTextAppearance(style)
-        if (Build.VERSION.SDK_INT >= 28) isAccessibilityHeading = true
-        setPadding(0, resources.getDimensionPixelSize(R.dimen.pya_space_m), 0, 0)
-    }, LayoutParams(LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+    private fun heading(text: Int, style: Int) =
+        addTextRow(context.getText(text), style, topMargin = R.dimen.pya_space_m, heading = true)
 
-    private fun body(text: String, style: Int = R.style.TextAppearance_PickYourAI_Body) = addView(TextView(context).apply {
-        this.text = text
-        setTextAppearance(style)
-    }, LayoutParams(LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+    private fun body(text: String, style: Int = R.style.TextAppearance_PickYourAI_Body) = addTextRow(text, style)
 }

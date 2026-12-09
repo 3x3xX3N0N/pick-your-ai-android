@@ -1,6 +1,9 @@
 package ai.pickyour.android.app.prototype
 
 import ai.pickyour.android.app.R
+import ai.pickyour.android.app.ui.addNavRow
+import ai.pickyour.android.app.ui.addTextRow
+import ai.pickyour.android.app.ui.themeColor
 import ai.pickyour.core.contracts.FrozenCatalogBillingClass
 import ai.pickyour.core.contracts.FrozenCatalogKind
 import ai.pickyour.core.contracts.FrozenCostCoverage
@@ -14,8 +17,6 @@ import ai.pickyour.core.prototype.PrototypePrice
 import ai.pickyour.core.prototype.PrototypeScenario
 import ai.pickyour.core.prototype.PrototypeScreen
 import android.content.Context
-import android.os.Build
-import android.util.TypedValue
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.CheckBox
@@ -39,12 +40,7 @@ internal class Page(val context: Context, private val parent: LinearLayout) {
         add(text, R.style.TextAppearance_PickYourAI_Label).apply { setTextColor(context.themeColor(colorAttr)) }
 
     fun button(label: CharSequence, enabled: Boolean = true, onClick: () -> Unit): Button =
-        Button(context, null, 0, R.style.Widget_PickYourAI_NavRow).apply {
-            text = label
-            isEnabled = enabled
-            setOnClickListener { onClick() }
-            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-        }.also(parent::addView)
+        parent.addNavRow(label, onClick).apply { isEnabled = enabled }
 
     fun check(label: CharSequence, checked: Boolean, enabled: Boolean, onChange: () -> Unit): CheckBox =
         CheckBox(context).apply {
@@ -70,18 +66,10 @@ internal class Page(val context: Context, private val parent: LinearLayout) {
         Page(context, box).build()
     }
 
+    /** A row that opens its container (a group's first heading) takes no extra top margin. */
     private fun add(text: CharSequence, style: Int, heading: Boolean = false, top: Int = 0): TextView =
-        TextView(context).apply {
-            this.text = text
-            setTextAppearance(style)
-            if (heading && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) isAccessibilityHeading = true
-            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-                .apply { if (top != 0) topMargin = resources.getDimensionPixelSize(top) }
-        }.also(parent::addView)
+        parent.addTextRow(text, style, topMargin = if (parent.childCount == 0) 0 else top, heading = heading)
 }
-
-internal fun Context.themeColor(attr: Int): Int =
-    TypedValue().also { theme.resolveAttribute(attr, it, true) }.data
 
 /** Copy for the frozen vocabulary and prototype enums. Labels are original Android copy. */
 internal object Words {

@@ -72,7 +72,7 @@ page, now updated for the edited build.
 | Incomplete | A required kind is not chosen | Bar "! Incomplete · N required parts missing", missing list with *Choose* actions; related checks *Skipped* |
 | Incompatible | Any scripted check fails | Bar "✕ Incompatible", "✕ Fail" on both rows, reason page with severity and fix |
 | Unknown | No failure, but a check is unconfirmed | Bar "? Unconfirmed"; never shown as passing. Memory fit is always unknown because capacity is not measured |
-| Partial price | Some chosen item is unpriced, or required parts are missing | "Known subtotal … · partly priced · unpriced: N"; unpriced items listed first and shown as "Unknown - not measured yet"; never counted as zero |
+| Partial price | Some chosen item is unpriced, or required parts are missing | "Known subtotal … · partly priced · unpriced: N", or "… partly priced · N parts not chosen" when nothing chosen is unpriced; unpriced items listed first and shown as "Unknown - not measured yet"; never counted as zero |
 | Damaged state | Unreadable saved routes/build | Falls back to the screen map / empty build; unknown ids show "Not in the prototype catalog" |
 
 No complete synthetic build reaches "✓ No open checks". Capacity is unmeasured, so memory fit

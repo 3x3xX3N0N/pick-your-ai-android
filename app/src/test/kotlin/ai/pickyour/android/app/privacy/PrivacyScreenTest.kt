@@ -117,9 +117,13 @@ class PrivacyScreenTest {
         assertFalse(data.collection.outbox.record(CollectionEvent(analytics, mapOf("synthetic" to "before"))))
         assertNotNull(activity.findViewById<TextView>(PrivacyScreen.notIncludedId(crash)))
 
+        val statusView = activity.findViewById<TextView>(R.id.privacy_status)
+        assertEquals("an empty status takes no space", View.GONE, statusView.visibility)
+
         switch.performClick()
         assertEquals(CollectionConsent.ALLOWED, data.collection.preferences.consent(analytics))
         assertEquals(activity.getString(R.string.privacy_purpose_allowed, switch.text), activity.status())
+        assertEquals(View.VISIBLE, statusView.visibility)
         assertTrue(data.collection.outbox.record(CollectionEvent(analytics, mapOf("synthetic" to "after-on"))))
         assertEquals(1, data.collection.outbox.pending(analytics))
 

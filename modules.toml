@@ -435,7 +435,9 @@ description = "Product composition and native platform-View screens for ai.picky
 owns = [
   "MainActivity.kt and PickYourAiApplication.kt: theme selection, edge-to-edge insets, back dispatch, DataGraph ownership",
   "Navigation (navigation/): ScreenArea, Destination, BackStack, Screen/ScreenHost/ScreenAreaProvider, ScreenRegistry, NavigationHost",
-  "One ScreenAreaProvider per area package: home, catalog, detail, compare, builder, summary, library, settings, help, privacy, prototype",
+  "One ScreenAreaProvider per area package: home, catalog, detail, compare, builder, summary, library, settings, help, privacy, prototype, notices",
+  "notices/: displays the packaged assets/open_source_notices.txt (generated from docs/security/dependency-register.toml, #69); reached from Settings and Help",
+  "ui/: shared View helpers (addNavRow, addTextRow, themeColor, PlaceholderScreen, EdgeToEdge, ThemeSelection); area packages use these instead of private copies",
   "privacy/AppDataInventory.kt: this build's collection map, SDK inventory, prepared Data safety answers and addresses (#43)",
   "prototype/: the #29 IA prototype shell (inner route stack, persistent summary bar/pane, page renderers) over core.prototype",
   "Design tokens and themes as Android resources (res/values*/): colors, attrs, dimens, themes, type scale",
@@ -454,6 +456,7 @@ invariants = [
   "Destinations carry small string ids only; ScreenArea keys are persisted in saved state and never renamed",
   "Unknown capacity/prices render as 'Unknown - not measured yet' (R.string.unknown_not_measured), never as a known value",
   "MainActivity admits the environment (#57) before touching DataGraph; a rejected build opens no settings, drafts or fixtures",
+  "No account, sign-in or signup surface until the #42 lifecycle is decided (scripts/check_android_account_surface.py, AccountSurfaceAbsenceTest)",
 ]
 gotchas = [
   "Navigation logic in navigation/ (BackStack, Destination, ScreenArea) is SDK-free UI composition; domain logic still belongs in core",
@@ -490,12 +493,13 @@ invariants = [
   "Writes that callers acknowledge are durable first (SharedPreferences commit, core store sync)",
   "No Android UI dependency; module:app depends on data, never the reverse",
   "DraftRepository delegates revision, CAS, compaction and recovery semantics to core; it adds only the retention cadence",
+  "No account, credential or identity adapter until the #42 lifecycle is decided (scripts/check_android_account_surface.py)",
 ]
 
 # Packages inside :app and :data (not separate Gradle modules or dependency edges).
 [leaf_packages.app]
 description = "Packages below ai.pickyour.android.app. Each screen-area package owns one <Area>Area.kt provider."
-packages = ["navigation", "ui", "environment", "home", "catalog", "detail", "compare", "builder", "summary", "library", "settings", "help", "privacy", "prototype"]
+packages = ["navigation", "ui", "environment", "home", "catalog", "detail", "compare", "builder", "summary", "library", "settings", "help", "privacy", "prototype", "notices"]
 
 [leaf_packages.data]
 description = "Packages below ai.pickyour.android.data."

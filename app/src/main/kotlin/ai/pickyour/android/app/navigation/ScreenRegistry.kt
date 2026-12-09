@@ -7,6 +7,7 @@ import ai.pickyour.android.app.detail.DetailArea
 import ai.pickyour.android.app.help.HelpArea
 import ai.pickyour.android.app.home.HomeArea
 import ai.pickyour.android.app.library.LibraryArea
+import ai.pickyour.android.app.notices.NoticesArea
 import ai.pickyour.android.app.privacy.PrivacyArea
 import ai.pickyour.android.app.prototype.PrototypeArea
 import ai.pickyour.android.app.settings.SettingsArea
@@ -29,7 +30,7 @@ class ScreenRegistry(providers: List<ScreenAreaProvider>) {
         val DEFAULT = ScreenRegistry(listOf(
             HomeArea, CatalogArea, DetailArea, CompareArea, BuilderArea,
             SummaryArea, LibraryArea, SettingsArea, HelpArea, PrivacyArea,
-            PrototypeArea,
+            PrototypeArea, NoticesArea,
         ))
     }
 }

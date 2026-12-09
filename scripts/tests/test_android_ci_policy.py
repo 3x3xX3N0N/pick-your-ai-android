@@ -81,8 +81,13 @@ class WorkflowPolicyTest(unittest.TestCase):
         names = [step.get("name", "") for step in job["steps"]]
         order = [next(i for i, n in enumerate(names) if n.startswith(prefix)) for prefix in (
             "Verify workflow credential", "Compile unsigned product app",
-            "Require product unit tests", "Record unsigned artifact provenance")]
+            "Require product unit tests", "Check the unsigned product APK against the release-policy register",
+            "Record unsigned artifact provenance")]
         self.assertEqual(order, sorted(order))
+        policy_step = job["steps"][order[3]]
+        self.assertIn("scripts/check_android_release_policy.py", policy_step["run"])
+        self.assertIn("app-debug-unsigned.apk", policy_step["run"])
+        self.assertEqual(policy_step.get("shell"), "bash")
         upload = job["steps"][-1]
         self.assertEqual(upload["if"], "always()")
         self.assertIn("build/ci/", upload["with"]["path"])

@@ -21,7 +21,7 @@ evidence.
 | `Frozen contracts and JVM core` | [core.yml](../.github/workflows/core.yml), `core` | Frozen-byte/reference and tamper checks, delivery-ledger checks, wrapper integrity, JVM core check and assembly | Core JUnit results, test reports and library output |
 | `Unsigned synthetic Android preview` | [core.yml](../.github/workflows/core.yml), `android-preview` | Wrapper integrity, strict dependency verification, unsigned APK assembly, Android lint and all named Activity simulations without failures or skips | Original unsigned APK, lint report and simulated Activity results |
 | `Installed synthetic Android preview (hosted KVM)` | [core.yml](../.github/workflows/core.yml), `android-installed` | The exact preview APK is privately signed and exercised in the job's fresh API 35 AVD; required lifecycle, scrolling, rotation, modal-image and owned cleanup evidence is checked | Original installed receipt, driver logs, screenshots, UI hierarchy and system observations |
-| `Unsigned Android product modules` | [android.yml](../.github/workflows/android.yml), `android-product` | Workflow credential/pinning/required-check policy and its guards, wrapper integrity, strict dependency verification, `:data` and `:app` Android lint, unsigned `:app` debug assembly, and executed `:data`/`:app` unit and Robolectric tests with no failure, error or skip | Unsigned `:app` APK, lint and test reports, JUnit results, test summary and source-bound provenance receipt |
+| `Unsigned Android product modules` | [android.yml](../.github/workflows/android.yml), `android-product` | Workflow credential/pinning/required-check policy and its guards, wrapper integrity, strict dependency verification, `:data` and `:app` Android lint, unsigned `:app` debug assembly, executed `:data`/`:app` unit and Robolectric tests with no failure, error or skip, and the APK checked against the #54 release-policy register | Unsigned `:app` APK, lint and test reports, JUnit results, test summary, release-policy receipt and source-bound provenance receipt |
 | `Pinned secret scanning` | [secrets.yml](../.github/workflows/secrets.yml), `secrets` | Scanner guards, the actual pinned CLI's required negative fixtures and a scan of the exact checked-out source's reachable history with zero unresolved findings | Sanitized `secret-scan.json` with source/tree, tool hashes, fixture results and finding metadata |
 
 `passed` means zero raw findings. `passed_with_reviewed_findings` retains the raw
@@ -124,13 +124,18 @@ It runs, in order:
    carrying a v1 signature entry or an APK Signing Block, and records the artifact
    SHA-256, commit, tree, wrapper digests and run identity in
    `build/ci/android-product-provenance.json`.
+5. [`scripts/check_android_release_policy.py`](../scripts/check_android_release_policy.py)
+   (#54) on the same unsigned APK, before the provenance step: target/min SDK,
+   predictive back, edge-to-edge, native libraries and the reviewed runtime dependency
+   set against `docs/release-policy/android-release-policy-v1.json`. Its receipt is
+   `build/ci/android-release-policy.json`; it does not check register freshness.
 
 No hosted run of this lane has been observed: it is a mirror prototype with local
 evidence only, so its name must not be added to required statuses until an actual
 GitHub Actions check exists and is read back.
 
 The artifact `android-product-<sha>` keeps the unsigned APK, lint and test reports,
-JUnit results and both receipts, also on failure. Record its artifact ID and
+JUnit results and all receipts, also on failure. Record its artifact ID and
 downloaded ZIP digest before relying on it, as for the other lanes.
 
 **Caches.** This lane alone uses `actions/setup-java` `cache: gradle`, keyed on the

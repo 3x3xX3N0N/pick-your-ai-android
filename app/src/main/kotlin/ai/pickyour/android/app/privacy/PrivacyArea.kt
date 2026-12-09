@@ -6,6 +6,7 @@ import ai.pickyour.android.app.navigation.Screen
 import ai.pickyour.android.app.navigation.ScreenArea
 import ai.pickyour.android.app.navigation.ScreenAreaProvider
 import ai.pickyour.android.app.navigation.ScreenHost
+import ai.pickyour.android.app.ui.addTextRow
 import ai.pickyour.core.privacy.CollectionConsent
 import ai.pickyour.core.privacy.CollectionPurpose
 import ai.pickyour.core.privacy.DataInventory
@@ -14,6 +15,8 @@ import ai.pickyour.core.privacy.DisclosureUrls
 import ai.pickyour.core.privacy.FlowKind
 import ai.pickyour.core.privacy.NetworkUse
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.text.util.Linkify
 import android.view.LayoutInflater
 import android.view.View
@@ -62,8 +65,15 @@ internal class PrivacyScreen(
     override fun createView(parent: ViewGroup, savedState: Bundle?): View {
         val context = parent.context
         val view = LayoutInflater.from(context).inflate(R.layout.screen_privacy, parent, false)
-        status = view.findViewById(R.id.privacy_status)
-        status?.text = savedState?.getCharSequence(KEY_STATUS)
+        status = view.findViewById<TextView>(R.id.privacy_status).apply {
+            // Takes no space until there is something to say (it is a polite live region).
+            addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+                override fun afterTextChanged(s: Editable?) { visibility = if (s.isNullOrEmpty()) View.GONE else View.VISIBLE }
+            })
+            text = savedState?.getCharSequence(KEY_STATUS)
+        }
 
         val statement = DataSafetyStatement.from(inventory)
         view.findViewById<TextView>(R.id.privacy_summary).setText(
@@ -72,8 +82,8 @@ internal class PrivacyScreen(
         val onDevice = view.findViewById<LinearLayout>(R.id.privacy_on_device)
         inventory.enabledFlows.filter { it.kind == FlowKind.ON_DEVICE }.forEach { flow ->
             val (title, body) = PrivacyArea.FLOW_TEXT.getValue(flow.id)
-            onDevice.addText(context.getString(title), R.style.TextAppearance_PickYourAI_TitleSmall, topMargin = true)
-            onDevice.addText(context.getString(body), R.style.TextAppearance_PickYourAI_Body)
+            onDevice.addTextRow(context.getString(title), R.style.TextAppearance_PickYourAI_ItemTitle, topMargin = R.dimen.pya_space_m)
+            onDevice.addTextRow(context.getString(body), R.style.TextAppearance_PickYourAI_Body)
         }
 
         val optional = view.findViewById<LinearLayout>(R.id.privacy_optional)
@@ -86,7 +96,7 @@ internal class PrivacyScreen(
                 NetworkUse.DISABLED_BY_CONFIGURATION -> R.string.privacy_network_disabled
                 NetworkUse.TRANSMITS -> R.string.privacy_network_transmits
             })
-            libraries.addText(context.getString(R.string.privacy_sdk_row, sdk.coordinate, network),
+            libraries.addTextRow(context.getString(R.string.privacy_sdk_row, sdk.coordinate, network),
                 R.style.TextAppearance_PickYourAI_Mono)
         }
 
@@ -97,7 +107,7 @@ internal class PrivacyScreen(
             if (inventory.hasAccounts) add(R.string.privacy_address_account_deletion to urls.accountDeletion)
         }.forEach { (label, url) ->
             val value = url ?: context.getString(R.string.privacy_address_not_published)
-            addresses.addText(context.getString(R.string.privacy_address_row, context.getString(label), value),
+            addresses.addTextRow(context.getString(R.string.privacy_address_row, context.getString(label), value),
                 R.style.TextAppearance_PickYourAI_Body).also { if (url != null) Linkify.addLinks(it, Linkify.WEB_URLS) }
         }
 
@@ -145,23 +155,14 @@ internal class PrivacyScreen(
             addView(switch, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = resources.getDimensionPixelSize(R.dimen.pya_space_s) })
         } else {
-            addText(context.getString(label), R.style.TextAppearance_PickYourAI_TitleSmall, topMargin = true)
+            addTextRow(context.getString(label), R.style.TextAppearance_PickYourAI_ItemTitle, topMargin = R.dimen.pya_space_m)
         }
-        addText(context.getString(body), R.style.TextAppearance_PickYourAI_Muted)
+        addTextRow(context.getString(body), R.style.TextAppearance_PickYourAI_Muted)
         if (!controls.gate.isIncluded(purpose)) {
-            addText(context.getString(R.string.privacy_purpose_not_included), R.style.TextAppearance_PickYourAI_Body)
+            addTextRow(context.getString(R.string.privacy_purpose_not_included), R.style.TextAppearance_PickYourAI_Body)
                 .id = notIncludedId(purpose)
         }
     }
-
-    private fun LinearLayout.addText(text: CharSequence, appearance: Int, topMargin: Boolean = false): TextView =
-        TextView(context).apply {
-            setTextAppearance(appearance)
-            this.text = text
-        }.also {
-            addView(it, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-                .apply { if (topMargin) this.topMargin = resources.getDimensionPixelSize(R.dimen.pya_space_m) })
-        }
 
     companion object {
         private const val KEY_STATUS = "privacy.status"

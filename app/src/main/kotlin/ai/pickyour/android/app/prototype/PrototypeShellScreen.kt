@@ -3,6 +3,7 @@ package ai.pickyour.android.app.prototype
 import ai.pickyour.android.app.R
 import ai.pickyour.android.app.navigation.Screen
 import ai.pickyour.android.app.navigation.ScreenHost
+import ai.pickyour.android.app.ui.themeColor
 import ai.pickyour.core.contracts.FrozenCatalogKind
 import ai.pickyour.core.contracts.FrozenFindingOutcome
 import ai.pickyour.core.prototype.PrototypeBuild
@@ -202,9 +203,16 @@ class PrototypeShellScreen(private val host: ScreenHost, private val journey: Pr
         }
         status.text = context.getString(R.string.prototype_bar_status, stateWord, detail)
         status.setTextColor(context.themeColor(Words.stateColor(summary.state)))
-        cost.text = if (build.isEmpty) context.getString(R.string.prototype_bar_cost_empty)
-        else context.getString(R.string.prototype_bar_cost, Words.money(summary.cost.knownSubtotalUsd),
-            context.getString(Words.coverage(summary.cost.coverage)), summary.cost.unpricedItems.size)
+        val money = Words.money(summary.cost.knownSubtotalUsd)
+        val coverage = context.getString(Words.coverage(summary.cost.coverage))
+        val missing = summary.missingRequired.size
+        cost.text = when {
+            build.isEmpty -> context.getString(R.string.prototype_bar_cost_empty)
+            // Partial only because parts are missing: say so rather than "unpriced: 0".
+            summary.cost.unpricedItems.isEmpty() && missing > 0 -> context.resources.getQuantityString(
+                R.plurals.prototype_bar_cost_until_chosen, missing, money, coverage, missing)
+            else -> context.getString(R.string.prototype_bar_cost, money, coverage, summary.cost.unpricedItems.size)
+        }
     }
 
     private fun title(route: PrototypeRoute): String {
