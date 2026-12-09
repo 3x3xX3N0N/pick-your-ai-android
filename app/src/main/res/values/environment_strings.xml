@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Environment admission (#57). Finite text only: no configuration value is echoed. -->
+    <string name="environment_blocked_title">This build cannot start</string>
+    <string name="environment_real_unconfigured">This build selects a staging or production environment that is not configured yet. It will not fall back to preview data.</string>
+    <string name="environment_wrong_mode">This build selects an unknown environment, or its packaged configuration names a different one.</string>
+    <string name="environment_wrong_application">The packaged configuration belongs to a different application or version.</string>
+    <string name="environment_wrong_contract">The packaged configuration expects a different contract or catalog version.</string>
+    <string name="environment_wrong_capabilities">The packaged configuration declares an endpoint or capabilities this build does not accept.</string>
+    <string name="environment_invalid_configuration">The packaged environment configuration is missing or unreadable.</string>
+    <string name="environment_recovery">Nothing was opened or changed on this device. Install a build made with -PandroidEnvironment=preview, or report the details below.</string>
+    <string name="environment_close">Close</string>
+
+    <string name="environment_diagnostics_heading">About this build</string>
+    <string name="environment_diagnostic_row">%1$s: %2$s</string>
+    <string name="environment_field_environment">Environment</string>
+    <string name="environment_field_application_id">Application ID</string>
+    <string name="environment_field_application_version">App version</string>
+    <string name="environment_field_configuration_version">Configuration format</string>
+    <string name="environment_field_api">API</string>
+    <string name="environment_field_contract_version">Contract version</string>
+    <string name="environment_field_catalog_schema_version">Catalog schema version</string>
+    <string name="environment_field_configured_catalog">Configured catalog</string>
+    <string name="environment_field_capabilities">Capabilities</string>
+    <string name="environment_field_failure">Failure</string>
+</resources>

@@ -72,6 +72,8 @@
             android:textAppearance="@style/TextAppearance.PickYourAI.Body"
             android:textColor="?attr/pyaFailText" />
 
+        <!-- #57: non-sensitive environment, app, contract and catalog versions. -->
+        <include layout="@layout/view_environment_diagnostics" />
         <LinearLayout
             android:id="@+id/settings_links"
             android:layout_width="match_parent"

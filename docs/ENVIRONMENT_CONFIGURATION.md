@@ -115,6 +115,38 @@ python3 scripts/check_environment_configuration.py --source-only
 python3 scripts/check_environment_configuration.py
 ```
 
+## Product application `:app` (mirror prototype)
+
+The opt-in product module `:app` (`ai.pickyour.android`, from the #34 skeleton) uses the
+same closed `pyai.android.environment.v1` format with its own compiled-in profile,
+[ProductEnvironmentAdmission](../core/src/main/kotlin/ai/pickyour/core/configuration/ProductEnvironmentAdmission.kt):
+
+| Selected environment | Configuration source | Result |
+| --- | --- | --- |
+| `preview` (default) | [app/environments/preview/client-environment.json](../app/environments/preview/client-environment.json), packaged as `assets/client-environment.json`; `BuildConfig.PYAI_ENVIRONMENT="preview"` | Admitted only if the file, the compiled-in profile, the installed package name and `BuildConfig.VERSION_NAME`/`VERSION_CODE` agree. No API URL or version; capabilities `local_drafts`, `synthetic_catalog` |
+| `staging`, `production` | None: `app/environments/<env>/` and a `:core` profile wait for the accepted #35/#48 endpoint, application ID and capability handoff | Gradle stops at configuration with an actionable message; at runtime `:core` rejects with `REAL_ENVIRONMENT_UNCONFIGURED` without opening the asset. No fallback to the preview profile |
+
+The product profile pins environment, application ID, contract/catalog versions and
+capabilities, but takes the application version from the actual build, so a version bump
+only needs the matching packaged file. The shared check is
+[EnvironmentProfile.kt](../core/src/main/kotlin/ai/pickyour/core/configuration/EnvironmentProfile.kt);
+the `:preview` profile and its 14 tests are unchanged.
+
+[PackagedEnvironment](../data/src/main/kotlin/ai/pickyour/android/data/environment/PackagedEnvironment.kt)
+reads the asset with the actual `packageName`. `MainActivity` reads the admission before it
+touches `DataGraph`: a rejected build shows only
+[EnvironmentGate](../app/src/main/kotlin/ai/pickyour/android/app/environment/EnvironmentGate.kt)
+(finite explanation, recovery text, `environment`/`failure` diagnostics, Close) and opens no
+settings, draft store or fixture. An admitted build shows environment, application ID,
+app version, configuration format, API (`none (local only)`), contract version, catalog
+schema version, configured catalog and capabilities under Settings > About this build.
+Unknown selections are shown as `unrecognized`, never echoed.
+
+```sh
+./gradlew -PandroidPreview=true :app:assembleDebug :app:testDebugUnitTest     # preview (default)
+./gradlew -PandroidPreview=true -PandroidEnvironment=production :app:help     # fails: handoff required
+```
+
 ## Literal criterion disposition and remaining inputs
 
 | #57 criterion | This source contribution | Still required for whole-work-package acceptance |
