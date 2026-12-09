@@ -51,7 +51,19 @@ sealed interface CacheInstall {
 
 internal enum class CacheWritePoint {
     STAGED, ARTIFACT_PUBLISHED, POINTER_STAGED, POINTER_ACTIVATED,
-    CURRENT_POINTER_VERIFIED, CURRENT_PAYLOAD_REMOVED,
+    CURRENT_POINTER_VERIFIED, CURRENT_PAYLOAD_REMOVED, ARTIFACT_DISCARDED,
+}
+
+/** Bounded listing of retained artifact identities; names that are not artifacts are skipped. */
+internal sealed interface CacheListing {
+    class Listed(val hashes: List<ArtifactHash>, val complete: Boolean) : CacheListing
+    data class Failed(val reason: CacheFailure) : CacheListing
+}
+
+/** Removal never touches the active pointer target; a failure may follow some durable removals. */
+internal sealed interface CacheDiscard {
+    class Discarded(val removed: List<ArtifactHash>) : CacheDiscard
+    data class Failed(val reason: CacheFailure) : CacheDiscard
 }
 
 /**
@@ -189,6 +201,49 @@ class VerifiedArtifactCache internal constructor(
             else CacheInstall.Failed(if (Thread.currentThread().isInterrupted) CacheFailure.CANCELLED else CacheFailure.IO_FAILURE)
         }
     }
+
+    /** Lists at most [limit] retained artifacts in directory order; never reads or verifies payloads. */
+    internal fun retained(limit: Int): CacheListing = try {
+        require(limit > 0)
+        locked {
+            val hashes = ArrayList<ArtifactHash>()
+            try {
+                Files.newDirectoryStream(root).use { entries ->
+                    val iterator = entries.iterator()
+                    while (hashes.size < limit && iterator.hasNext()) {
+                        cancelled()
+                        val name = iterator.next().fileName.toString()
+                        if (artifactName.matches(name)) hashes.add(ArtifactHash(name.removeSuffix(".bin")))
+                    }
+                    CacheListing.Listed(hashes, !iterator.hasNext())
+                }
+            } catch (_: DirectoryIteratorException) { fail(CacheFailure.IO_FAILURE) }
+        }
+    } catch (error: Failure) { CacheListing.Failed(error.reason) } catch (_: IOException) { CacheListing.Failed(CacheFailure.IO_FAILURE) }
+
+    /**
+     * Explicit retention for a caller that has proven every listed artifact redundant. Rechecks the
+     * active pointer under the cache lock: an unreadable pointer grants no removal authority, and the
+     * active hash is never removed. Removals are synced before acknowledgement.
+     */
+    internal fun discard(hashes: Collection<ArtifactHash>): CacheDiscard = try {
+        locked {
+            val active = activeHash()
+            val removed = ArrayList<ArtifactHash>()
+            for (hash in hashes.distinct()) {
+                cancelled()
+                if (hash == active) continue
+                val path = artifact(hash)
+                if (!Files.exists(path, NOFOLLOW_LINKS)) continue
+                if (!Files.isRegularFile(path, NOFOLLOW_LINKS)) fail(CacheFailure.CORRUPT)
+                Files.delete(path)
+                removed.add(hash)
+                checkpoint(CacheWritePoint.ARTIFACT_DISCARDED)
+            }
+            if (removed.isNotEmpty()) syncDirectory()
+            CacheDiscard.Discarded(removed)
+        }
+    } catch (error: Failure) { CacheDiscard.Failed(error.reason) } catch (_: IOException) { CacheDiscard.Failed(CacheFailure.IO_FAILURE) }
 
     private fun readSafely(block: () -> CacheRead): CacheRead = try {
         locked(block)

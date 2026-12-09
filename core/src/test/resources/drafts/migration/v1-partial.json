@@ -1,0 +1,29 @@
+{
+  "local_format_version": 1,
+  "revision": 3,
+  "content": {
+    "objective": "synthetic objective",
+    "context": null,
+    "primaryModel": null,
+    "optional": {
+      "T3": {
+        "activation": "UNKNOWN",
+        "selections": [],
+        "settings": {}
+      },
+      "T4": {
+        "activation": "DISABLED",
+        "selections": [],
+        "settings": {}
+      },
+      "T5": {
+        "activation": "DISABLED",
+        "selections": [],
+        "settings": {}
+      }
+    }
+  },
+  "metadata": {
+    "preview.title": "synthetic partial"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "local_format_version" : 4,
+  "revision" : 0,
+  "legacy_source_hash" : null,
+  "history" : [ {
+    "number" : 0,
+    "change" : "INITIAL",
+    "restored_from" : null,
+    "selection_change" : null,
+    "content" : {
+      "objective" : null,
+      "context" : null,
+      "primaryModel" : null,
+      "components" : {
+        "selections" : [ ],
+        "links" : [ ]
+      },
+      "workload" : {
+        "region" : null,
+        "currency" : null,
+        "monthly_budget_amount" : null,
+        "requests_per_day" : null,
+        "avg_input_tokens" : null,
+        "avg_output_tokens" : null,
+        "max_concurrency" : null,
+        "max_latency_ms" : null,
+        "data_classification" : null
+      },
+      "optional" : {
+        "T3" : {
+          "activation" : "DISABLED",
+          "selections" : [ ],
+          "settings" : { }
+        },
+        "T4" : {
+          "activation" : "DISABLED",
+          "selections" : [ ],
+          "settings" : { }
+        },
+        "T5" : {
+          "activation" : "DISABLED",
+          "selections" : [ ],
+          "settings" : { }
+        }
+      }
+    },
+    "metadata" : { }
+  } ]
+}

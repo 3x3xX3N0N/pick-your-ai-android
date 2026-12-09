@@ -1,5 +1,7 @@
 package ai.pickyour.android.data
 
+import ai.pickyour.android.data.drafts.DraftRepository
+import ai.pickyour.android.data.drafts.StoreDraftRepository
 import ai.pickyour.android.data.privacy.CollectionControls
 import ai.pickyour.android.data.privacy.SharedPreferencesCollectionPreferenceStore
 import ai.pickyour.android.data.settings.SettingsStore
@@ -28,6 +30,12 @@ interface DataGraph {
      */
     fun draftStore(): LocalDraftStore =
         LocalDraftStore(Files.createDirectories(directories.drafts))
+
+    /**
+     * Repository over [draftStore] with bounded retention (Android #67). Touches disk: call off
+     * the main thread. Screens should prefer this to the raw store.
+     */
+    fun drafts(): DraftRepository = StoreDraftRepository(draftStore())
 
     /**
      * Frozen-v1 documents admitted at the storage boundary (#21): writes persist only admitted

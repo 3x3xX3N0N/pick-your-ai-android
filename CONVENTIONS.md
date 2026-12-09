@@ -8,7 +8,7 @@ Short rules for code in `:app`, `:data` and `:core`. Boundaries live in
 | Module | Package | Holds |
 | --- | --- | --- |
 | `:core` | `ai.pickyour.core.*` | SDK-free logic: contracts, evidence, evaluation, drafts, pricing, comparison. No `android.*` imports. |
-| `:data` | `ai.pickyour.android.data.*` | Android adapters behind interfaces: `DataGraph`, `settings/`, `storage/`. No UI. |
+| `:data` | `ai.pickyour.android.data.*` | Android adapters behind interfaces: `DataGraph`, `drafts/`, `settings/`, `storage/`. No UI. |
 | `:app` | `ai.pickyour.android.app.*` | Product composition: `MainActivity`, `navigation/`, `ui/` helpers, one package per screen area. |
 | `:preview` | `ai.pickyour.android.preview` | Synthetic diagnostic. Do not add product screens here. |
 

@@ -1,0 +1,35 @@
+{
+  "local_format_version": 2,
+  "revision": 0,
+  "legacy_source_hash": null,
+  "history": [
+    {
+      "number": 0,
+      "change": "INITIAL",
+      "restored_from": null,
+      "content": {
+        "objective": null,
+        "context": null,
+        "primaryModel": null,
+        "optional": {
+          "T3": {
+            "activation": "DISABLED",
+            "selections": [],
+            "settings": {}
+          },
+          "T4": {
+            "activation": "DISABLED",
+            "selections": [],
+            "settings": {}
+          },
+          "T5": {
+            "activation": "DISABLED",
+            "selections": [],
+            "settings": {}
+          }
+        }
+      },
+      "metadata": {}
+    }
+  ]
+}

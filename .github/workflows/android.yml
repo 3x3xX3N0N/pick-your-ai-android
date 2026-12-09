@@ -62,6 +62,19 @@ jobs:
           --require-class ai.pickyour.android.app.navigation.BackStackTest
           --require-class ai.pickyour.android.app.navigation.DestinationTest
           --require-class ai.pickyour.android.app.navigation.ScreenRegistryTest
+          --require-class ai.pickyour.android.data.ContractStoreWiringTest
+          --require-class ai.pickyour.android.data.drafts.StoreDraftRepositoryTest
+          --require-class ai.pickyour.android.data.environment.PackagedEnvironmentTest
+          --require-class ai.pickyour.android.data.privacy.CollectionPreferencesTest
+          --require-class ai.pickyour.android.app.AccountSurfaceAbsenceTest
+          --require-class ai.pickyour.android.app.InboundSurfaceAdversarialTest
+          --require-class ai.pickyour.android.app.PlatformBehaviorTest
+          --require-class ai.pickyour.android.app.environment.EnvironmentGateTest
+          --require-class ai.pickyour.android.app.privacy.PrivacyReleaseReviewTest
+          --require-class ai.pickyour.android.app.privacy.PrivacyScreenTest
+          --require-class ai.pickyour.android.app.prototype.PrototypeRoutesTest
+          --require-class ai.pickyour.android.app.prototype.PrototypeShellScreenTest
+          --require-class ai.pickyour.android.app.summary.DeploymentPlanViewTest
           --summary build/ci/android-product-tests.json
       - name: Record unsigned artifact provenance
         run: >-
