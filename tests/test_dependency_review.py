@@ -320,6 +320,13 @@ class DependencyReviewTest(unittest.TestCase):
         self.assertIn("NOT release qualified", out)
         self.assertEqual("accepted-risk", receipt["advisory_matches"][0]["disposition"]["status"])
 
+    def test_source_inside_another_checkout_is_not_treated_as_committed(self):
+        self.ws.commit_all()
+        nested = self.ws.root / "nested"
+        nested.mkdir()
+        self.assertEqual({"commit": None, "tree": None, "clean": None}, review.git_source(nested))
+        self.assertTrue(review.git_source(self.ws.root)["clean"])
+
     def test_release_inventory_refuses_to_overwrite_an_earlier_receipt(self):
         apk = self.ws.apk()
         self.run_release(apk)

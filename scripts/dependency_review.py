@@ -329,6 +329,9 @@ def git_source(root: Path) -> dict:
         except (OSError, subprocess.TimeoutExpired):
             return None
         return done.stdout.strip() if done.returncode == 0 else None
+    top = git("rev-parse", "--show-toplevel")
+    if top is None or Path(top).resolve() != root.resolve():
+        return {"commit": None, "tree": None, "clean": None}  # not its own checkout (e.g. nested in another)
     status = git("status", "--porcelain", "--untracked-files=normal")
     return {"commit": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
             "clean": None if status is None else status == ""}
