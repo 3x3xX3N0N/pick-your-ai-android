@@ -16,7 +16,7 @@
 # - core package depends_on lists actual cross-package Kotlin imports, aggregated
 #   recursively to the first segment below ai.pickyour.core, excluding self-imports.
 #   Names resolve to module.core.<name> or leaf_packages.core.packages.
-# - Containment is separate: core.submodules names its eight registered packages;
+# - Containment is separate: core.submodules names its nine registered packages;
 #   evidence.submodules names nested folders, not additional Gradle modules or edges.
 # - Named source references in owns use .kt file names relative to the entry's path.
 # - The 14-package inventory counts immediate packages below ai.pickyour.core;
@@ -67,7 +67,7 @@ does_not_own = [
   "Shared contract schema definitions (JSON/OpenAPI) — belongs to contracts/v1 (frozen, research #40)",
 ]
 depends_on = []
-submodules = ["contracts", "evidence", "evaluation", "drafts", "pricing", "comparison", "importing", "preview"]
+submodules = ["contracts", "evidence", "evaluation", "drafts", "pricing", "comparison", "importing", "configuration", "preview"]
 invariants = [
   "SDK-independent: core code must not import the Android SDK or any UI framework",
   "Canonical semantics live here; UI does not own compatibility or revision policy",
@@ -245,6 +245,33 @@ invariants = [
   "The bounded reader rejects malformed input and preserves unknown values; it never fabricates fields",
 ]
 
+# Environment configuration admission (#57). Was a single-file leaf package; registered once
+# it held the shared profile check and the product admission.
+[module.core.configuration]
+path = "core/src/main/kotlin/ai/pickyour/core/configuration"
+status = "active"
+frozen = false
+depends_on = ["importing"]
+line_cap_soft = 200
+line_cap_hard = 300
+description = "Closed local environment profile format pyai.android.environment.v1: compiled-in accepted profiles, admission for the :preview diagnostic and the :app product, and finite non-secret diagnostics."
+owns = [
+  "ClientEnvironmentAdmission.kt (the :preview module profile)",
+  "EnvironmentProfile.kt (accepted profiles and the shared closed-format check)",
+  "ProductEnvironmentAdmission.kt (the :app profile, ProductAdmission, DiagnosticField, EnvironmentDiagnostics)",
+]
+does_not_own = [
+  "Reading the packaged asset — belongs to module:data (environment/)",
+  "Build-time selection and the rejection screen — belongs to module:app",
+  "Real endpoints, application IDs and credentials — no accepted #35/#48 handoff; never self-approved here",
+]
+invariants = [
+  "Only :core constructs an EnvironmentProfile; packaged files or Gradle properties cannot self-approve one",
+  "Staging and production have no profile until an accepted handoff exists; they reject and never fall back to preview",
+  "Profiles carry no API URL or credential; rejected input values are never echoed in results or diagnostics",
+  "Not a shared contract: contracts/v1 is unchanged",
+]
+
 # ---------------------------------------------------------------------------
 # :core LEAF PACKAGES (not separately registered modules)
 # ---------------------------------------------------------------------------
@@ -252,7 +279,7 @@ invariants = [
 # They can expose public declarations and be dependency targets without separate modules.
 [leaf_packages.core]
 description = "Unregistered single-file leaf packages inside core (no module of their own)."
-packages = ["analysis", "cache", "configuration", "invalidation", "navigation", "resources"]
+packages = ["analysis", "cache", "invalidation", "navigation", "resources"]
 
 # core.preview — the preview-logic helpers that live INSIDE :core (43 files).
 # NOTE the naming hazard: this package (ai.pickyour.core.preview) shares the word "preview"
@@ -326,6 +353,7 @@ owns = [
   "Navigation (navigation/): ScreenArea, Destination, BackStack, Screen/ScreenHost/ScreenAreaProvider, ScreenRegistry, NavigationHost",
   "One ScreenAreaProvider per area package: home, catalog, detail, compare, builder, summary, library, settings, help",
   "Design tokens and themes as Android resources (res/values*/): colors, attrs, dimens, themes, type scale",
+  "Environment selection (#57): -PandroidEnvironment, app/environments/<environment>/client-environment.json, BuildConfig.PYAI_ENVIRONMENT; environment/EnvironmentGate.kt launch rejection screen and build diagnostics view",
 ]
 does_not_own = [
   "Canonical semantics / compatibility / revision policy — belongs to core",
@@ -339,6 +367,7 @@ invariants = [
   "Screens reach storage only through the module:data interfaces handed over by ScreenHost.data",
   "Destinations carry small string ids only; ScreenArea keys are persisted in saved state and never renamed",
   "Unknown capacity/prices render as 'Unknown - not measured yet' (R.string.unknown_not_measured), never as a known value",
+  "MainActivity admits the environment (#57) before touching DataGraph; a rejected build opens no settings, drafts or fixtures",
 ]
 gotchas = [
   "Navigation logic in navigation/ (BackStack, Destination, ScreenArea) is SDK-free UI composition; domain logic still belongs in core",
@@ -357,11 +386,13 @@ owns = [
   "DataGraph.kt: DataGraph interface and AndroidDataGraph default wiring",
   "settings/: ThemePreference, SettingsStore, SharedPreferencesSettingsStore, InMemorySettingsStore",
   "storage/: AppDirectories and AndroidAppDirectories (no-backup app-private paths)",
+  "environment/: PackagedEnvironment and BuildIdentity — reads the packaged non-secret profile for :core admission (#57)",
 ]
 does_not_own = [
   "The revision store itself (LocalDraftStore) — belongs to core.drafts; data only roots it in app storage",
   "Screens and UI state — belongs to module:app",
-  "Network, accounts and credentials — no accepted service handoff yet (#35/#57)",
+  "Network, accounts and credentials — no accepted service handoff yet (#35/#89)",
+  "Environment profiles and admission rules — belong to core configuration (ProductEnvironmentAdmission)",
 ]
 submodules = []
 invariants = [
@@ -373,8 +404,8 @@ invariants = [
 # Packages inside :app and :data (not separate Gradle modules or dependency edges).
 [leaf_packages.app]
 description = "Packages below ai.pickyour.android.app. Each screen-area package owns one <Area>Area.kt provider."
-packages = ["navigation", "ui", "home", "catalog", "detail", "compare", "builder", "summary", "library", "settings", "help"]
+packages = ["navigation", "ui", "environment", "home", "catalog", "detail", "compare", "builder", "summary", "library", "settings", "help"]
 
 [leaf_packages.data]
 description = "Packages below ai.pickyour.android.data."
-packages = ["settings", "storage"]
+packages = ["settings", "storage", "environment"]
