@@ -1,0 +1,356 @@
+# Reviewed dependency, license and notice register (Android #69).
+#
+# Checked by `python3 scripts/dependency_review.py check`; see docs/DEPENDENCY_REVIEW.md.
+# Every discovered pin must have exactly one entry here, and every entry must still be pinned.
+# License values were read from the locked POM (or its declared parent), bundled jar license
+# files, or installed package metadata on the date below. This is a maintainer-level prototype
+# review, not legal advice or an accepted release review: release mode stays blocked until the
+# owner roles below are actually assigned.
+
+schema = 1
+reviewed_on = "2026-12-08"
+review_basis = "Prototype review in a private mirror from locked POM/JAR/package metadata; no accepted legal, security or receiving review."
+
+[policy]
+lockfiles = ["core/gradle.lockfile", "data/gradle.lockfile", "app/gradle.lockfile", "preview/gradle.lockfile"]
+# Configurations whose components are packaged into a built artifact.
+shipped_configurations = ["runtimeClasspath", "debugRuntimeClasspath", "releaseRuntimeClasspath"]
+# Licenses allowed without an exception, per scope. Expressions use SPDX ids joined by AND.
+runtime_licenses = ["Apache-2.0", "MIT", "BSD-2-Clause", "BSD-3-Clause", "BSL-1.0"]
+build_licenses = [
+  "Apache-2.0", "MIT", "BSD-2-Clause", "BSD-3-Clause", "BSL-1.0", "PSF-2.0",
+  "GPL-2.0-only WITH Classpath-exception-2.0", "LicenseRef-Android-SDK-License",
+]
+notices_asset = "app/src/main/assets/open_source_notices.txt"
+advisories = "docs/security/advisories.json"
+python_requirements = "requirements-contracts.txt"
+wrapper_properties = "gradle/wrapper/gradle-wrapper.properties"
+verification_metadata = "gradle/verification-metadata.xml"
+
+# Roles, not people. An empty assignee is an unresolved role; release mode refuses it.
+[owners.dependency-maintainer]
+assignee = ""
+duty = "Review added or changed components, license evidence, notices and exceptions; update this register and the notices asset."
+
+[owners.security-response-coordinator]
+assignee = ""
+duty = "Triage advisory matches and leaked-credential reports per docs/SECURITY_RESPONSE.md; record a [[finding]] disposition."
+
+[owners.release-operator]
+assignee = ""
+duty = "Run release-inventory on the exact artifact, keep the receipt with the build, and refuse release while it reports blocking reasons."
+
+# ---------------------------------------------------------------------------
+# Shipped runtime components (union of shipped configurations in all lockfiles).
+# `artifacts` must exist with a SHA-256 in gradle/verification-metadata.xml.
+# ---------------------------------------------------------------------------
+
+[[component]]
+coordinate = "com.ethlo.time:itu"
+version = "1.10.3"
+scope = "runtime"
+license = "Apache-2.0"
+license_evidence = "itu-1.10.3.pom <licenses>"
+artifacts = ["itu-1.10.3.jar"]
+notices = ["Apache-2.0.txt"]
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "com.fasterxml.jackson.core:jackson-annotations"
+version = "2.22"
+scope = "runtime"
+license = "Apache-2.0"
+license_evidence = "jackson-annotations-2.22.pom <licenses>; jar META-INF/LICENSE and META-INF/NOTICE"
+artifacts = ["jackson-annotations-2.22.jar"]
+notices = ["Apache-2.0.txt", "jackson-annotations-2.22.NOTICE"]
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "com.fasterxml.jackson.core:jackson-core"
+version = "2.22.4"
+scope = "runtime"
+# Bundles shaded FastDoubleParser (MIT; includes BSL-1.0 fast_double_parser, MIT fast_float and
+# BSD-2-Clause bigint portions) and Schubfach (MIT), per its META-INF/NOTICE.
+license = "Apache-2.0 AND MIT AND BSL-1.0 AND BSD-2-Clause"
+license_evidence = "parent jackson-base-2.22.4.pom <licenses>; jar META-INF/NOTICE, FastDoubleParser-LICENSE, FastDoubleParser-ThirdParty-LICENSE, Schubfach-LICENSE"
+artifacts = ["jackson-core-2.22.4.jar"]
+notices = [
+  "Apache-2.0.txt", "jackson-core-2.22.4.NOTICE", "jackson-core-2.22.4.FastDoubleParser-LICENSE",
+  "jackson-core-2.22.4.FastDoubleParser-ThirdParty-LICENSE", "jackson-core-2.22.4.Schubfach-LICENSE",
+]
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "com.fasterxml.jackson.core:jackson-databind"
+version = "2.22.4"
+scope = "runtime"
+license = "Apache-2.0"
+license_evidence = "parent jackson-base-2.22.4.pom <licenses>; jar META-INF/LICENSE and META-INF/NOTICE"
+artifacts = ["jackson-databind-2.22.4.jar"]
+notices = ["Apache-2.0.txt", "jackson-databind-2.22.4.NOTICE"]
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml"
+version = "2.22.4"
+scope = "runtime"
+license = "Apache-2.0"
+license_evidence = "parent jackson-dataformats-text-2.22.4.pom <licenses>; jar META-INF/LICENSE and META-INF/NOTICE"
+artifacts = ["jackson-dataformat-yaml-2.22.4.jar"]
+notices = ["Apache-2.0.txt", "jackson-dataformat-yaml-2.22.4.NOTICE"]
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "com.fasterxml.jackson:jackson-bom"
+version = "2.22.4"
+scope = "runtime"
+# Metadata-only platform; contributes no packaged bytes.
+license = "Apache-2.0"
+license_evidence = "jackson-bom-2.22.4.pom <licenses>"
+artifacts = ["jackson-bom-2.22.4.pom"]
+notices = []
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "com.networknt:json-schema-validator"
+version = "1.5.6"
+scope = "runtime"
+license = "Apache-2.0"
+license_evidence = "json-schema-validator-1.5.6.pom <licenses>"
+artifacts = ["json-schema-validator-1.5.6.jar"]
+notices = ["Apache-2.0.txt"]
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "org.jetbrains.kotlin:kotlin-stdlib"
+version = "2.1.20"
+scope = "runtime"
+license = "Apache-2.0"
+license_evidence = "kotlin-stdlib-2.1.20.pom <licenses>"
+artifacts = ["kotlin-stdlib-2.1.20.jar"]
+notices = ["Apache-2.0.txt"]
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "org.jetbrains:annotations"
+version = "13.0"
+scope = "runtime"
+license = "Apache-2.0"
+license_evidence = "annotations-13.0.pom <licenses>"
+artifacts = ["annotations-13.0.jar"]
+notices = ["Apache-2.0.txt"]
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "org.slf4j:slf4j-api"
+version = "2.0.16"
+scope = "runtime"
+license = "MIT"
+license_evidence = "ancestor slf4j-bom-2.0.16.pom <licenses>; jar META-INF/LICENSE.txt"
+artifacts = ["slf4j-api-2.0.16.jar"]
+notices = ["slf4j-api-2.0.16.LICENSE"]
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "org.yaml:snakeyaml"
+version = "2.5"
+scope = "runtime"
+license = "Apache-2.0"
+license_evidence = "snakeyaml-2.5.pom <licenses>"
+artifacts = ["snakeyaml-2.5.jar"]
+notices = ["Apache-2.0.txt"]
+owner = "dependency-maintainer"
+
+# ---------------------------------------------------------------------------
+# Build plugins and toolchain (not packaged).
+# ---------------------------------------------------------------------------
+
+[[component]]
+coordinate = "com.android.tools.build:gradle"
+version = "8.9.2"
+scope = "build-plugin"
+license = "Apache-2.0"
+license_evidence = "gradle-8.9.2.pom <licenses>"
+artifacts = ["gradle-8.9.2.jar"]
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "org.jetbrains.kotlin:kotlin-gradle-plugin"
+version = "2.1.20"
+scope = "build-plugin"
+license = "Apache-2.0"
+license_evidence = "kotlin-gradle-plugin-2.1.20.pom <licenses>"
+artifacts = ["kotlin-gradle-plugin-2.1.20-gradle85.jar"]
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "org.gradle:gradle-distribution"
+version = "8.11.1"
+scope = "toolchain"
+license = "Apache-2.0"
+license_evidence = "Gradle Build Tool distribution; SHA-256 pinned in gradle-wrapper.properties and gradle/wrapper/wrapper.sha256"
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "jdk:temurin"
+version = "21"
+scope = "toolchain"
+license = "GPL-2.0-only WITH Classpath-exception-2.0"
+license_evidence = "OpenJDK license; only the major version is pinned in source (jvmToolchain)"
+pin_source = "app/build.gradle.kts"
+pin_text = "jvmToolchain(21)"
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "android-sdk:platforms;android"
+version = "36"
+scope = "toolchain"
+license = "LicenseRef-Android-SDK-License"
+license_evidence = "Android SDK License Agreement accepted at SDK install; android.jar is compile-only and not packaged"
+pin_source = "app/build.gradle.kts"
+pin_text = "compileSdk = 36"
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "github:gitleaks/gitleaks"
+version = "8.30.1"
+scope = "dev-tool"
+license = "MIT"
+license_evidence = "docs/SECRET_SCANNING.md (MIT at v8.30.1); archive and binary hashes pinned in scripts/check_secrets.py"
+pin_source = "scripts/check_secrets.py"
+pin_text = "VERSION = \"8.30.1\""
+owner = "dependency-maintainer"
+
+# Python reference-validation tools (hash-locked in requirements-contracts.lock).
+[[component]]
+coordinate = "pypi:jsonschema"
+version = "4.25.1"
+scope = "dev-tool"
+license = "MIT"
+license_evidence = "package metadata License-Expression"
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "pypi:referencing"
+version = "0.37.0"
+scope = "dev-tool"
+license = "MIT"
+license_evidence = "package metadata License-Expression"
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "pypi:jsonschema-specifications"
+version = "2025.9.1"
+scope = "dev-tool"
+license = "MIT"
+license_evidence = "package metadata License-Expression"
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "pypi:attrs"
+version = "26.1.0"
+scope = "dev-tool"
+license = "MIT"
+license_evidence = "package metadata License-Expression"
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "pypi:rpds-py"
+version = "0.30.0"
+scope = "dev-tool"
+license = "MIT"
+license_evidence = "package metadata License-Expression"
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "pypi:PyYAML"
+version = "6.0.3"
+scope = "dev-tool"
+license = "MIT"
+license_evidence = "package metadata License and OSI classifier"
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "pypi:typing-extensions"
+version = "4.16.0"
+scope = "dev-tool"
+license = "PSF-2.0"
+license_evidence = "package metadata License-Expression"
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "pypi:rfc3339-validator"
+version = "0.1.4"
+scope = "dev-tool"
+license = "MIT"
+license_evidence = "package metadata License and OSI classifier"
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "pypi:rfc3986-validator"
+version = "0.1.1"
+scope = "dev-tool"
+license = "MIT"
+license_evidence = "package metadata License and OSI classifier"
+owner = "dependency-maintainer"
+
+[[component]]
+coordinate = "pypi:six"
+version = "1.17.0"
+scope = "dev-tool"
+license = "MIT"
+license_evidence = "package metadata License and OSI classifier"
+owner = "dependency-maintainer"
+
+# ---------------------------------------------------------------------------
+# Notice files vendored under docs/security/notices. `source_sha256` is the jar entry's
+# original bytes when normalization (CRLF -> LF, trailing blank lines) changed them.
+# ---------------------------------------------------------------------------
+
+[notices."Apache-2.0.txt"]
+sha256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+source = "jackson-databind-2.22.4.jar!META-INF/LICENSE (byte-identical in jackson-core and jackson-annotations)"
+
+[notices."jackson-annotations-2.22.NOTICE"]
+sha256 = "612b14bc77c944ce229cbba0d14919162cfea8ed802cbf06a8e865e032d03201"
+source = "jackson-annotations-2.22.jar!META-INF/NOTICE"
+
+[notices."jackson-core-2.22.4.NOTICE"]
+sha256 = "e6aef1c0f4cf5b0f802c16b31fce309b3c3737450b93c40d6291bf6540aae3d1"
+source = "jackson-core-2.22.4.jar!META-INF/NOTICE"
+
+[notices."jackson-core-2.22.4.FastDoubleParser-LICENSE"]
+sha256 = "21188de10d57ae7449538dda80387904327620ad1294338ef49a2d35d8a52cd2"
+source = "jackson-core-2.22.4.jar!META-INF/FastDoubleParser-LICENSE"
+source_sha256 = "59067508e44346bf93dc9c5e4d673a67ecd77988c2020bb5e0f8667eb199f396"
+
+[notices."jackson-core-2.22.4.FastDoubleParser-ThirdParty-LICENSE"]
+sha256 = "dbc36f9422a40d58d1a214080583667cfd37d61c2fae1657d981edda2a60727f"
+source = "jackson-core-2.22.4.jar!META-INF/FastDoubleParser-ThirdParty-LICENSE"
+
+[notices."jackson-core-2.22.4.Schubfach-LICENSE"]
+sha256 = "12d39a6615219d73202300715e365bec2b958f858d1e837c8f2dace57f905969"
+source = "jackson-core-2.22.4.jar!META-INF/Schubfach-LICENSE"
+
+[notices."jackson-databind-2.22.4.NOTICE"]
+sha256 = "612b14bc77c944ce229cbba0d14919162cfea8ed802cbf06a8e865e032d03201"
+source = "jackson-databind-2.22.4.jar!META-INF/NOTICE"
+
+[notices."jackson-dataformat-yaml-2.22.4.NOTICE"]
+sha256 = "5828ffe74ea0ee4bf896654026f05fed1ead1d22acd577cc1eec9be0bc0de1ed"
+source = "jackson-dataformat-yaml-2.22.4.jar!META-INF/NOTICE"
+
+[notices."slf4j-api-2.0.16.LICENSE"]
+sha256 = "8e0d2e086db1da82238c27929308de11db7453a29bc0da50331379105e5da8fd"
+source = "slf4j-api-2.0.16.jar!META-INF/LICENSE.txt"
+source_sha256 = "4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc"
+
+# ---------------------------------------------------------------------------
+# Reviewed exceptions and advisory dispositions. None exist today.
+#
+# [[license_exception]]   coordinate, version, license, rationale, reviewed_by, reviewed_on, expires
+# [[finding]]             advisory, coordinate, version, status, release, rationale,
+#                         reviewed_by, reviewed_on, expires
+#   status:  open | fix-pending | not-affected | accepted-risk
+#   release: block | allow
+# ---------------------------------------------------------------------------

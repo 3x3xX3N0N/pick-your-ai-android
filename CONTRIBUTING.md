@@ -31,6 +31,11 @@ optional unsigned-preview runtime inputs to their build artifact hashes. Review
 POM license declarations and missing/inherited metadata before using it for any
 distribution decision; the diagnostic inventory does not supply release notices.
 
+Any change to a shipped dependency, build plugin, toolchain pin or Python tool needs a
+reviewed entry in the [dependency review register](docs/DEPENDENCY_REVIEW.md) and a
+regenerated notices asset; `python3 scripts/dependency_review.py check` (also run by the
+Python suite) names the missing review and the responsible role.
+
 Keep local build, simulator/emulator, physical device, store and production results distinct. Only perform release, provisioning, spending or outreach when the authority actually granted permits it. Read the organization [code of conduct](https://github.com/Pick-Your-AI/.github/blob/main/CODE_OF_CONDUCT.md).
 
 For preview/toolchain changes, also run the opt-in unsigned Android build and lint
