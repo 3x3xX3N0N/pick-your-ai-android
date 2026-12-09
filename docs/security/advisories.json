@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "feed": "none-connected",
+  "note": "Local advisory intake for Android #69. No external feed is connected; maintainers add advisories here (OSV-like subset) after reading the primary source. An empty list is not evidence that no advisory exists.",
+  "advisories": []
+}

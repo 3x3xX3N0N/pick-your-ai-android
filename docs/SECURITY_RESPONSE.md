@@ -40,7 +40,9 @@ reason, decision maker and next investigation recorded in the restricted record.
 For a dependency, bind the advisory's affected and fixed versions to the actual
 locked component and [runtime inventory](RUNTIME_INVENTORY.md), including its
 transitive graph and artifact digests. Review the [SPDX export](RUNTIME_SBOM.md)
-with its declared limits. Runtime resolution is not proof of packaged reachability
+with its declared limits. Record the advisory in the local intake and its triage as a
+`[[finding]]` disposition in the [dependency review register](DEPENDENCY_REVIEW.md);
+the check fails until a match is triaged. Runtime resolution is not proof of packaged reachability
 or license clearance; build plugins, tools and native SDKs need their own scope
 assessment. Preserve unresolved provenance and license obligations.
 
@@ -109,7 +111,8 @@ one step in the incident, not proof of distribution or removal of installed risk
 
 The authorized release operator identifies the affected installed versions,
 corrected version/package/signing identity, distribution lane and rollout decision.
-Produce a traceable corrected artifact with its dependency inventory and notices;
+Produce a traceable corrected artifact with its dependency inventory and notices
+(`scripts/dependency_review.py release-inventory`, see [DEPENDENCY_REVIEW.md](DEPENDENCY_REVIEW.md));
 resolve outstanding findings against the accepted release criteria. Preserve
 artifact hashes and the actual signing, upload and distribution receipts.
 
