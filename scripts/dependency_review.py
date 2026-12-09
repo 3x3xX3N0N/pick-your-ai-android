@@ -347,7 +347,10 @@ def release_inventory(root: Path, artifact: Path, output: Path, today: dt.date) 
     source = git_source(root)
     if not source["commit"] or source["clean"] is not True:
         blockers.append("source is not a clean committed checkout")
-    data = artifact.read_bytes()
+    try:
+        data = artifact.read_bytes()
+    except OSError as exc:
+        raise ReviewError(f"cannot read artifact {artifact}: {exc.strerror}") from exc
     expected_notices = notices_text(root, register).encode("utf-8")
     asset_entry = "assets/" + Path(policy["notices_asset"]).name
     native: list[str] = []

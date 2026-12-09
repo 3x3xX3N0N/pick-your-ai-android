@@ -320,6 +320,14 @@ class DependencyReviewTest(unittest.TestCase):
         self.assertIn("NOT release qualified", out)
         self.assertEqual("accepted-risk", receipt["advisory_matches"][0]["disposition"]["status"])
 
+    def test_missing_artifact_is_an_input_error_without_a_receipt(self):
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            code = self.ws.assertless_main(["release-inventory", "--artifact", str(self.ws.root / "absent.apk"),
+                                            "--output", str(self.ws.root / "out/inventory")])
+        self.assertEqual(2, code)
+        self.assertIn("cannot read artifact", err.getvalue())
+        self.assertFalse((self.ws.root / "out/inventory/release-inventory.json").exists())
+
     def test_source_inside_another_checkout_is_not_treated_as_committed(self):
         self.ws.commit_all()
         nested = self.ws.root / "nested"
