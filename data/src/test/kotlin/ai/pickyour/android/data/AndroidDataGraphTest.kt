@@ -2,7 +2,9 @@ package ai.pickyour.android.data
 
 import ai.pickyour.android.data.settings.SharedPreferencesSettingsStore
 import ai.pickyour.android.data.settings.ThemePreference
+import ai.pickyour.core.drafts.DraftContent
 import ai.pickyour.core.drafts.DraftLoad
+import ai.pickyour.core.drafts.DraftSave
 import android.content.Context
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -42,5 +44,13 @@ class AndroidDataGraphTest {
         val store = graph.draftStore()
         assertTrue(Files.isDirectory(graph.directories.drafts))
         assertEquals(DraftLoad.Missing, store.load())
+    }
+
+    @Test fun acknowledgedDraftSurvivesGraphRecreationInNoBackupStorage() {
+        val saved = AndroidDataGraph(context).drafts().save(null, DraftContent(objective = "synthetic objective")) as DraftSave.Saved
+        val reopened = AndroidDataGraph(context).drafts().load() as DraftLoad.Available
+        assertEquals(saved.draft.version.hash, reopened.draft.version.hash)
+        assertEquals("synthetic objective", reopened.draft.content.objective)
+        assertTrue(AndroidDataGraph(context).directories.drafts.startsWith(context.noBackupFilesDir.toPath()))
     }
 }

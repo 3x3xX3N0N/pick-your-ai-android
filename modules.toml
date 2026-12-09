@@ -180,6 +180,7 @@ line_cap_hard = 450
 description = "Draft selections, snapshot projection, local draft store, and snapshot archive types/codec."
 owns = [
   "DraftHistory.kt",
+  "DraftRetention.kt",
   "DraftSelections.kt",
   "DraftSnapshotProjection.kt",
   "DraftWorkload.kt",
@@ -192,7 +193,11 @@ does_not_own = [
   "Durable Android storage — belongs to module:data",
   "The frozen contract value types — belong to core.contracts",
 ]
-invariants = ["Drafts project from the frozen snapshot; draft edits never mutate frozen v1"]
+invariants = [
+  "Drafts project from the frozen snapshot; draft edits never mutate frozen v1",
+  "Compaction removes only envelopes whose whole history is an identical prefix of the readable head; it never removes the head, caller-required, legacy-source, rollback-point, diverging or unreadable artifacts (Android #67)",
+  "Recovery from a corrupt/unsupported head is an explicit rollback that keeps the unreadable bytes; no automatic reset",
+]
 
 # Pricing.
 [module.core.pricing]
@@ -357,6 +362,7 @@ owns = [
   "DataGraph.kt: DataGraph interface and AndroidDataGraph default wiring",
   "settings/: ThemePreference, SettingsStore, SharedPreferencesSettingsStore, InMemorySettingsStore",
   "storage/: AppDirectories and AndroidAppDirectories (no-backup app-private paths)",
+  "drafts/: DraftRepository, DraftRetentionPolicy and StoreDraftRepository (retention cadence over the core store, Android #67)",
 ]
 does_not_own = [
   "The revision store itself (LocalDraftStore) — belongs to core.drafts; data only roots it in app storage",
@@ -368,6 +374,7 @@ invariants = [
   "No second revision engine or database rewrite: drafts use the core LocalDraftStore (#34)",
   "Writes that callers acknowledge are durable first (SharedPreferences commit, core store sync)",
   "No Android UI dependency; module:app depends on data, never the reverse",
+  "DraftRepository delegates revision, CAS, compaction and recovery semantics to core; it adds only the retention cadence",
 ]
 
 # Packages inside :app and :data (not separate Gradle modules or dependency edges).
@@ -377,4 +384,4 @@ packages = ["navigation", "ui", "home", "catalog", "detail", "compare", "builder
 
 [leaf_packages.data]
 description = "Packages below ai.pickyour.android.data."
-packages = ["settings", "storage"]
+packages = ["drafts", "settings", "storage"]
