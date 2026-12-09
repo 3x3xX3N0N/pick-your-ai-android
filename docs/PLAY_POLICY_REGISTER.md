@@ -81,3 +81,81 @@ destinations, enabled features, audience, publisher, track or regions change.
 Retain the access date, applicable clause, exact artifact/source and actual
 review or execution receipt. All #54 acceptance criteria remain open until the
 canonical receiving record and current ledger accept the complete evidence.
+
+## Mirror refresh 2026-12-08 (prototype evidence)
+
+This section records a prototype assessment made in a private mirror for
+Android #54. It offers evidence; it does not claim the assigned work or accept
+any criterion. The register above (2026-10-19) remains the last full read of
+the official pages. On 2026-12-08 search summaries of S1 and S3 were rechecked
+and agreed with it: API 36 for new mobile apps and updates since 2026-08-31,
+and 16 KB support for API 35+ targets with update enforcement from 2027-02-01.
+Read every page in full again before submission.
+
+The dated, machine-readable form is
+[`release-policy/android-release-policy-v1.json`](release-policy/android-release-policy-v1.json).
+[`scripts/check_android_release_policy.py`](../scripts/check_android_release_policy.py)
+compares a built APK with it and prints one JSON receipt. Source IDs in this
+section are the JSON register's (S1–S4 match the table above; there S5 is
+developer verification, which the JSON does not track):
+
+```sh
+python scripts/check_android_release_policy.py \
+  --aapt2 "$ANDROID_HOME/build-tools/36.0.0/aapt2" --max-age-days 30
+```
+
+| Check | What is compared |
+| --- | --- |
+| Target API | Packaged `targetSdkVersion` is at least the register floor (36, S1) |
+| minSdk decision | Packaged `minSdkVersion` equals the separately recorded decision (26, status *proposed*) |
+| Predictive back | `application` sets `enableOnBackInvokedCallback=true`; no element sets it to `false` |
+| Resize and orientation | No `screenOrientation`, `resizeableActivity=false`, `minAspectRatio` or `maxAspectRatio`; API 36 ignores these on large screens (S2), so none is declared |
+| Edge-to-edge | No theme sets `windowOptOutEdgeToEdgeEnforcement` (public ID `0x0101069a`, matched in the AAPT2 resource dump, which prints framework attributes by ID) |
+| 16 KB native | Every `lib/<abi>/*.so`: ELF class and machine match the ABI; on 64-bit ABIs the smallest `PT_LOAD` alignment is at least 16 KB and stored (uncompressed) entries start at a 16 KB zip offset. `.so` files outside `lib/` fail |
+| Dependency tree | The `:app` `debugRuntimeClasspath` in `app/gradle.lockfile` equals the reviewed list. Release variants are disabled, so this is the closest available release tree; a new dependency fails until native libraries and Data safety are reviewed |
+| Conditional policies | Each *does-not-apply* decision names trigger permissions; any trigger in the packaged manifest fails |
+
+### Observed artifacts
+
+| Artifact | targetSdk / minSdk | Native libraries | Permissions | Receipt |
+| --- | --- | --- | --- | --- |
+| `:app` unsigned debug APK (`ai.pickyour.android`) | 36 / 26 | none packaged | none | `consistent-with-register` |
+| `:preview` unsigned debug APK | 36 / 26 (raised from 35 here) | none packaged | none | not the release package; no explicit `enableOnBackInvokedCallback`, so the API 36 default (predictive back on) applies |
+
+The `:app` runtime dependencies (Kotlin stdlib, Jackson, SnakeYAML,
+json-schema-validator, slf4j-api, itu, annotations) are JVM bytecode. The
+inspection confirms no `.so` is packaged instead of inferring that from the
+language. The parser was cross-checked against `readelf -l` on NDK
+`libc++_shared.so` (arm64-v8a and x86_64, both 16 KB `LOAD` alignment).
+
+### minSdk (proposed, separate from target)
+
+Keep minSdk 26. `:core` and `:data` use `java.nio.file`, which Android provides
+from API 26; `lintDebug` (NewApi) passes at 26 for `:app`, `:data` and
+`:preview`; `ui/EdgeToEdge.kt` and `MainActivity` implement explicit API 26–29,
+30–34, 33+ and 35+ branches. Product acceptance of the supported-device matrix
+and execution on API 26 and API 36 environments are still needed.
+
+### Platform behavior
+
+Robolectric (SDK 28 only offline) covers: no orientation or resize
+`configChanges` restriction; a resize to a large landscape window recreates the
+Activity with the same back stack and working back; a resized window stays laid
+out edge-to-edge; stop/restart keeps the screen; backup disabled
+(`PlatformBehaviorTest`, plus the existing `MainActivityTest` process-death and
+edge-to-edge cases). The API 33+ `OnBackInvokedCallback` path, Android 16
+edge-to-edge insets, and large-screen resize on Android 16 have no emulator or
+device run yet. No 16 KB emulator run exists either; with no native libraries
+that run is still required by S3's guidance.
+
+### Conditional policy decisions
+
+| Policy | Decision | Fulfillment |
+| --- | --- | --- |
+| Data safety (S5) | applies (any closed/open/production track) | pending: Play Console form and privacy policy URL from the publisher |
+| Account deletion (S6) | does not apply: no account creation | checked: no account or network permission |
+| Billing (S7) | does not apply: paid features deferred | checked: no billing permission or library |
+| Notifications (S8) | does not apply: deferred | checked: no `POST_NOTIFICATIONS` |
+| UGC (S9) | does not apply: no network, no community content | checked: no `INTERNET`; reassess any external Help link |
+| Personal-account testing (S4) | undetermined | needs publisher account type, creation date and production-access status |
+| Target audience (S10) | applies | pending: audience and content-rating questionnaire |
