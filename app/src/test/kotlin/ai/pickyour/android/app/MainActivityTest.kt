@@ -60,7 +60,7 @@ class MainActivityTest {
         val activity = launch()
         assertEquals(ScreenArea.HOME, activity.navigation.current.area)
         assertEquals(activity.getString(R.string.app_name), activity.title)
-        assertEquals(listOf("Catalog", "Builder", "Compare", "Library", "Settings", "Help"),
+        assertEquals(listOf("Catalog", "Builder", "Compare", "Library", "Settings", "Help", "Prototype walkthrough"),
             activity.buttons().map { it.text.toString() })
         assertFalse(activity.navigation.handlesBack)
     }

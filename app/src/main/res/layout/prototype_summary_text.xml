@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Persistent build summary text, shared by the phone bar and the expanded pane. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <TextView
+        android:id="@+id/prototype_summary_heading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        tools:targetApi="28"
+        android:text="@string/prototype_summary_heading"
+        android:textAppearance="@style/TextAppearance.PickYourAI.Caption" />
+
+    <TextView
+        android:id="@+id/prototype_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:textAppearance="@style/TextAppearance.PickYourAI.Label" />
+
+    <TextView
+        android:id="@+id/prototype_cost"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:textAppearance="@style/TextAppearance.PickYourAI.Muted" />
+</merge>

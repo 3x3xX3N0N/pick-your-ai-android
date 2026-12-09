@@ -40,5 +40,4 @@
 
     <string name="privacy_removal_heading">Removing your data</string>
     <string name="privacy_removal_no_accounts">There is no account, so nothing is held for you anywhere else. Clearing this app\'s storage in Android settings, or uninstalling it, removes all plans and settings from this device.</string>
-    <string name="privacy_removal_accounts">To delete your account and its data, use the account deletion address below.</string>
 </resources>

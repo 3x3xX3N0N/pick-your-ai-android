@@ -101,8 +101,10 @@ internal class PrivacyScreen(
                 R.style.TextAppearance_PickYourAI_Body).also { if (url != null) Linkify.addLinks(it, Linkify.WEB_URLS) }
         }
 
-        view.findViewById<TextView>(R.id.privacy_removal).setText(
-            if (inventory.hasAccounts) R.string.privacy_removal_accounts else R.string.privacy_removal_no_accounts)
+        // Accounts are deferred by Android #25; account removal copy is a reviewed #42 change
+        // (scripts/check_android_account_surface.py). Fail closed rather than misstate removal.
+        check(!inventory.hasAccounts) { "Account inventory needs reviewed #42 removal copy" }
+        view.findViewById<TextView>(R.id.privacy_removal).setText(R.string.privacy_removal_no_accounts)
         return view
     }
 

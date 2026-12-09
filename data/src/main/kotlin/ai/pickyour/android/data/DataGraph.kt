@@ -6,6 +6,7 @@ import ai.pickyour.android.data.settings.SettingsStore
 import ai.pickyour.android.data.settings.SharedPreferencesSettingsStore
 import ai.pickyour.android.data.storage.AndroidAppDirectories
 import ai.pickyour.android.data.storage.AppDirectories
+import ai.pickyour.core.contracts.ContractDocumentStore
 import ai.pickyour.core.drafts.LocalDraftStore
 import android.content.Context
 import java.nio.file.Files
@@ -27,6 +28,13 @@ interface DataGraph {
      */
     fun draftStore(): LocalDraftStore =
         LocalDraftStore(Files.createDirectories(directories.drafts))
+
+    /**
+     * Frozen-v1 documents admitted at the storage boundary (#21): writes persist only admitted
+     * bytes, reads re-validate. Touches disk: call off the main thread.
+     */
+    fun contractStore(): ContractDocumentStore =
+        ContractDocumentStore(Files.createDirectories(directories.contracts))
 }
 
 /** Default Android wiring. Cheap to construct; nothing touches disk until first use. */

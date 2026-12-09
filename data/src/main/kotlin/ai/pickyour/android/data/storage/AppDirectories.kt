@@ -10,6 +10,9 @@ interface AppDirectories {
 
     /** Disposable data the platform may clear. */
     val cache: Path
+
+    /** Admitted frozen-contract documents (#21 storage boundary). Defaults beside [drafts]. */
+    val contracts: Path get() = drafts.resolveSibling("contracts")
 }
 
 /**
@@ -19,4 +22,5 @@ interface AppDirectories {
 class AndroidAppDirectories(context: Context) : AppDirectories {
     override val drafts: Path = context.noBackupFilesDir.toPath().resolve("drafts")
     override val cache: Path = context.cacheDir.toPath().resolve("pya")
+    override val contracts: Path = context.noBackupFilesDir.toPath().resolve("contracts")
 }

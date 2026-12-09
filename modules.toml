@@ -67,7 +67,7 @@ does_not_own = [
   "Shared contract schema definitions (JSON/OpenAPI) — belongs to contracts/v1 (frozen, research #40)",
 ]
 depends_on = []
-submodules = ["contracts", "evidence", "evaluation", "drafts", "pricing", "comparison", "importing", "preview", "privacy"]
+submodules = ["contracts", "evidence", "evaluation", "drafts", "pricing", "comparison", "importing", "preview", "privacy", "prototype"]
 invariants = [
   "SDK-independent: core code must not import the Android SDK or any UI framework",
   "Canonical semantics live here; UI does not own compatibility or revision policy",
@@ -89,6 +89,8 @@ line_cap_soft = 200
 line_cap_hard = 300
 description = "Local v1 contract value adapters and the strict validator. Preserve frozen v1 bytes and semantics while maintaining Android conformance."
 owns = [
+  "ContractBoundary.kt (single typed admission for network/storage/import, #21)",
+  "ContractDocumentStore.kt (re-validating JVM file store for admitted documents, #21)",
   "ContractValues.kt",
   "DependencyGraph.kt",
   "FrozenBuildSnapshot.kt",
@@ -113,6 +115,8 @@ invariants = [
   "Never alter imported contracts/v1 to make a test pass. Shared field, meaning or version changes route through research #40 with agreed versioning and affected-owner review.",
   "Local Kotlin implementation fixes use normal Android review; frozen-contract conformance and existing acceptance requirements still apply.",
   "Decimal money round-trips without binary-float change; invalid kind/enum/version is rejected",
+  "Network, storage and import callers admit documents through ContractBoundary; stored bytes are re-admitted on every read",
+  "Every closed wire enum is listed in ContractModelParityTest against its frozen schema pointer",
 ]
 gotchas = [
   "Known import cycle: contracts -> evidence -> contracts. Local adapters import evidence status values; this record does not authorize changing frozen v1.",
@@ -302,6 +306,32 @@ invariants = [
   "Core-side preview logic is SDK-independent; the diagnostic UI lives in the :preview module",
 ]
 
+# core.prototype — the Android #29 information-architecture prototype model (synthetic, scripted).
+[module.core.prototype]
+path = "core/src/main/kotlin/ai/pickyour/core/prototype"
+status = "active"
+frozen = false
+depends_on = ["contracts", "evidence"]
+line_cap_soft = 200
+line_cap_hard = 300
+description = "SDK-free model behind the #29 IA prototype: synthetic catalog fixture, prototype build and codec, summary (state, slot rows, scripted findings, known subtotal and coverage), comparison, screen map, scenarios and primary journeys. Prototype review material, not product semantics."
+owns = [
+  "PrototypeCatalog.kt: synthetic slots, items, prices, evidence notes, scripted pairwise rules and assumptions",
+  "PrototypeBuild.kt: one item per slot; strict string codec for saved instance state",
+  "PrototypeSummary.kt: build state, slot rows, findings ordering, known subtotal/unpriced/coverage, comparison",
+  "PrototypeScreenMap.kt: screens, seeded scenarios and primary journeys",
+]
+does_not_own = [
+  "Compatibility evaluation of real builds — belongs to core.evaluation",
+  "Pricing and cost estimates — belongs to core.pricing",
+  "Prototype screens — belong to module:app (package prototype)",
+]
+invariants = [
+  "Synthetic only: ids start with synthetic-, evidence is unverified, capacity is never measured",
+  "Scripted findings use frozen v1 outcome/severity vocabulary; unknown never counts as passing and a missing price is never zero",
+  "Nothing outside the prototype area may depend on this package",
+]
+
 # ---------------------------------------------------------------------------
 # TOP-LEVEL MODULE: PREVIEW
 # ---------------------------------------------------------------------------
@@ -346,8 +376,9 @@ description = "Product composition and native platform-View screens for ai.picky
 owns = [
   "MainActivity.kt and PickYourAiApplication.kt: theme selection, edge-to-edge insets, back dispatch, DataGraph ownership",
   "Navigation (navigation/): ScreenArea, Destination, BackStack, Screen/ScreenHost/ScreenAreaProvider, ScreenRegistry, NavigationHost",
-  "One ScreenAreaProvider per area package: home, catalog, detail, compare, builder, summary, library, settings, help, privacy",
+  "One ScreenAreaProvider per area package: home, catalog, detail, compare, builder, summary, library, settings, help, privacy, prototype",
   "privacy/AppDataInventory.kt: this build's collection map, SDK inventory, prepared Data safety answers and addresses (#43)",
+  "prototype/: the #29 IA prototype shell (inner route stack, persistent summary bar/pane, page renderers) over core.prototype",
   "Design tokens and themes as Android resources (res/values*/): colors, attrs, dimens, themes, type scale",
 ]
 does_not_own = [
@@ -381,9 +412,11 @@ owns = [
   "settings/: ThemePreference, SettingsStore, SharedPreferencesSettingsStore, InMemorySettingsStore",
   "storage/: AppDirectories and AndroidAppDirectories (no-backup app-private paths)",
   "privacy/: CollectionPreferenceStore (SharedPreferences pya_privacy, in-memory) and CollectionControls, the single optional-collection seam (#43)",
+  "DataGraph.contractStore(): roots the core ContractDocumentStore in no-backup app storage",
 ]
 does_not_own = [
   "The revision store itself (LocalDraftStore) — belongs to core.drafts; data only roots it in app storage",
+  "Contract admission and the contract document store — belong to core.contracts; data only roots the store",
   "Screens and UI state — belongs to module:app",
   "Network, accounts and credentials — no accepted service handoff yet (#35/#57)",
 ]
@@ -397,7 +430,7 @@ invariants = [
 # Packages inside :app and :data (not separate Gradle modules or dependency edges).
 [leaf_packages.app]
 description = "Packages below ai.pickyour.android.app. Each screen-area package owns one <Area>Area.kt provider."
-packages = ["navigation", "ui", "home", "catalog", "detail", "compare", "builder", "summary", "library", "settings", "help", "privacy"]
+packages = ["navigation", "ui", "home", "catalog", "detail", "compare", "builder", "summary", "library", "settings", "help", "privacy", "prototype"]
 
 [leaf_packages.data]
 description = "Packages below ai.pickyour.android.data."

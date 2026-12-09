@@ -14,7 +14,8 @@ enum class ScreenArea(val key: String) {
     LIBRARY("library"),
     SETTINGS("settings"),
     HELP("help"),
-    PRIVACY("privacy");
+    PRIVACY("privacy"),
+    PROTOTYPE("prototype");
 
     companion object {
         fun fromKey(key: String?): ScreenArea? = entries.firstOrNull { it.key == key }
