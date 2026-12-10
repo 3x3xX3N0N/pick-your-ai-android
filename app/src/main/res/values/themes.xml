@@ -89,6 +89,10 @@
         <item name="android:textSize">@dimen/pya_text_display</item>
         <item name="android:fontFamily">sans-serif-medium</item>
     </style>
+    <style name="TextAppearance.PickYourAI.AppBarTitle">
+        <item name="android:textSize">@dimen/pya_text_title_small</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
     <style name="TextAppearance.PickYourAI.Headline">
         <item name="android:textSize">@dimen/pya_text_headline</item>
         <item name="android:fontFamily">sans-serif-medium</item>

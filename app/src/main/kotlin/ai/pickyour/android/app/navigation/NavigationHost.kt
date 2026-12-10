@@ -17,6 +17,7 @@ class NavigationHost(
     override val data: DataGraph,
     private val registry: ScreenRegistry = ScreenRegistry.DEFAULT,
     private val onBackStateChanged: () -> Unit = {},
+    private val onScreenShown: (title: CharSequence, depth: Int) -> Unit = { _, _ -> },
 ) : ScreenHost {
     private var stack = BackStack(ROOT)
     private val states = mutableListOf<Bundle?>(null)
@@ -92,6 +93,7 @@ class NavigationHost(
         activity.title = title
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) view.accessibilityPaneTitle = title
         container.addView(view)
+        onScreenShown(title, stack.depth)
         onBackStateChanged()
     }
 

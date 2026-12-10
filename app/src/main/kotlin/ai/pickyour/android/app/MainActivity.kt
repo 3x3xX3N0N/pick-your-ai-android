@@ -1,6 +1,7 @@
 package ai.pickyour.android.app
 
 import ai.pickyour.android.app.environment.EnvironmentGate
+import ai.pickyour.android.app.navigation.AppBar
 import ai.pickyour.android.app.navigation.NavigationHost
 import ai.pickyour.android.app.ui.EdgeToEdge
 import ai.pickyour.android.app.ui.ThemeSelection
@@ -23,6 +24,8 @@ import android.window.OnBackInvokedDispatcher
 class MainActivity : Activity() {
     lateinit var navigation: NavigationHost
         private set
+    lateinit var appBar: AppBar
+        private set
     private var backCallback: Any? = null
     private var backRegistered = false
 
@@ -35,7 +38,8 @@ class MainActivity : Activity() {
             super.onCreate(savedInstanceState)
             setContentView(R.layout.activity_main)
             val container = findViewById<ViewGroup>(R.id.nav_host)
-            EdgeToEdge.apply(window, container)
+            EdgeToEdge.apply(window, findViewById(R.id.app_root))
+            findViewById<android.widget.Toolbar>(R.id.app_bar).title = getString(R.string.environment_blocked_title)
             container.addView(EnvironmentGate.createView(this, container, app.buildIdentity.selectedEnvironment, admission))
             setTitle(R.string.environment_blocked_title)
             return
@@ -45,8 +49,13 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         val container = findViewById<ViewGroup>(R.id.nav_host)
-        EdgeToEdge.apply(window, container)
-        navigation = NavigationHost(this, container, data, onBackStateChanged = ::updateBackRegistration)
+        EdgeToEdge.apply(window, findViewById(R.id.app_root))
+        val toolbar = findViewById<android.widget.Toolbar>(R.id.app_bar)
+        lateinit var bar: AppBar
+        navigation = NavigationHost(this, container, data, onBackStateChanged = ::updateBackRegistration,
+            onScreenShown = { title, depth -> bar.update(title, depth) })
+        bar = AppBar(toolbar, navigation)
+        appBar = bar
         navigation.start(savedInstanceState)
     }
 

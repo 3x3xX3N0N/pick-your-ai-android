@@ -1,8 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Edge-to-edge root (the theme paints pyaBg): MainActivity pads it by the system-bar, cutout and IME insets. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/nav_host"
+<!-- Edge-to-edge root (the theme paints pyaBg): MainActivity pads it by the system-bar, cutout and IME insets.
+     The app bar shows the screen title, an Up arrow and a Home action whenever the stack is deeper than Home. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/app_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:ignore="MergeRootFrame" />
+    android:orientation="vertical">
+
+    <Toolbar
+        android:id="@+id/app_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:background="?attr/pyaBg"
+        android:titleTextAppearance="@style/TextAppearance.PickYourAI.AppBarTitle"
+        android:contentInsetStartWithNavigation="0dp" />
+
+    <View
+        android:id="@+id/app_bar_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?attr/pyaLine" />
+
+    <FrameLayout
+        android:id="@+id/nav_host"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>

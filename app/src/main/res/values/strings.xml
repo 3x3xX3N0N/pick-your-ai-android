@@ -28,4 +28,6 @@
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_not_saved">The theme choice could not be saved.</string>
+    <string name="nav_up">Back</string>
+    <string name="nav_home">Home</string>
 </resources>

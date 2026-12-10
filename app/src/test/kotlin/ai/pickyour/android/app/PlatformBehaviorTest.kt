@@ -81,7 +81,7 @@ class PlatformBehaviorTest {
         val controller = launch()
         RuntimeEnvironment.setQualifiers("w600dp-h960dp-port")
         controller.configurationChange()
-        val root = controller.get().findViewById<View>(R.id.nav_host)
+        val root = controller.get().findViewById<View>(R.id.app_root)
         @Suppress("DEPRECATION")
         val flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
             View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
