@@ -2,7 +2,7 @@
 
 Private-mirror tracking list. One line per item, with its source. It records prototype state in
 this mirror only: no line here is upstream acceptance, ownership, device or store evidence.
-Wave plan: `pya-synthesis/out/ANDROID-WAVES.tsv`. Last updated by `w1-integrate` (2026-12-09).
+Wave plan: VerdantBloom synthesis of the open Android issues (not published). Last updated by `w1-integrate` (2026-12-09).
 
 ## Done (wave 0 and wave 1, merged on main)
 

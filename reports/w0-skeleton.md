@@ -26,7 +26,7 @@ unchanged: AGP 8.9.2 compiles against API 36 without warnings.
 | Navigation host + seam per screen area | met | `navigation/*`, one `<Area>Area.kt` per area; `MainActivityTest.everyAreaRendersAndBackReturnsHome`, `stackSurvivesProcessDeathThroughSavedState`, `ScreenRegistryTest` |
 | CONVENTIONS.md | met | `CONVENTIONS.md` |
 | `./gradlew -PandroidPreview=true assembleDebug lintDebug testDebugUnitTest` covers `:app` and `:data` | met | Root tasks run in every included project; both modules are included under the flag. 0 lint errors in either module |
-| Gate green | see Evidence | `/mnt/nebula/excal/pya-fleet/gate.sh $PWD` |
+| Gate green | see Evidence | `scripts/mirror_gate.sh $PWD` |
 
 ## Screen-seam interfaces (for later agents)
 
@@ -112,7 +112,7 @@ Local build only. No emulator, physical device, store or production evidence exi
 - Robolectric runs at SDK 28 only (the one offline, checksum-verified runtime). It simulates
   Views; it is not emulator evidence.
 - Output: `app/build/outputs/apk/debug/app-debug-unsigned.apk` (unsigned, not installed).
-- `/mnt/nebula/excal/pya-fleet/gate.sh $PWD` at `df3109b` → `GATE GREEN` (all 7 steps ok:
+- `scripts/mirror_gate.sh $PWD` at `df3109b` → `GATE GREEN` (all 7 steps ok:
   diff check, wrapper checksum, contracts, Python `tests` (247 s), `scripts/tests` Android
   (58 s), `:core:check :core:assemble` strict verification (98 s), and
   `-PandroidPreview=true assembleDebug lintDebug testDebugUnitTest` across `:core`, `:data`,

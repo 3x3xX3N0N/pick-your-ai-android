@@ -59,7 +59,7 @@ first gate run (merged tree plus my early integration edits) was GREEN. I did th
 
 Local build and tests (JVM and Robolectric, SDK 28):
 
-- Baseline `/mnt/nebula/excal/pya-fleet/gate.sh $PWD` on the merged tree plus the first integration
+- Baseline `scripts/mirror_gate.sh $PWD` on the merged tree plus the first integration
   edits: **GATE GREEN**.
 - Final `gate.sh $PWD` at the second commit: **GATE GREEN**. Every step passed:
   `git diff --check`, wrapper sha, `check_contracts.py`, `tests` (242 s), `scripts/tests
