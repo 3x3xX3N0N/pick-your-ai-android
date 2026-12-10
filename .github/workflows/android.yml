@@ -60,6 +60,7 @@ jobs:
           --require-class ai.pickyour.android.data.settings.ThemePreferenceTest
           --require-class ai.pickyour.android.app.MainActivityTest
           --require-class ai.pickyour.android.app.navigation.BackStackTest
+          --require-class ai.pickyour.android.app.navigation.AppBarTest
           --require-class ai.pickyour.android.app.navigation.DestinationTest
           --require-class ai.pickyour.android.app.navigation.ScreenRegistryTest
           --require-class ai.pickyour.android.data.ContractStoreWiringTest
